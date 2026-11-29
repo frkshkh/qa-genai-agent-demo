@@ -1428,10 +1428,13 @@ body.launching .layer-go .landing {
 .cx-link { fill: none; stroke: rgba(148, 163, 184, 0.3); stroke-width: 1.5; }
 .cx-link.run { stroke: #5eead4; stroke-width: 2.5; stroke-dasharray: 7 6; animation: cx-flow 0.9s linear infinite; }
 .cx-link.wait { stroke: #fbbf24; stroke-dasharray: 3 5; }
+.cx-link.intro { stroke: #5eead4; }
+.cx-agents li.intro span { color: var(--text); }
 .cx-hub { fill: #0b1220; stroke: #38bdf8; stroke-width: 2; }
 .cx-node { fill: #475569; }
 .cx-node.run { fill: #5eead4; filter: drop-shadow(0 0 6px #5eead4); }
 .cx-node.wait { fill: #fbbf24; }
+.cx-node.intro { fill: #5eead4; }
 @keyframes cx-flow { to { stroke-dashoffset: -13; } }
 /* Playback lights one agent at a time: dim until reached, ringed while it is the current one */
 .cx-ag { opacity: 0.22; transition: opacity 0.4s ease; }

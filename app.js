@@ -1219,8 +1219,11 @@ function renderStage(j) {
         el('ul', { className: 'cx-agents' }, j.agents.map((a) => el('li', { className: a.state, 'data-agent': a.id }, [
           el('strong', { text: a.id }),
           el('small', { text: `${a.lobe} · ${a.role}` }),
-          el('span', { text: `${a.state} · ${a.note}` }),
+          el('span', { text: a.state === 'intro' ? a.note : `${a.state} · ${a.note}` }),
         ]))),
+      );
+      if (!j.tasks) break; // the opening slide only introduces the agents
+      wrap.append(
         el('ul', { className: 'cx-tasks' }, j.tasks.map((t) => el('li', { className: t.state, 'data-agent': t.agent }, [
           el('strong', { text: t.agent }), el('span', { text: t.task }), el('em', { text: t.state }),
         ]))),

@@ -11,7 +11,7 @@
     "prompt": "test my Story",
     "placeholder": "SHOP-2048 · Express gift wrap on cart (Northwind)",
     "cta": "GO",
-    "hint": "21-step autopilot · Hybrid QA Agent · Claude connector · BVA"
+    "hint": "22-step autopilot · Hybrid QA Agent · Claude connector · BVA"
   },
   "scenes": [
     {
@@ -459,8 +459,72 @@
   ],
   "journey": [
     {
+      "id": "cortex-intro",
+      "phase": "01 · Agents",
+      "title": "Meet the six agents.",
+      "voice": "One QA tool, six agents. Meet each one, then follow a ticket from its first gap to its final cost.",
+      "duration": 4000,
+      "ui": "cortex",
+      "agents": [
+        {
+          "id": "generate",
+          "lobe": "frontal",
+          "role": "plan",
+          "state": "intro",
+          "note": "Drafts test cases from the ticket and code",
+          "x": 78,
+          "y": 78
+        },
+        {
+          "id": "code-review",
+          "lobe": "parietal",
+          "role": "rules",
+          "state": "intro",
+          "note": "Reads merge requests for bugs",
+          "x": 205,
+          "y": 40
+        },
+        {
+          "id": "knowledge",
+          "lobe": "temporal",
+          "role": "memory",
+          "state": "intro",
+          "note": "Answers from the product knowledge base",
+          "x": 135,
+          "y": 132
+        },
+        {
+          "id": "cua",
+          "lobe": "occipital",
+          "role": "vision",
+          "state": "intro",
+          "note": "Runs tests in a real browser",
+          "x": 295,
+          "y": 84
+        },
+        {
+          "id": "mcp",
+          "lobe": "cerebellum",
+          "role": "tools",
+          "state": "intro",
+          "note": "Brings the tool into Claude chat",
+          "x": 270,
+          "y": 145
+        },
+        {
+          "id": "learning",
+          "lobe": "insula",
+          "role": "hold",
+          "state": "intro",
+          "note": "Turns tester corrections into rules",
+          "x": 132,
+          "y": 64
+        }
+      ]
+    },
+    {
       "id": "ingest",
-      "phase": "01 · Ingest",
+      "phase": "02 · Ingest",
       "title": "A gap, before a single test.",
       "voice": "SHOP-2048 · gift wrap on cart. Before any case is written, Understand First compares the ticket with the code diff and shows what the code only partly covers.",
       "duration": 4000,
@@ -498,7 +562,7 @@
     },
     {
       "id": "cr",
-      "phase": "02 · Code review",
+      "phase": "03 · Code review",
       "title": "No test has run. Two bugs already found.",
       "voice": "Three merge requests are reviewed while setup runs. One is clean. The other two are not, and every bug found here must get its own test.",
       "duration": 4800,
@@ -545,7 +609,7 @@
     },
     {
       "id": "generate",
-      "phase": "03 · AI generate",
+      "phase": "04 · AI generate",
       "title": "61 cases drafted from Story + diffs.",
       "voice": "Cases come from the Story first, then from the diff: the error that still says success, paying while wrap is saving, a guest signing in. The coverage check refuses “probably covered.”",
       "duration": 5200,
@@ -610,7 +674,7 @@
     },
     {
       "id": "dedupe",
-      "phase": "04 · Semantic dedupe",
+      "phase": "05 · Semantic dedupe",
       "title": "Two cases read alike. Both were needed.",
       "voice": "61 → 47, checked pair by pair. A case goes only if the one that stays checks the same setup, action and result. A different moment is a different test.",
       "duration": 4800,
@@ -658,7 +722,7 @@
     },
     {
       "id": "qc",
-      "phase": "05 · Suite QC",
+      "phase": "06 · Suite QC",
       "title": "QC before the quality gate.",
       "voice": "Suite QC: step linter, assumptions, Fix with AI on weak cases, baseline compare vs saved set — then the independent quality gate scores the suite.",
       "duration": 4600,
@@ -694,7 +758,7 @@
     },
     {
       "id": "gate",
-      "phase": "06 · Quality gate",
+      "phase": "07 · Quality gate",
       "title": "A 92 average. Still held back.",
       "voice": "First review: seven scores 96 or higher, Backend depth 60. It checked the success toast, never what the server saved. Held at 76. Fixed and reviewed again: 96. Every score needs 70.",
       "duration": 4600,
@@ -766,7 +830,7 @@
     },
     {
       "id": "mcp-generate",
-      "phase": "07 · Claude MCP",
+      "phase": "08 · Claude MCP",
       "title": "Ask in chat: which cases came from the bugs?",
       "voice": "Prefer chat? /generate in Claude starts this same pipeline. Here you ask Claude about the finished run in plain words, then save it, with your own permissions.",
       "duration": 4800,
@@ -803,7 +867,7 @@
     },
     {
       "id": "cua-advisory",
-      "phase": "08 · CUA load checks",
+      "phase": "09 · CUA load checks",
       "title": "It catches the step you forgot.",
       "voice": "Before spending: untick what no page can judge or another case already proves. For typed steps, AI flags a missing check or a made-up value. You apply each fix.",
       "duration": 4600,
@@ -844,7 +908,7 @@
     },
     {
       "id": "cua-manual",
-      "phase": "09 · CUA · Describe",
+      "phase": "10 · CUA · Describe",
       "title": "Type a tricky journey. Watch it run.",
       "voice": "The tester types it in plain English: wrap on, let it save, refresh, wrap off. The agent drives the browser and reads the total at each point. No test code.",
       "duration": 5200,
@@ -867,7 +931,7 @@
     },
     {
       "id": "cua-testset",
-      "phase": "10 · CUA · Test Set",
+      "phase": "11 · CUA · Test Set",
       "title": "The toast says “added”. The total disagrees.",
       "voice": "The F1 case fails: the toast says success, the total never moves. You get the recording. A sample of passes comes to you too, to catch a false pass.",
       "duration": 5400,
@@ -917,7 +981,7 @@
     },
     {
       "id": "hybrid",
-      "phase": "11 · Hybrid QA Agent",
+      "phase": "12 · Hybrid QA Agent",
       "title": "Wrong price? “Looks fine” is not a pass.",
       "voice": "A separate run from typed steps. A whole buying journey becomes a script. A planted wrong price goes to the agent, which checks the exact value and fails it. Speed is timed without AI. The API case never opens a browser.",
       "duration": 7000,
@@ -959,7 +1023,7 @@
     },
     {
       "id": "investigation",
-      "phase": "12 · Investigation charter",
+      "phase": "13 · Investigation charter",
       "title": "Nobody scripted “refresh mid-save”.",
       "voice": "Risks are signed off before the run. A double-click on Pay can look fine, so payment calls are counted. A blocked check is never counted as a pass or a bug.",
       "duration": 5400,
@@ -1009,7 +1073,7 @@
     },
     {
       "id": "evidence",
-      "phase": "13 · Evidence",
+      "phase": "14 · Evidence",
       "title": "Screen said success. Server said 500.",
       "voice": "Records of the same moment disagree. That is the bug, saved with a recording, so nobody has to reproduce it from memory.",
       "duration": 4000,
@@ -1047,7 +1111,7 @@
     },
     {
       "id": "bug",
-      "phase": "14 · Human gate",
+      "phase": "15 · Human gate",
       "title": "The defect is drafted. You decide.",
       "voice": "Nothing goes to Jira on its own. The failed run drafts a defect with its evidence. You review it, then sync or dismiss, and mark whether the fail was real.",
       "duration": 4200,
@@ -1072,7 +1136,7 @@
     },
     {
       "id": "bva",
-      "phase": "15 · BVA script",
+      "phase": "16 · BVA script",
       "title": "Midnight on the page. Navy in the cart.",
       "voice": "Four checks pass. The fifth catches what a quick look misses: the page and the bag name different colors. A script does it, with no AI model.",
       "duration": 5000,
@@ -1111,7 +1175,7 @@
     },
     {
       "id": "ui-design",
-      "phase": "16 · UI + design",
+      "phase": "17 · UI + design",
       "title": "On a small phone, the total is hidden.",
       "voice": "Generate reads the design frames linked on the ticket and writes UI cases from them. A narrow desktop window can’t test a phone layout, so these run on an iPhone SE profile.",
       "duration": 5000,
@@ -1149,7 +1213,7 @@
     },
     {
       "id": "pagespeed",
-      "phase": "17 · PageSpeed QA",
+      "phase": "18 · PageSpeed QA",
       "title": "Desktop passes. Phones wait 3.6 s.",
       "voice": "Same cart: desktop scores 86, mobile 58. AI explains it in plain words, using only measured numbers and the speed tool’s own suggested fixes.",
       "duration": 5000,
@@ -1196,7 +1260,7 @@
     },
     {
       "id": "learning",
-      "phase": "18 · Learning Engine",
+      "phase": "19 · Learning Engine",
       "title": "Fix it three times? Make it a rule.",
       "voice": "A free scan collects QC edits and wrong run verdicts. The analyse model groups repeats into a rule. Nothing applies until a person approves it.",
       "duration": 5000,
@@ -1230,7 +1294,7 @@
     },
     {
       "id": "cortex",
-      "phase": "19 · Cortex",
+      "phase": "20 · Cortex",
       "title": "Which agent is working? Look at the brain.",
       "voice": "An admin page pins six QA agents on a brain. An agent lights up when its task is running. Under it: the knowledge base and recent browser runs.",
       "duration": 5000,
@@ -1324,7 +1388,7 @@
     },
     {
       "id": "opcost",
-      "phase": "20 · QA run cost",
+      "phase": "21 · QA run cost",
       "title": "This QA loop: $9.75.",
       "voice": "Generate, dedupe verify, code review, QC + gate, CUA, Hybrid, learning analyse and PageSpeed. BVA costs $0.",
       "duration": 4600,
@@ -1376,7 +1440,7 @@
     },
     {
       "id": "done",
-      "phase": "21 · Done",
+      "phase": "22 · Done",
       "title": "QA loop complete.",
       "voice": "Cases authored and proven · agent found F1 · evidence ready · you file or skip. Re-GO or scroll the tour.",
       "duration": 0,
