@@ -329,6 +329,23 @@ function buildScene(d) {
         ),
       );
       break;
+    case 'hybrid':
+      root.append(
+        el(
+          'div',
+          { className: 'hy-ladder' },
+          (d.ladder || []).map((s) =>
+            el('div', { className: 'step' }, [
+              el('span', { className: 'n', text: s.n }),
+              el('strong', { text: s.h }),
+              el('p', { text: s.p }),
+            ]),
+          ),
+        ),
+        el('ul', { className: 'hy-rows tour-static' }, (d.rows || []).map((r) => hybridRow(r, 'on'))),
+        el('p', { className: 'note hy-note', text: d.note || '' }),
+      );
+      break;
     case 'platform':
       root.append(
         el(
@@ -784,6 +801,14 @@ function goToAutopilot() {
 
 /* ---------- Journey renderers ---------- */
 
+function hybridRow(r, cls = '') {
+  const tone = r.v === 'PASS' ? 'pass' : r.v === 'FAIL' ? 'fail' : '';
+  return el('li', { className: cls }, [
+    el('span', { className: 'hy-case' }, [el('strong', { text: r.case }), el('small', { text: r.why })]),
+    el('span', { className: 'row-end' }, [pill(r.route, 'cr'), pill(r.v, tone), pill(r.cost)]),
+  ]);
+}
+
 function renderStage(j) {
   const wrap = el('div', { className: 'stage-inner' });
 
@@ -990,6 +1015,18 @@ function renderStage(j) {
           ),
         ),
         j.summary ? el('div', { className: 'result-banner', text: j.summary }) : null,
+      );
+      break;
+    case 'hybrid':
+      wrap.append(
+        el('div', { className: 'pill-row' }, [
+          pill('Hybrid QA Agent', 'cr'),
+          pill(j.env || ''),
+          pill(`${j.selected} cases from written steps`),
+          pill(j.cost || ''),
+        ]),
+        el('ul', { className: 'cua-steps hy-rows', id: 'cua-list' }, (j.rows || []).map((r) => hybridRow(r))),
+        j.batch ? el('div', { className: 'result-banner', text: j.batch }) : null,
       );
       break;
     case 'cua-testset': {
@@ -1528,7 +1565,7 @@ function showStep(i, opts = {}) {
       document.querySelectorAll('#dedupe-list li').forEach((n) => n.classList.add('on'));
     } else if (j.ui === 'investigation') {
       document.querySelectorAll('#investig-list li').forEach((n) => n.classList.add('on'));
-    } else if (['cua-testset', 'cua-manual', 'cua-advisory', 'bva'].includes(j.ui)) {
+    } else if (['cua-testset', 'cua-manual', 'cua-advisory', 'bva', 'hybrid'].includes(j.ui)) {
       document.querySelectorAll('#cua-list li').forEach((n) => n.classList.add('on'));
     }
     crawlOnResume = true;
@@ -1536,7 +1573,7 @@ function showStep(i, opts = {}) {
     return;
   }
 
-  const listUi = ['generate', 'mcp', 'dedupe', 'cua-testset', 'cua-manual', 'cua-advisory', 'investigation', 'bva'].includes(j.ui);
+  const listUi = ['generate', 'mcp', 'dedupe', 'cua-testset', 'cua-manual', 'cua-advisory', 'investigation', 'bva', 'hybrid'].includes(j.ui);
   if (j.ui === 'generate') animateGenerate();
   else if (listUi) animateCua();
   else animateStageWalk();

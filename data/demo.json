@@ -12,15 +12,19 @@
     "prompt": "test my Story",
     "placeholder": "SHOP-2048 \u00b7 Express gift wrap on cart (Northwind)",
     "cta": "GO",
-    "hint": "18-step autopilot \u00b7 Claude connector \u00b7 Investigation \u00b7 BVA"
+    "hint": "19-step autopilot \u00b7 Hybrid QA Agent \u00b7 Claude connector \u00b7 BVA"
   },
   "scenes": [
     {
       "id": "hero",
       "kicker": "Product tour",
       "title": "QA that runs the store \u2014 not a doc dump.",
-      "body": "Story \u2192 code review \u2192 cases \u2192 gate \u2192 Describe / Test Set / Investigation \u2192 BVA \u2192 evidence \u2192 perf QA.",
+      "body": "Story \u2192 code review \u2192 cases \u2192 gate \u2192 Describe / Test Set / Hybrid / Investigation \u2192 BVA \u2192 perf QA \u2192 evidence.",
       "stats": [
+        {
+          "v": "LIVE",
+          "l": "CUA catches the price bug"
+        },
         {
           "v": "47",
           "l": "cases \u00b7 118/118 proven"
@@ -28,10 +32,6 @@
         {
           "v": "8",
           "l": "quality gate scores"
-        },
-        {
-          "v": "LIVE",
-          "l": "CUA catches the price bug"
         },
         {
           "v": "$0",
@@ -71,7 +71,7 @@
       "id": "loop",
       "kicker": "Our answer",
       "title": "AI + CUA on one rail.",
-      "body": "Code review feeds the cases. The gate proves coverage. CUA (a browser agent that tests like a user) runs three ways, plus a BVA script for product page options. Learning feeds the next prompt. Cost on every AI call.",
+      "body": "Code review feeds the cases. The gate proves coverage. CUA (a browser agent that tests like a user) runs three ways. Hybrid covers written steps, plus a BVA script for product page options. Learning feeds the next prompt. Cost on every AI call.",
       "steps": [
         {
           "n": "01",
@@ -91,7 +91,7 @@
         {
           "n": "04",
           "h": "CUA",
-          "p": "Describe \u00b7 Test Set \u00b7 Investigation"
+          "p": "Describe \u00b7 Test Set \u00b7 Hybrid \u00b7 Investigation"
         },
         {
           "n": "05",
@@ -347,6 +347,65 @@
       ]
     },
     {
+      "id": "hybrid",
+      "kicker": "Hybrid QA Agent",
+      "title": "Script first. Agent where needed.",
+      "body": "One more way, for written test steps. Each case tries the cheapest proof first, and the report shows what settled it.",
+      "ladder": [
+        {
+          "n": "1",
+          "h": "Start check",
+          "p": "Can\u2019t be judged here? Blocked, no browser."
+        },
+        {
+          "n": "2",
+          "h": "Page probe",
+          "p": "Optional. Reads on one page, checked directly."
+        },
+        {
+          "n": "3",
+          "h": "Script",
+          "p": "A Playwright test from your steps."
+        },
+        {
+          "n": "4",
+          "h": "Browser agent",
+          "p": "Takes over when a script can\u2019t prove it."
+        }
+      ],
+      "rows": [
+        {
+          "case": "Cart shows Add gift wrap \u00b7 $8.00",
+          "route": "Page probe",
+          "why": "Settled by reading one page",
+          "v": "PASS",
+          "cost": "$0.001"
+        },
+        {
+          "case": "Toggle wrap \u2192 subtotal +$8.00",
+          "route": "Script",
+          "why": "Every expected result asserted",
+          "v": "PASS",
+          "cost": "$0.001"
+        },
+        {
+          "case": "Ribbon preview follows chosen color",
+          "route": "Script \u2192 Agent",
+          "why": "Script stopped at step 2; agent took over",
+          "v": "PASS",
+          "cost": "$0.42"
+        },
+        {
+          "case": "Wrap API rejects a negative fee",
+          "route": "Blocked at start",
+          "why": "API test, not a browser test",
+          "v": "BLOCKED",
+          "cost": "$0"
+        }
+      ],
+      "note": "A script passes only if it asserts every expected result. Test sign-ins, orders, payments and phone runs go to the agent."
+    },
+    {
       "id": "platform",
       "kicker": "QA depth",
       "title": "Around the run \u2014 still QA.",
@@ -361,14 +420,6 @@
           "p": "Case edits & wrong CUA verdicts \u2192 rules on test prompts"
         },
         {
-          "h": "Semantic dedupe",
-          "p": "Group \u2192 pairwise verify \u2192 merge steps into keeper"
-        },
-        {
-          "h": "Suite QC",
-          "p": "Linter \u00b7 Fix with AI \u00b7 baseline NEW/UPDATE \u00b7 export gate"
-        },
-        {
           "h": "Learning analyse",
           "p": "Model groups corrections \u2192 validated rules on prompts"
         },
@@ -381,12 +432,20 @@
           "p": "Lab run + AI pass/fail on page performance"
         },
         {
+          "h": "QA run cost",
+          "p": "$ on generate \u00b7 review \u00b7 CUA \u00b7 gate"
+        },
+        {
           "h": "Claude MCP",
           "p": "/generate \u00b7 /cases \u00b7 /save \u2014 your RBAC, not shared keys"
         },
         {
-          "h": "QA run cost",
-          "p": "$ on generate \u00b7 review \u00b7 CUA \u00b7 gate"
+          "h": "Semantic dedupe",
+          "p": "Group \u2192 pairwise verify \u2192 merge steps into keeper"
+        },
+        {
+          "h": "Suite QC",
+          "p": "Linter \u00b7 Fix with AI \u00b7 baseline NEW/UPDATE \u00b7 export gate"
         }
       ]
     },
@@ -850,8 +909,50 @@
       "batch": "\u2605 1 FAIL \u2014 the defect review and F item predicted \u00b7 evidence auto-attached"
     },
     {
+      "id": "hybrid",
+      "phase": "11 \u00b7 Hybrid QA Agent",
+      "title": "Script first, agent where needed.",
+      "voice": "A separate run from written steps. Two cases settle without the agent. One script stops, so the agent takes over. One can\u2019t run in a browser, so it never opens one.",
+      "duration": 5400,
+      "ui": "hybrid",
+      "env": "Staging \u00b7 US \u00b7 Desktop Chrome",
+      "selected": 4,
+      "cost": "$0.42 total",
+      "rows": [
+        {
+          "case": "Cart shows Add gift wrap \u00b7 $8.00",
+          "route": "Page probe",
+          "why": "Settled by reading one page",
+          "v": "PASS",
+          "cost": "$0.001"
+        },
+        {
+          "case": "Toggle wrap \u2192 subtotal +$8.00",
+          "route": "Script",
+          "why": "Every expected result asserted",
+          "v": "PASS",
+          "cost": "$0.001"
+        },
+        {
+          "case": "Ribbon preview follows chosen color",
+          "route": "Script \u2192 Agent",
+          "why": "Script stopped at step 2; agent took over",
+          "v": "PASS",
+          "cost": "$0.42"
+        },
+        {
+          "case": "Wrap API rejects a negative fee",
+          "route": "Blocked at start",
+          "why": "API test, not a browser test",
+          "v": "BLOCKED",
+          "cost": "$0"
+        }
+      ],
+      "batch": "2 settled without the agent \u00b7 1 agent run \u00b7 1 blocked \u00b7 3 pass, 0 fail"
+    },
+    {
       "id": "investigation",
-      "phase": "11 \u00b7 Investigation charter",
+      "phase": "12 \u00b7 Investigation charter",
       "title": "Exploratory QA Agent \u2014 approved charter.",
       "voice": "Draft from Story + merge findings \u2192 mandatory risks. Approver signs. Each risk settled with screenshots and checks \u2014 defect, validated, or inconclusive (never silent pass). Report: Coverage \u00b7 Outcomes \u00b7 Investigation \u00b7 Process.",
       "duration": 5400,
@@ -901,7 +1002,7 @@
     },
     {
       "id": "bva",
-      "phase": "12 \u00b7 BVA script",
+      "phase": "13 \u00b7 BVA script",
       "title": "Product page check without a model \u00b7 $0.",
       "voice": "A Playwright script walks the option groups: picks a non-default size, width and color, reloads, adds to bag, checks the cart matches the page, then changes an option in Edit Cart.",
       "duration": 5000,
@@ -936,7 +1037,7 @@
     },
     {
       "id": "pagespeed",
-      "phase": "13 \u00b7 PageSpeed QA",
+      "phase": "14 \u00b7 PageSpeed QA",
       "title": "Perf test: FAIL mobile cart.",
       "voice": "QA performance check: lab metrics plus an AI verdict on whether the mobile cart is ready to sign off.",
       "duration": 5000,
@@ -983,7 +1084,7 @@
     },
     {
       "id": "evidence",
-      "phase": "14 \u00b7 Evidence",
+      "phase": "15 \u00b7 Evidence",
       "title": "FAIL = proof pack.",
       "voice": "Video, step log, DOM quote, network line \u2014 enough to trust or dismiss without reproducing from memory.",
       "duration": 4000,
@@ -1025,7 +1126,7 @@
     },
     {
       "id": "bug",
-      "phase": "15 \u00b7 Human gate",
+      "phase": "16 \u00b7 Human gate",
       "title": "Defect card \u2014 you decide.",
       "voice": "Nothing auto-files. Code review, the CUA FAIL and Investigation all point to F1. You choose: File defect, Test problem, Environment or Skip. The BVA color label bug waits as its own card.",
       "duration": 4200,
@@ -1051,7 +1152,7 @@
     },
     {
       "id": "learning",
-      "phase": "16 \u00b7 Learning Engine",
+      "phase": "17 \u00b7 Learning Engine",
       "title": "Learning model \u2192 rules on prompts.",
       "voice": "A free scan picks up QC edits and wrong CUA verdicts. The Learning analyse model groups them into rules. You validate once, and they apply to generation, review and CUA prompts, with repeat tracking.",
       "duration": 5000,
@@ -1085,12 +1186,12 @@
     },
     {
       "id": "opcost",
-      "phase": "17 \u00b7 QA run cost",
-      "title": "This QA loop: $9.37.",
-      "voice": "Generate, dedupe verify, code review, QC + gate, CUA, learning analyse and PageSpeed. BVA costs $0.",
+      "phase": "18 \u00b7 QA run cost",
+      "title": "This QA loop: $9.79.",
+      "voice": "Generate, dedupe verify, code review, QC + gate, CUA, Hybrid, learning analyse and PageSpeed. BVA costs $0.",
       "duration": 4600,
       "ui": "opcost",
-      "total": "$9.37",
+      "total": "$9.79",
       "parts": [
         {
           "l": "Generate + coverage",
@@ -1098,9 +1199,9 @@
           "calls": "draft + prove"
         },
         {
-          "l": "Dedupe verify",
-          "v": "$0.18",
-          "calls": "pairwise merge checks"
+          "l": "CUA, Hybrid + Investigation",
+          "v": "$3.86",
+          "calls": "Test Set $1.93 \u00b7 Describe $0.36 \u00b7 Investigation $1.12 \u00b7 step check $0.03 \u00b7 Hybrid $0.42"
         },
         {
           "l": "MR review (for tests)",
@@ -1113,14 +1214,14 @@
           "calls": "reviewer + lint pass"
         },
         {
-          "l": "CUA + Investigation",
-          "v": "$3.44",
-          "calls": "Test Set $1.93 \u00b7 Describe $0.36 \u00b7 Investigation $1.12 \u00b7 step check $0.03"
-        },
-        {
           "l": "Learning analyse",
           "v": "$0.24",
           "calls": "scan + model rules"
+        },
+        {
+          "l": "Dedupe verify",
+          "v": "$0.18",
+          "calls": "pairwise merge checks"
         },
         {
           "l": "PageSpeed QA",
@@ -1137,16 +1238,12 @@
     },
     {
       "id": "done",
-      "phase": "18 \u00b7 Done",
+      "phase": "19 \u00b7 Done",
       "title": "QA loop complete.",
       "voice": "Cases authored and proven \u00b7 agent found F1 \u00b7 evidence ready \u00b7 you file or skip. Re-GO or scroll the tour.",
       "duration": 0,
       "ui": "done",
       "summary": [
-        {
-          "l": "Claude MCP",
-          "v": "/status \u00b7 /cases \u00b7 /save \u00b7 same run"
-        },
         {
           "l": "Dedupe",
           "v": "61 \u2192 47 \u00b7 9 merge groups"
@@ -1154,6 +1251,10 @@
         {
           "l": "Suite QC + gate",
           "v": "47 cases \u00b7 96/100"
+        },
+        {
+          "l": "Claude MCP",
+          "v": "/status \u00b7 /cases \u00b7 /save \u00b7 same run"
         },
         {
           "l": "Describe CUA",
@@ -1164,6 +1265,10 @@
           "v": "1 FAIL \u00b7 F1 on screen"
         },
         {
+          "l": "Hybrid",
+          "v": "2 without agent \u00b7 1 agent \u00b7 1 blocked"
+        },
+        {
           "l": "Investigation",
           "v": "2 defects \u00b7 2 validated"
         },
@@ -1172,16 +1277,16 @@
           "v": "1 FAIL \u00b7 color label \u00b7 $0"
         },
         {
-          "l": "Learning model",
-          "v": "3 rules on prompts"
-        },
-        {
           "l": "PageSpeed QA",
           "v": "FAIL mobile"
         },
         {
+          "l": "Learning model",
+          "v": "3 rules on prompts"
+        },
+        {
           "l": "QA AI spend",
-          "v": "$9.37"
+          "v": "$9.79"
         },
         {
           "l": "Next",
