@@ -1219,3 +1219,79 @@ body.launching .layer-go .landing {
 .scene[data-id="mcp-claude"] .body { max-width: none; }
 .mcp-cols .mcp-thread li { display: grid; grid-template-columns: 3.9rem minmax(0, 1fr); align-items: center; gap: 0.5rem; }
 .mcp-cols .mcp-thread .mcp-who { margin: 0; }
+
+/* ===== Tour fit: tall tablet portrait ===== */
+@media (min-width: 601px) and (max-width: 900px) and (min-height: 800px) {
+  .layer-tour .stage-shell { height: calc(100dvh - 12rem); max-height: min(860px, calc(100dvh - 12rem)); }
+  .layer-tour .plat-grid, .layer-tour .card-grid, .layer-tour .run-panels { grid-template-columns: 1fr 1fr; }
+  .layer-tour .steps-row { grid-template-columns: repeat(3, 1fr); }
+  .layer-tour .gate-layout { grid-template-columns: 120px 1fr; }
+}
+
+/* ===== Tour fit: phones. Use the whole screen, then tighten each chapter ===== */
+@media (max-width: 600px) and (min-height: 500px) {
+  .layer-tour { padding: 3.9rem 0.5rem 4.3rem; }
+  .layer-tour .stage-shell { height: calc(100dvh - 8.2rem); max-height: calc(100dvh - 8.2rem); }
+  .layer-tour .scroll-hint { display: none; }
+  .layer-tour .stage-meta { margin-bottom: 0.3rem; }
+  .scene { padding: 0.7rem; }
+  .scene h2 { font-size: 1.18rem; max-width: none; margin-bottom: 0.3rem; }
+  .scene .body { font-size: 0.76rem; line-height: 1.38; margin-bottom: 0.5rem; }
+  .scene .pill { font-size: 0.62rem; padding: 0.1rem 0.4rem; }
+  .scene .pill-row { gap: 0.25rem; margin-bottom: 0.4rem; }
+
+  .scene .stats, .scene .steps-row, .scene .plat-grid, .scene .card-grid, .scene .run-panels { grid-template-columns: 1fr 1fr; gap: 0.35rem; }
+  .scene .stat { padding: 0.5rem 0.55rem; }
+  .scene .stat span { font-size: 0.66rem; }
+  .scene .mini-card, .scene .step, .scene .run-panel { padding: 0.45rem 0.5rem; border-radius: 10px; }
+  .scene .step { min-height: 0; }
+  .scene .mini-card h3, .scene .step strong { font-size: 0.76rem; margin: 0.05rem 0 0.15rem; }
+  .scene .mini-card p, .scene .step p { font-size: 0.66rem; line-height: 1.32; }
+  .scene .plat-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .scene .run-panel h3 { font-size: 0.74rem !important; margin-top: 0.25rem !important; }
+  .scene .run-panel ol { font-size: 0.66rem; line-height: 1.32; padding-left: 0.9rem; margin-top: 0.25rem; }
+
+  .scene .ticket-box { padding: 0.55rem 0.65rem; }
+  .scene .ticket-box h3 { font-size: 0.82rem; margin: 0.15rem 0 0.3rem; }
+  .scene .ticket-box ul { font-size: 0.72rem; line-height: 1.35; }
+
+  .scene .points { gap: 0.3rem; }
+  .scene .points li { font-size: 0.76rem; padding: 0.4rem 0.55rem; }
+
+  .scene .mr-row { grid-template-columns: 1fr; gap: 0.35rem; }
+  .scene .mr-card { padding: 0.45rem 0.55rem; font-size: 0.7rem; line-height: 1.32; }
+  .scene .mr-card header { margin-bottom: 0; }
+  .scene .bug-line { margin-top: 0.25rem; padding-top: 0.25rem; }
+  .scene .bug-line div { margin-top: 0.1rem !important; }
+
+  .scene .gate-layout { grid-template-columns: 1fr; gap: 0.4rem; }
+  .scene .score-orb { display: flex; align-items: baseline; justify-content: center; gap: 0.4rem; }
+  .scene .score-orb .big { font-size: 2rem; }
+  .scene .param { grid-template-columns: 100px 1fr 24px; font-size: 0.7rem; margin-bottom: 0.15rem; }
+  .scene .note { margin-top: 0.4rem; font-size: 0.7rem; }
+
+  .scene[data-id="mcp-claude"] .pill-row .pill:nth-child(3) { display: none; }
+  .scene .mcp-cols { grid-template-columns: 1fr; gap: 0.45rem; margin-top: 0; }
+  .scene .mcp-cols .mcp-thread { gap: 0.2rem; }
+  .scene .mcp-cols .mcp-thread li { grid-template-columns: 3.2rem minmax(0, 1fr); padding: 0.22rem 0.45rem; font-size: 0.68rem; line-height: 1.3; gap: 0.3rem; }
+  .scene .mcp-thread .mcp-who { font-size: 0.56rem; }
+  .scene .mcp-angara .mcp-text { font-size: 0.64rem; }
+  .scene .mcp-cmds-head { font-size: 0.6rem; margin-bottom: 0; }
+  .scene .mcp-cols .mcp-cmds { grid-template-columns: 1fr 1fr; gap: 0.25rem; margin-top: 0.25rem; }
+  .scene .mcp-cmds li { padding: 0.25rem 0.35rem; gap: 0.15rem; font-size: 0.62rem; line-height: 1.3; align-content: start; }
+  .scene .mcp-cmds .cmd { font-size: 0.62rem; padding: 0.05rem 0.25rem; }
+}
+/* Short or very narrow phones (toolbars open, 320px wide) */
+@media (max-width: 600px) and (min-height: 500px) and (max-height: 580px), (max-width: 340px) and (min-height: 500px) {
+  .scene { padding: 0.5rem 0.55rem; }
+  .scene h2 { font-size: 1.04rem; }
+  .scene .body { font-size: 0.7rem; line-height: 1.3; margin-bottom: 0.35rem; }
+  .scene .plat-grid, .scene .steps-row { gap: 0.25rem; }
+  .scene .plat-grid .mini-card, .scene .step { padding: 0.28rem 0.4rem; }
+  .scene .plat-grid .mini-card h3, .scene .step strong { font-size: 0.68rem; margin: 0 0 0.05rem; }
+  .scene .plat-grid .mini-card p, .scene .step p, .scene .run-panel ol { font-size: 0.6rem; line-height: 1.25; }
+  .scene .mr-card { padding: 0.3rem 0.45rem; font-size: 0.65rem; }
+  .scene .run-panel { padding: 0.35rem 0.4rem; }
+  .scene .mcp-cmds li span { display: none; }
+  .scene .mcp-cols .mcp-thread li { padding: 0.15rem 0.4rem; font-size: 0.64rem; }
+}
