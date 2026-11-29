@@ -8,6 +8,23 @@ const HOLD_UNTIL = 0.68;
 const BLEND_END = 0.94;
 /** Keyboard nudge as fraction of one chapter. */
 const KEY_STEP = 0.22;
+/** Autopilot pace: how long a viewer gets to read, in ms. Raise MS_PER_WORD to slow everything. */
+const MS_PER_WORD = 190;
+const BLOCK_BASE_MS = 300;
+const BLOCK_MIN_MS = 700;
+const BLOCK_MAX_MS = 4200;
+const INTRO_MIN_MS = 2500;
+const INTRO_MAX_MS = 6500;
+const END_HOLD_MS = 2200;
+const SCROLL_PAD = 56;
+const STAGE_BLOCKS = [
+  '.pill-row', '.ticket-box > h3', '.ticket-box li', '.meta-cell', '.mr-card header', '.bug-line',
+  '.checklist li', '#gen-result', '.case-preview > *', '.cua-steps li', '#dedupe-list li',
+  '#investig-list li', '.mcp-thread li', '.advisory-list li', '.intent-box', '.plan-list li',
+  '.score-orb', '.param', '.metric', '.ai-verdict', '.ai-bullets li', '.evidence-list li',
+  '.bug-card h3', '.bug-actions', '.learn-rules li', '.opcost-hero', '.opcost-list li',
+  '.summary-grid > div', '.done-cta', '.result-banner', '.note', '.stats > *',
+].join(', ');
 let data = null;
 let scenes = [];
 let activeScene = -1;
@@ -15,7 +32,7 @@ let step = -1;
 let timer = null;
 let paused = false;
 let checklistTimers = [];
-let crawlOnResume = false;
+let replayOnResume = false;
 let mode = 'home';
 let lastMeta = -1;
 let scrollTarget = 0;
@@ -31,9 +48,6 @@ let apTickRaf = 0;
 let apStepStarted = 0;
 let apStepDur = 0;
 let apElapsedBeforePause = 0;
-/** Content auto-scroll through tall frames */
-let contentScrollRaf = 0;
-let contentScrollState = null;
 /** After user wheel/keys, crawl yields until this timestamp */
 let userScrollUntil = 0;
 
@@ -1285,169 +1299,61 @@ function noteUserScroll() {
 function revealInStage(node) {
   const port = document.getElementById('journey');
   if (!node || !port || paused) return;
+  if (performance.now() < userScrollUntil) return; // the viewer is scrolling
   const pRect = port.getBoundingClientRect();
   const nRect = node.getBoundingClientRect();
-  const pad = 24;
-  let delta = 0;
-  if (nRect.bottom > pRect.bottom - pad) delta = nRect.bottom - pRect.bottom + pad;
-  else if (nRect.top < pRect.top + pad) delta = -(pRect.top - nRect.top + pad);
-  if (!delta) return;
-  // Only move down during autopilot — never yank back against crawl/user
+  const below = nRect.bottom - pRect.bottom + SCROLL_PAD;
+  if (below <= 0) return; // already in view: do not move
+  // Only move down, and never push the top of the new block out of sight.
+  const delta = Math.min(below, nRect.top - pRect.top - 16);
   if (delta > 0) port.scrollBy({ top: delta, behavior: 'smooth' });
 }
 
-function stopContentScroll() {
-  if (contentScrollRaf) cancelAnimationFrame(contentScrollRaf);
-  contentScrollRaf = 0;
-  contentScrollState = null;
+function wordCount(text) {
+  return String(text || '').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 }
 
-function contentScrollMax(port) {
-  return Math.max(0, port.scrollHeight - port.clientHeight);
+function readMs(words) {
+  return clamp(BLOCK_BASE_MS + words * MS_PER_WORD, BLOCK_MIN_MS, BLOCK_MAX_MS);
 }
 
-function runContentScrollTick(now) {
-  const st = contentScrollState;
-  if (!st) {
-    contentScrollRaf = 0;
-    return;
-  }
-  if (paused) {
-    contentScrollRaf = 0; // hard stop while paused — manual scroll only
-    return;
-  }
-  // User is scrolling — don't fight the wheel/keys
-  if (now < userScrollUntil) {
-    contentScrollRaf = requestAnimationFrame(runContentScrollTick);
-    return;
-  }
-  if (!st.started) st.started = now;
-  // Live max — content grows as checklist/result appear
-  const max = contentScrollMax(st.port);
-  if (max < 8) {
-    contentScrollRaf = requestAnimationFrame(runContentScrollTick);
-    return;
-  }
-  const elapsed = st.elapsedBeforePause + (now - st.started);
-  const t = clamp(elapsed / st.dur, 0, 1);
-  const eased = t * t * (3 - 2 * t);
-  const target = max * eased;
-  // Monotonic: never pull scroll backward (reveals / user may be ahead)
-  if (target > st.port.scrollTop) st.port.scrollTop = target;
-  if (t < 1) contentScrollRaf = requestAnimationFrame(runContentScrollTick);
-  else {
-    // Ensure bottom on finish
-    if (st.port.scrollTop < max - 2) st.port.scrollTop = max;
-    contentScrollRaf = 0;
-    contentScrollState = null;
-  }
-}
-
-/**
- * Slow crawl top→bottom over the step. Recalc max each frame.
- * Yields to user input; hard-stops on pause.
- */
-function startContentAutoScroll(duration) {
-  stopContentScroll();
-  const port = document.getElementById('journey');
-  if (!port) return;
-  later(() => {
-    if (mode !== 'journey') return;
-    const dur = Math.max(2200, Math.min((duration || 4500) * 0.88, 10000));
-    contentScrollState = {
-      port,
-      dur,
-      started: performance.now(),
-      elapsedBeforePause: 0,
-    };
-    contentScrollRaf = requestAnimationFrame(runContentScrollTick);
-  }, 240);
-}
-
-/** After list animations, ease to bottom once more content is painted. */
-function scheduleTailScroll(duration) {
-  const at = Math.max(1000, Math.min((duration || 4500) * 0.62, 5500));
-  later(() => {
-    const port = document.getElementById('journey');
-    if (!port) return;
-    const max = contentScrollMax(port);
-    if (max > 8) {
-      userScrollUntil = performance.now() + 900;
-      port.scrollTo({ top: max, behavior: 'smooth' });
-    }
-  }, at);
-}
-
-function pauseContentScrollClock() {
-  if (!contentScrollState) return;
-  if (contentScrollState.started) {
-    contentScrollState.elapsedBeforePause += performance.now() - contentScrollState.started;
-    contentScrollState.started = 0;
-  }
-  if (contentScrollRaf) cancelAnimationFrame(contentScrollRaf);
-  contentScrollRaf = 0;
-}
-
-function resumeContentScrollClock() {
-  if (!contentScrollState || paused) return;
-  contentScrollState.started = performance.now();
-  if (!contentScrollRaf) contentScrollRaf = requestAnimationFrame(runContentScrollTick);
-}
-
-function animateGenerate() {
-  const items = [...document.querySelectorAll('#gen-list li')];
-  items.forEach((node, i) => {
-    later(() => {
-      node.classList.add('on');
-      revealInStage(node);
-    }, 320 + i * 520);
-  });
-  later(() => {
-    const r = document.getElementById('gen-result');
-    if (r) r.hidden = false;
-    const p = document.getElementById('gen-preview');
-    if (p) p.hidden = false;
-    revealInStage(r || p);
-    if (p) later(() => revealInStage(p.lastElementChild || p), 450);
-  }, 320 + items.length * 520 + 200);
-}
-
-function animateCua() {
-  const sel = document.getElementById('mcp-thread')
-    ? '#mcp-thread li'
-    : document.getElementById('investig-list')
-      ? '#investig-list li'
-      : document.getElementById('dedupe-list')
-        ? '#dedupe-list li'
-        : '#cua-list li';
-  [...document.querySelectorAll(sel)].forEach((node, i) => {
-    later(() => {
-      node.classList.add('on');
-      revealInStage(node);
-    }, 280 + i * 560);
-  });
-}
-
-/** Walk stage blocks top→bottom; scroll card as each enters view. */
-function animateStageWalk() {
+/** Readable blocks of the current step, top to bottom (outermost match only). */
+function stageBlocks() {
   const stage = document.getElementById('j-stage');
-  if (!stage) return;
-  const nodes = [
-    ...stage.querySelectorAll(
-      '.ticket-box li, .meta-cell, .mr-card, .bug-line, .param, .meta-grid .meta-cell, .advisory-list li, .evidence-list li, .bug-card h3, .bug-card .plan-list li, .bug-actions, .metric, .ai-verdict, .ai-bullets li, .result-banner, .summary-grid > div, .done-cta, .intent-box, .pill-row, .learn-rules li, .opcost-list li, .opcost-hero',
-    ),
-  ].filter((n, i, arr) => !arr.some((other, j) => j !== i && other.contains(n) && other !== n));
-  if (!nodes.length) {
-    later(() => revealInStage(stage.lastElementChild || stage), 300);
-    return;
-  }
-  const gap = Math.min(640, Math.max(320, Math.floor(3600 / Math.max(nodes.length, 1))));
-  nodes.forEach((node, i) => {
+  if (!stage) return [];
+  const all = [...stage.querySelectorAll(STAGE_BLOCKS)];
+  return all.filter((n) => !all.some((other) => other !== n && other.contains(n)));
+}
+
+/** textContent glues neighbouring elements together, so count each text node on its own. */
+function blockWords(node) {
+  const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+  let words = 0;
+  while (walker.nextNode()) words += wordCount(walker.currentNode.nodeValue);
+  return words;
+}
+
+function showBlock(node) {
+  node.classList.add('on', 'ap-seen');
+  const hiddenBox = node.closest('[hidden]');
+  if (hiddenBox) hiddenBox.hidden = false;
+}
+
+/** Light up one block at a time and wait long enough to read it. Returns the step length in ms. */
+function playStage(j) {
+  const blocks = stageBlocks();
+  let at = clamp(wordCount(`${j.title} ${j.voice}`) * MS_PER_WORD, INTRO_MIN_MS, INTRO_MAX_MS);
+  blocks.forEach((node) => {
+    const ms = readMs(blockWords(node));
     later(() => {
-      node.classList.add('ap-seen');
+      showBlock(node);
       revealInStage(node);
-    }, 240 + i * gap);
+    }, at);
+    // A block taller than the card: show its lower part halfway through its reading time.
+    later(() => revealInStage(node), at + ms / 2);
+    at += ms;
   });
+  return Math.round(at + END_HOLD_MS);
 }
 
 function stopApTick() {
@@ -1506,11 +1412,10 @@ function showStep(i, opts = {}) {
   const stayPaused = !!opts.keepPaused && paused;
   clearTimers();
   stopApTick();
-  stopContentScroll();
   const journey = data.journey;
   if (i < 0 || i >= journey.length) return;
   step = i;
-  crawlOnResume = false;
+  replayOnResume = false;
   if (!stayPaused) setPaused(false);
 
   const j = journey[i];
@@ -1547,45 +1452,24 @@ function showStep(i, opts = {}) {
   } else setAurora('running');
 
   if (stayPaused) {
-    // Stay paused after Left/Right — no auto-advance / no crawl
+    // Stay paused after Left/Right: show the whole screen, replay at reading pace on Resume.
     const fill = document.getElementById('ap-fill-step');
     if (fill) fill.style.width = '0%';
-    apStepDur = j.duration || 0;
+    apStepDur = 0;
     apElapsedBeforePause = 0;
-    // Still paint list state fully so paused review sees complete screen
-    if (j.ui === 'generate') {
-      document.querySelectorAll('#gen-list li').forEach((n) => n.classList.add('on'));
-      const r = document.getElementById('gen-result');
-      const p = document.getElementById('gen-preview');
-      if (r) r.hidden = false;
-      if (p) p.hidden = false;
-    } else if (j.ui === 'mcp') {
-      document.querySelectorAll('#mcp-thread li').forEach((n) => n.classList.add('on'));
-    } else if (j.ui === 'dedupe') {
-      document.querySelectorAll('#dedupe-list li').forEach((n) => n.classList.add('on'));
-    } else if (j.ui === 'investigation') {
-      document.querySelectorAll('#investig-list li').forEach((n) => n.classList.add('on'));
-    } else if (['cua-testset', 'cua-manual', 'cua-advisory', 'bva', 'hybrid'].includes(j.ui)) {
-      document.querySelectorAll('#cua-list li').forEach((n) => n.classList.add('on'));
-    }
-    crawlOnResume = true;
+    stageBlocks().forEach(showBlock);
+    replayOnResume = true;
     focusJourneyCard();
     return;
   }
 
-  const listUi = ['generate', 'mcp', 'dedupe', 'cua-testset', 'cua-manual', 'cua-advisory', 'investigation', 'bva', 'hybrid'].includes(j.ui);
-  if (j.ui === 'generate') animateGenerate();
-  else if (listUi) animateCua();
-  else animateStageWalk();
-  // List UIs: follow items + tail scroll. Static tall UIs: live-max crawl.
-  if (listUi) scheduleTailScroll(j.duration || 4000);
-  else startContentAutoScroll(j.duration || 4000);
-
-  startApTick(j.duration);
-  if (j.duration > 0) {
+  const total = playStage(j);
+  const autoNext = j.duration > 0; // the last step stays on screen
+  startApTick(autoNext ? total : 0);
+  if (autoNext) {
     timer = setTimeout(() => {
       if (!paused) showStep(i + 1);
-    }, j.duration);
+    }, total);
   }
 }
 
@@ -1623,7 +1507,6 @@ function startJourney() {
 function exitJourney() {
   clearTimers();
   stopApTick();
-  stopContentScroll();
   step = -1;
   mode = 'home';
   setPaused(false);
@@ -1675,18 +1558,18 @@ function setPaused(next) {
   if (state) state.textContent = paused ? 'Paused' : 'Auto-running';
   if (paused && !was) {
     apElapsedBeforePause += performance.now() - apStepStarted;
-    pauseContentScrollClock();
     clearStepTimer();
     holdTasks();
     focusJourneyCard();
   } else if (!paused && was) {
     apStepStarted = performance.now();
     if (apStepDur > 0 && apElapsedBeforePause < apStepDur) runApTick();
-    resumeContentScrollClock();
     resumeTasks();
-    if (crawlOnResume) {
-      crawlOnResume = false;
-      startContentAutoScroll(apStepDur);
+    if (replayOnResume) {
+      replayOnResume = false;
+      const port = document.getElementById('journey');
+      if (port) port.scrollTop = 0;
+      startApTick(playStage(data.journey[step]));
     }
   }
 }

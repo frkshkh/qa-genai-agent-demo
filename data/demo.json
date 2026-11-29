@@ -23,7 +23,7 @@
       "stats": [
         {
           "v": "LIVE",
-          "l": "CUA catches the price bug"
+          "l": "toast says added \u00b7 total is wrong"
         },
         {
           "v": "47",
@@ -48,22 +48,22 @@
         {
           "bad": true,
           "h": "Paste from chat",
-          "p": "Reads fine. Dies on the real cart total."
+          "p": "Invents a $10 fee. The Story says $8."
         },
         {
           "bad": true,
           "h": "Manual-only TMS",
-          "p": "No merge findings \u2192 no failure tests."
+          "p": "Never reads the diff. A success toast on a 500 slips through."
         },
         {
           "bad": true,
           "h": "One CUA mode",
-          "p": "No charter risks, no Describe, no $0 PDP script."
+          "p": "Nobody scripts \u201crefresh mid-save\u201d, so nobody tests it."
         },
         {
           "bad": true,
           "h": "Lighthouse PDF",
-          "p": "No AI ship / no-ship \u00b7 no $ per op."
+          "p": "Scores 58. Still no ship or hold."
         }
       ]
     },
@@ -108,7 +108,7 @@
     {
       "id": "cr",
       "kicker": "Review first",
-      "title": "Merge findings \u2192 tests.",
+      "title": "A bug found before any test runs.",
       "body": "Runs alongside setup. Three merge requests, shared files reviewed once. Each HIGH/MEDIUM bug becomes an F item the suite must prove.",
       "mrs": [
         {
@@ -186,7 +186,7 @@
         "9 merge groups \u00b7 14 cases folded in",
         "2 pairs rejected",
         "0 coverage undos",
-        "Merge mode \u00b7 not blind delete"
+        "Look-alike UI + API pair: both kept"
       ]
     },
     {
@@ -195,7 +195,7 @@
       "title": "QC before the quality gate.",
       "body": "Step linter, Fix with AI, baseline compare vs saved set. Then the eight-score quality gate.",
       "highlights": [
-        "Unclear-step lint",
+        "Invented $10 fee flagged (Story: $8)",
         "QC fixes applied to a copy",
         "Baseline NEW/UPDATE",
         "CUA export gate OK"
@@ -253,34 +253,33 @@
     {
       "id": "mcp-claude",
       "kicker": "Claude connector",
-      "title": "Angara QA inside Claude.",
+      "title": "Run QA by chatting with Claude.",
       "body": "Hosted MCP connector, not a separate bot. Slash commands run as your Angara user with your permissions. Works in claude.ai (OAuth) or Claude Code (personal token).",
-      "runId": "gen-shop2048-m7k2",
-      "whoami": "QA engineer (sample) \u00b7 generate:create \u00b7 test-sets:create",
+      "whoami": "QA engineer (sample) \u00b7 your permissions",
       "thread": [
         {
           "who": "you",
-          "text": "/status gen-shop2048-m7k2"
+          "text": "/review-mr <link to !1042>"
         },
         {
           "who": "angara",
-          "text": "Complete \u00b7 47 cases \u00b7 quality gate 96/100"
+          "text": "HIGH F1 \u00b7 wrap API 500, UI still says success"
         },
         {
           "who": "you",
-          "text": "/cases gen-shop2048-m7k2 8"
+          "text": "/cua-run-cases staging TS-SHOP-2048"
         },
         {
           "who": "angara",
-          "text": "#8 High \u00b7 API 500 must not toast success (F1) \u00b7 From CR"
+          "text": "6 cases \u00b7 est. $1.93 \u00b7 run them?"
         },
         {
           "who": "you",
-          "text": "/save TS-SHOP-2048"
+          "text": "yes"
         },
         {
           "who": "angara",
-          "text": "Saved to TS-SHOP-2048 \u00b7 duplicates already in the set skipped"
+          "text": "5 pass \u00b7 1 FAIL (F1) \u00b7 report ready"
         }
       ],
       "commands": [
@@ -289,12 +288,12 @@
           "p": "AI-first suite \u00b7 dedupe \u00b7 QC \u00b7 gate"
         },
         {
-          "cmd": "/status \u00b7 /cases",
-          "p": "Poll progress \u00b7 read cases in chat"
+          "cmd": "/review-mr <link>",
+          "p": "Merge request review \u00b7 bugs to test"
         },
         {
-          "cmd": "/revise <feedback>",
-          "p": "Patch round \u2014 coverage guard on removals"
+          "cmd": "/cua-run-cases",
+          "p": "Cost first \u00b7 runs after your yes"
         },
         {
           "cmd": "/save [set]",
@@ -312,8 +311,8 @@
           "tag": "Describe",
           "h": "Manual \u00b7 plain English",
           "lines": [
-            "\u201cToggle wrap \u2026 subtotal +$8.00\u201d",
-            "AI step check before run",
+            "\u201cSave wrap, refresh, turn off\u201d",
+            "Does the $8 leave the total?",
             "$0.36 \u00b7 6 steps"
           ]
         },
@@ -321,8 +320,8 @@
           "tag": "Test Set",
           "h": "TS-SHOP-2048",
           "lines": [
-            "6 picked \u00b7 step-priced estimate",
-            "FAIL on F1 \u2014 wrong subtotal on screen",
+            "Toast says \u201cadded\u201d",
+            "Total stays wrong: FAIL (F1)",
             "Recording + DOM check"
           ]
         },
@@ -330,18 +329,18 @@
           "tag": "Investigation",
           "h": "Exploratory \u00b7 charter",
           "lines": [
-            "Draft from Story + F risks",
-            "Approver signs \u00b7 mandatory risks",
-            "Coverage / Outcomes / Process report"
+            "Tests what nobody scripted",
+            "Refresh mid-save: fee stays, wrap off",
+            "Approver signs the risks first"
           ]
         },
         {
           "tag": "BVA script",
           "h": "Northwind trail boot PDP",
           "lines": [
-            "M1\u2013M5 \u00b7 cart matches product page",
-            "$0 \u00b7 ~48 s",
-            "Catches wrong option label"
+            "Page says Midnight, cart says Navy",
+            "M1\u2013M5 option checks",
+            "$0 \u00b7 ~48 s \u00b7 no model"
           ]
         }
       ]
@@ -349,8 +348,8 @@
     {
       "id": "hybrid",
       "kicker": "Hybrid QA Agent",
-      "title": "Script first. Agent where needed.",
-      "body": "One more way, for written test steps. Each case tries the cheapest proof first, and the report shows what settled it.",
+      "title": "Type the steps. It picks the proof.",
+      "body": "Write steps or plain English. Each case tries the cheapest proof first, and the report shows what settled it.",
       "ladder": [
         {
           "n": "1",
@@ -359,13 +358,13 @@
         },
         {
           "n": "2",
-          "h": "Page probe",
-          "p": "Optional. Reads on one page, checked directly."
+          "h": "Quick checks",
+          "p": "Optional. One-page reads, Add to Bag timing."
         },
         {
           "n": "3",
           "h": "Script",
-          "p": "A Playwright test from your steps."
+          "p": "Writes a Playwright test from your steps."
         },
         {
           "n": "4",
@@ -375,30 +374,30 @@
       ],
       "rows": [
         {
-          "case": "Cart shows Add gift wrap \u00b7 $8.00",
-          "route": "Page probe",
-          "why": "Settled by reading one page",
-          "v": "PASS",
-          "cost": "$0.001"
-        },
-        {
-          "case": "Toggle wrap \u2192 subtotal +$8.00",
+          "case": "Home \u2192 pick a boot \u2192 Add to Bag \u2192 checkout",
+          "why": "Plain English in, test script written for you",
           "route": "Script",
-          "why": "Every expected result asserted",
           "v": "PASS",
           "cost": "$0.001"
         },
         {
-          "case": "Ribbon preview follows chosen color",
-          "route": "Script \u2192 Agent",
-          "why": "Script stopped at step 2; agent took over",
+          "case": "Planted-bug test: price must be $142.00",
+          "why": "Test copy shows $214.00 on purpose. Caught",
+          "route": "Probe \u2192 Script \u2192 Agent",
+          "v": "FAIL",
+          "cost": "$0.38"
+        },
+        {
+          "case": "Add to Bag responds within 2 s",
+          "why": "3 guest runs: 1.4 \u00b7 1.1 \u00b7 1.2 s. Timed without AI",
+          "route": "Timing check",
           "v": "PASS",
-          "cost": "$0.42"
+          "cost": "$0.001"
         },
         {
           "case": "Wrap API rejects a negative fee",
-          "route": "Blocked at start",
           "why": "API test, not a browser test",
+          "route": "Blocked at start",
           "v": "BLOCKED",
           "cost": "$0"
         }
@@ -461,8 +460,8 @@
     {
       "id": "ingest",
       "phase": "01 \u00b7 Ingest",
-      "title": "Northwind Story loaded.",
-      "voice": "SHOP-2048 \u00b7 gift wrap on cart. Design frames, comments, three merge requests. Understand First already mapped ticket vs diff.",
+      "title": "A gap, before a single test.",
+      "voice": "SHOP-2048 \u00b7 gift wrap on cart. Before any case is written, Understand First compares the ticket with the code diff and shows what the code only partly covers.",
       "duration": 4000,
       "ui": "ticket",
       "ticket": {
@@ -479,7 +478,7 @@
         "meta": [
           {
             "k": "Understand First",
-            "v": "4 done \u00b7 1 partial \u00b7 wrap API not in diff yet"
+            "v": "4 covered \u00b7 1 partial: checkout wrap icon"
           },
           {
             "k": "Comments",
@@ -499,7 +498,7 @@
     {
       "id": "cr",
       "phase": "02 \u00b7 Code review",
-      "title": "Bugs become F1 / F2.",
+      "title": "Bug F1 found before any test runs.",
       "voice": "While setup runs, three merge requests are reviewed and shared files are read once. Findings go into generation, so cases must check each bug.",
       "duration": 4800,
       "ui": "cr",
@@ -549,7 +548,7 @@
       "id": "generate",
       "phase": "03 \u00b7 AI generate",
       "title": "61 cases drafted from Story + diffs.",
-      "voice": "Ledger from the Story first, then change cases from the diff. The coverage check refuses \u201cprobably covered.\u201d",
+      "voice": "Cases come from the Story first, then from the diff: the error that still says success, paying while wrap is saving, a guest signing in. The coverage check refuses \u201cprobably covered.\u201d",
       "duration": 5200,
       "ui": "generate",
       "progress": [
@@ -585,21 +584,22 @@
       "result": "61 cases drafted \u00b7 ~$3.90 \u00b7 dedupe \u2192 QC \u2192 gate",
       "casesPreview": [
         {
-          "n": 2,
-          "p": "Critical",
-          "s": "Toggle wrap \u2192 subtotal shows +$8.00"
-        },
-        {
           "n": 8,
           "p": "High",
           "s": "API 500 must not toast success (F1)",
           "badge": "From CR"
         },
         {
-          "n": 9,
+          "n": 15,
           "p": "High",
-          "s": "No wrap toggle on CA catalog (F2)",
-          "badge": "Scope"
+          "s": "Pay stays disabled while wrap is saving",
+          "badge": "Race"
+        },
+        {
+          "n": 3,
+          "p": "High",
+          "s": "Guest bag keeps wrap after sign-in",
+          "badge": "Journey"
         },
         {
           "n": 12,
@@ -672,8 +672,8 @@
         },
         {
           "l": "Assumptions",
-          "v": "2 invented values flagged",
-          "tone": "ok"
+          "v": "2 invented values \u00b7 e.g. $10 fee, Story says $8",
+          "tone": "warn"
         },
         {
           "l": "QC fixes applied",
@@ -768,8 +768,8 @@
     {
       "id": "mcp-generate",
       "phase": "07 \u00b7 Claude MCP",
-      "title": "Same run, from Claude.",
-      "voice": "Prefer chat? /generate in Claude starts this same pipeline. Here Claude reads the finished run and saves it, with your token and your permissions.",
+      "title": "Ask in chat: which cases came from the bugs?",
+      "voice": "Prefer chat? /generate in Claude starts this same pipeline. Here you ask Claude about the finished run in plain words, then save it, with your own permissions.",
       "duration": 4800,
       "ui": "mcp",
       "whoami": "QA engineer (sample) \u00b7 generate:create \u00b7 test-sets:create",
@@ -785,11 +785,11 @@
         },
         {
           "who": "you",
-          "text": "/cases gen-shop2048-m7k2 8"
+          "text": "Which cases came from the code review bugs?"
         },
         {
           "who": "angara",
-          "text": "#8 High \u00b7 API 500 must not toast success (F1) \u00b7 From CR"
+          "text": "#8 API 500 \u2260 success toast (F1) \u00b7 #9 no wrap in Canada (F2)"
         },
         {
           "who": "you",
@@ -805,7 +805,7 @@
     {
       "id": "cua-advisory",
       "phase": "08 \u00b7 CUA load checks",
-      "title": "Smart batch before browsers spin up.",
+      "title": "3 extra runs cut before they start.",
       "voice": "Untick what no page can judge. Group read-only checks that share a setup. An AI step check fixes vague Describe lists, so fewer runs are wasted.",
       "duration": 4600,
       "ui": "cua-advisory",
@@ -840,11 +840,11 @@
     {
       "id": "cua-manual",
       "phase": "09 \u00b7 CUA \u00b7 Describe",
-      "title": "Plain English \u2192 live browser.",
-      "voice": "The tester types the intent. The agent opens the cart, turns on wrap and reads the total. No test syntax needed.",
+      "title": "Type a tricky journey. Watch it run.",
+      "voice": "The tester types it in plain English: wrap on, let it save, refresh, wrap off. The agent drives the browser and reads the total at each point. No test code.",
       "duration": 5200,
       "ui": "cua-manual",
-      "intent": "On staging Northwind: add Trail Boot size 10, open cart, turn on gift wrap, confirm subtotal increases by $8.00 and ribbon preview shows.",
+      "intent": "On staging Northwind: add Trail Boot size 10, turn on gift wrap, refresh the cart after it saves, then turn wrap off. Confirm $8.00 is added once and then leaves the total.",
       "verdict": "PASS",
       "cost": "$0.36 \u00b7 6 steps",
       "artifacts": [
@@ -852,18 +852,18 @@
         "DOM check"
       ],
       "plan": [
-        "Open /cart with boot in bag",
-        "Click Add gift wrap on line 1",
-        "Confirm ribbon preview color updates",
-        "Read subtotal \u2014 includes +$8.00 wrap fee",
-        "Toggle off \u2014 subtotal returns",
-        "Toggle on again \u2014 still +$8.00"
+        "Add Trail Boot size 10, open cart",
+        "Turn on gift wrap on line 1",
+        "Read subtotal: +$8.00 once",
+        "After it saves, refresh: fee not doubled",
+        "Turn wrap off",
+        "Read subtotal: $8.00 gone"
       ]
     },
     {
       "id": "cua-testset",
       "phase": "10 \u00b7 CUA \u00b7 Test Set",
-      "title": "Batch run \u2014 catches F1 on screen.",
+      "title": "The toast says \u201cadded\u201d. The total disagrees.",
       "voice": "The scripted case for F1 fails: toast says success but subtotal stuck. Agent saw it. Human gets recording \u2014 not a spreadsheet row.",
       "duration": 5400,
       "ui": "cua-testset",
@@ -911,49 +911,49 @@
     {
       "id": "hybrid",
       "phase": "11 \u00b7 Hybrid QA Agent",
-      "title": "Script first, agent where needed.",
-      "voice": "A separate run from written steps. Two cases settle without the agent. One script stops, so the agent takes over. One can\u2019t run in a browser, so it never opens one.",
-      "duration": 5400,
+      "title": "Wrong price? \u201cLooks fine\u201d is not a pass.",
+      "voice": "A separate run from typed steps. A whole buying journey becomes a script. A planted wrong price goes to the agent, which checks the exact value and fails it. Speed is timed without AI. The API case never opens a browser.",
+      "duration": 7000,
       "ui": "hybrid",
       "env": "Staging \u00b7 US \u00b7 Desktop Chrome",
       "selected": 4,
-      "cost": "$0.42 total",
+      "cost": "$0.38 total",
       "rows": [
         {
-          "case": "Cart shows Add gift wrap \u00b7 $8.00",
-          "route": "Page probe",
-          "why": "Settled by reading one page",
-          "v": "PASS",
-          "cost": "$0.001"
-        },
-        {
-          "case": "Toggle wrap \u2192 subtotal +$8.00",
+          "case": "Home \u2192 pick a boot \u2192 Add to Bag \u2192 checkout",
+          "why": "Plain English in, test script written for you",
           "route": "Script",
-          "why": "Every expected result asserted",
           "v": "PASS",
           "cost": "$0.001"
         },
         {
-          "case": "Ribbon preview follows chosen color",
-          "route": "Script \u2192 Agent",
-          "why": "Script stopped at step 2; agent took over",
+          "case": "Planted-bug test: price must be $142.00",
+          "why": "Test copy shows $214.00 on purpose. Caught",
+          "route": "Probe \u2192 Script \u2192 Agent",
+          "v": "FAIL",
+          "cost": "$0.38"
+        },
+        {
+          "case": "Add to Bag responds within 2 s",
+          "why": "3 guest runs: 1.4 \u00b7 1.1 \u00b7 1.2 s. Timed without AI",
+          "route": "Timing check",
           "v": "PASS",
-          "cost": "$0.42"
+          "cost": "$0.001"
         },
         {
           "case": "Wrap API rejects a negative fee",
-          "route": "Blocked at start",
           "why": "API test, not a browser test",
+          "route": "Blocked at start",
           "v": "BLOCKED",
           "cost": "$0"
         }
       ],
-      "batch": "2 settled without the agent \u00b7 1 agent run \u00b7 1 blocked \u00b7 3 pass, 0 fail"
+      "batch": "2 settled without the agent \u00b7 1 agent run \u00b7 1 blocked \u00b7 2 pass, 1 fail (planted price)"
     },
     {
       "id": "investigation",
       "phase": "12 \u00b7 Investigation charter",
-      "title": "Exploratory QA Agent \u2014 approved charter.",
+      "title": "Nobody scripted \u201crefresh mid-save\u201d.",
       "voice": "Draft from Story + merge findings \u2192 mandatory risks. Approver signs. Each risk settled with screenshots and checks \u2014 defect, validated, or inconclusive (never silent pass). Report: Coverage \u00b7 Outcomes \u00b7 Investigation \u00b7 Process.",
       "duration": 5400,
       "ui": "investigation",
@@ -1003,7 +1003,7 @@
     {
       "id": "bva",
       "phase": "13 \u00b7 BVA script",
-      "title": "Product page check without a model \u00b7 $0.",
+      "title": "Midnight on the page. Navy in the cart.",
       "voice": "A Playwright script walks the option groups: picks a non-default size, width and color, reloads, adds to bag, checks the cart matches the page, then changes an option in Edit Cart.",
       "duration": 5000,
       "ui": "bva",
@@ -1038,7 +1038,7 @@
     {
       "id": "pagespeed",
       "phase": "14 \u00b7 PageSpeed QA",
-      "title": "Perf test: FAIL mobile cart.",
+      "title": "Slow cart? The AI names the cause.",
       "voice": "QA performance check: lab metrics plus an AI verdict on whether the mobile cart is ready to sign off.",
       "duration": 5000,
       "ui": "pagespeed",
@@ -1085,7 +1085,7 @@
     {
       "id": "evidence",
       "phase": "15 \u00b7 Evidence",
-      "title": "FAIL = proof pack.",
+      "title": "Proof, not just \u201cit failed\u201d.",
       "voice": "Video, step log, DOM quote, network line \u2014 enough to trust or dismiss without reproducing from memory.",
       "duration": 4000,
       "ui": "evidence",
@@ -1127,7 +1127,7 @@
     {
       "id": "bug",
       "phase": "16 \u00b7 Human gate",
-      "title": "Defect card \u2014 you decide.",
+      "title": "Three checks, one bug. You decide.",
       "voice": "Nothing auto-files. Code review, the CUA FAIL and Investigation all point to F1. You choose: File defect, Test problem, Environment or Skip. The BVA color label bug waits as its own card.",
       "duration": 4200,
       "ui": "bug",
@@ -1153,7 +1153,7 @@
     {
       "id": "learning",
       "phase": "17 \u00b7 Learning Engine",
-      "title": "Learning model \u2192 rules on prompts.",
+      "title": "Fix it once. The next run knows.",
       "voice": "A free scan picks up QC edits and wrong CUA verdicts. The Learning analyse model groups them into rules. You validate once, and they apply to generation, review and CUA prompts, with repeat tracking.",
       "duration": 5000,
       "ui": "learning",
@@ -1187,11 +1187,11 @@
     {
       "id": "opcost",
       "phase": "18 \u00b7 QA run cost",
-      "title": "This QA loop: $9.79.",
+      "title": "This QA loop: $9.75.",
       "voice": "Generate, dedupe verify, code review, QC + gate, CUA, Hybrid, learning analyse and PageSpeed. BVA costs $0.",
       "duration": 4600,
       "ui": "opcost",
-      "total": "$9.79",
+      "total": "$9.75",
       "parts": [
         {
           "l": "Generate + coverage",
@@ -1200,8 +1200,8 @@
         },
         {
           "l": "CUA, Hybrid + Investigation",
-          "v": "$3.86",
-          "calls": "Test Set $1.93 \u00b7 Describe $0.36 \u00b7 Investigation $1.12 \u00b7 step check $0.03 \u00b7 Hybrid $0.42"
+          "v": "$3.82",
+          "calls": "Test Set $1.93 \u00b7 Describe $0.36 \u00b7 Investigation $1.12 \u00b7 step check $0.03 \u00b7 Hybrid $0.38"
         },
         {
           "l": "MR review (for tests)",
@@ -1266,7 +1266,7 @@
         },
         {
           "l": "Hybrid",
-          "v": "2 without agent \u00b7 1 agent \u00b7 1 blocked"
+          "v": "Planted wrong price caught \u00b7 1 blocked"
         },
         {
           "l": "Investigation",
@@ -1286,7 +1286,7 @@
         },
         {
           "l": "QA AI spend",
-          "v": "$9.79"
+          "v": "$9.75"
         },
         {
           "l": "Next",

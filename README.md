@@ -4,7 +4,7 @@ One page (`index.html`): **GO** runs a 19-step autopilot, **scroll** opens the p
 
 `autopilot.html` redirects to `/#go`.
 
-Fictional Northwind Story, sample data only · https://frkshkh.github.io/angara-qa-demo/?v=38
+Fictional Northwind Story, sample data only · https://frkshkh.github.io/angara-qa-demo/?v=39
 
 Run locally (opening the file directly will not load the data):
 
