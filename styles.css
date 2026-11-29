@@ -786,7 +786,7 @@ body.launching .layer-go .landing {
 .mini-card h3 { margin: 0 0 0.25rem; font-size: 0.9rem; }
 .mini-card p { margin: 0; font-size: 0.78rem; color: var(--muted); }
 
-.steps-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
+.steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
 .step {
   border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem;
   background: var(--card2); min-height: 105px;
@@ -1202,3 +1202,20 @@ body.launching .layer-go .landing {
   .fx-ring.on { display: none; }
   .go-btn::after { display: none; }
 }
+
+.btn[hidden] { display: none; }
+.mcp-cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0.8rem; margin-top: 0.7rem; }
+.mcp-cols .mcp-thread { margin: 0; align-content: start; gap: 0.3rem; }
+.mcp-cols .mcp-thread li { padding-top: 0.3rem; padding-bottom: 0.3rem; }
+.mcp-cols .mcp-cmds-head { margin-top: 0; }
+.mcp-cols .mcp-cmds { margin-top: 0.4rem; }
+@media (max-width: 900px) { .mcp-cols { grid-template-columns: 1fr; } }
+/* Short landscape: keep the whole GO panel under the header */
+@media (max-height: 480px) {
+  .landing .mark-lg, .landing .kicker, .landing .hint, .landing .scroll-cue, .story-field .label { display: none; }
+  .landing { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+  .landing h1 { font-size: 1.35rem; margin: 0 0 0.4rem; }
+}
+.scene[data-id="mcp-claude"] .body { max-width: none; }
+.mcp-cols .mcp-thread li { display: grid; grid-template-columns: 3.9rem minmax(0, 1fr); align-items: center; gap: 0.5rem; }
+.mcp-cols .mcp-thread .mcp-who { margin: 0; }

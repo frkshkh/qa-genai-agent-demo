@@ -15,6 +15,7 @@ let step = -1;
 let timer = null;
 let paused = false;
 let checklistTimers = [];
+let crawlOnResume = false;
 let mode = 'home';
 let lastMeta = -1;
 let scrollTarget = 0;
@@ -71,10 +72,44 @@ function pill(text, kind = '') {
   return el('span', { className: `pill ${kind}`.trim(), text });
 }
 
-function clearTimers() {
+function clearStepTimer() {
   if (timer) clearTimeout(timer);
   timer = null;
-  checklistTimers.forEach(clearTimeout);
+}
+
+/** Reveal / scroll timer that Pause can hold and Resume can continue. */
+function later(fn, ms) {
+  const task = { fn, left: ms, started: 0, id: 0 };
+  checklistTimers.push(task);
+  if (!paused) runTask(task);
+}
+
+function runTask(task) {
+  task.started = performance.now();
+  task.id = setTimeout(() => {
+    checklistTimers = checklistTimers.filter((t) => t !== task);
+    task.fn();
+  }, task.left);
+}
+
+function holdTasks() {
+  checklistTimers.forEach((task) => {
+    if (!task.id) return;
+    clearTimeout(task.id);
+    task.id = 0;
+    task.left = Math.max(0, task.left - (performance.now() - task.started));
+  });
+}
+
+function resumeTasks() {
+  checklistTimers.forEach((task) => {
+    if (!task.id) runTask(task);
+  });
+}
+
+function clearTimers() {
+  clearStepTimer();
+  checklistTimers.forEach((task) => clearTimeout(task.id));
   checklistTimers = [];
 }
 
@@ -139,31 +174,28 @@ function buildScene(d) {
           d.runId ? pill(d.runId, 'pass') : null,
           d.whoami ? pill(d.whoami) : null,
         ]),
-        d.threadSample ? el('p', { className: 'mcp-sample', text: d.threadSample }) : null,
-        (d.thread || []).length
-          ? el(
-              'ul',
-              { className: 'mcp-thread tour-static' },
-              d.thread.map((line) =>
-                el('li', { className: line.who === 'you' ? 'mcp-you on' : 'mcp-angara on' }, [
-                  el('span', { className: 'mcp-who', text: line.who === 'you' ? 'You' : 'Angara' }),
-                  el('span', { className: 'mcp-text', text: line.text }),
-                ]),
-              ),
-            )
-          : null,
-        el('p', { className: 'mcp-cmds-head', text: 'Slash commands' }),
-        el(
-          'ul',
-          { className: 'mcp-cmds' },
-          (d.commands || []).map((c) =>
-            el('li', {}, [
-              el('code', { className: 'cmd', text: c.cmd }),
-              el('span', { text: c.p }),
-            ]),
+        el('div', { className: 'mcp-cols' }, [
+          el(
+            'ul',
+            { className: 'mcp-thread tour-static' },
+            (d.thread || []).map((line) =>
+              el('li', { className: line.who === 'you' ? 'mcp-you on' : 'mcp-angara on' }, [
+                el('span', { className: 'mcp-who', text: line.who === 'you' ? 'You' : 'Angara' }),
+                el('span', { className: 'mcp-text', text: line.text }),
+              ]),
+            ),
           ),
-        ),
-        d.note ? el('div', { className: 'result-banner', text: d.note }) : null,
+          el('div', {}, [
+            el('p', { className: 'mcp-cmds-head', text: 'Slash commands' }),
+            el(
+              'ul',
+              { className: 'mcp-cmds' },
+              (d.commands || []).map((c) =>
+                el('li', {}, [el('code', { className: 'cmd', text: c.cmd }), el('span', { text: c.p })]),
+              ),
+            ),
+          ]),
+        ]),
       );
       break;
     case 'loop':
@@ -221,7 +253,7 @@ function buildScene(d) {
         ),
         el('p', {
           style: 'margin-top:0.75rem;font-size:0.88rem;color:var(--muted)',
-          text: 'Suite QC and quality gate are separate: fix lint → then 96/100 reviewer.',
+          text: 'Suite QC and the quality gate are separate: fix lint first, then the reviewer scores the suite.',
         }),
       );
       break;
@@ -246,7 +278,7 @@ function buildScene(d) {
                       el('div', { text: b.t, style: 'margin-top:0.25rem' }),
                     ]),
                   )
-                : [el('div', { className: 'bug-line', text: 'Shared diffs skipped · locale checks ran' })],
+                : [el('div', { className: 'bug-line', text: 'No findings · locale checks ran' })],
             ]),
           ),
         ),
@@ -297,30 +329,17 @@ function buildScene(d) {
         ),
       );
       break;
-    case 'platform': {
-      const toneClass = (h) => {
-        const t = (h || '').toLowerCase();
-        if (t.includes('bad') || t.includes('3.4') || t.includes('61')) return 'mini-card bad';
-        if (t.includes('good') || t.includes('cls')) return 'mini-card good';
-        return 'mini-card';
-      };
+    case 'platform':
       root.append(
         el(
           'div',
           { className: 'plat-grid' },
           (d.grid || []).map((g) =>
-            el('div', { className: toneClass(g.h) }, [
-              el('h3', { text: g.h }),
-              el('p', { text: g.p }),
-              /AI verdict/i.test(g.h || '')
-                ? pill(g.h.includes('BAD') ? 'BAD' : 'GOOD', g.h.includes('BAD') ? 'fail' : 'pass')
-                : null,
-            ]),
+            el('div', { className: 'mini-card' }, [el('h3', { text: g.h }), el('p', { text: g.p })]),
           ),
         ),
       );
       break;
-    }
     case 'close':
       root.append(
         el('div', { className: 'cta-line' }, [
@@ -634,6 +653,9 @@ function nudgeScroll(deltaUnits, smooth) {
 function onKeyNav(e) {
   const tag = (e.target && e.target.tagName) || '';
   if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
+  // Leave browser shortcuts (Cmd/Ctrl/Alt) and Space on a focused control alone
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if ((e.key === ' ' || e.key === 'Spacebar') && e.target?.closest?.('button, a')) return;
 
   // Journey keys: scroll card · Left/Right change step · P pause
   if (mode === 'journey') {
@@ -912,7 +934,7 @@ function renderStage(j) {
                       el('div', { text: b.t, style: 'margin-top:0.25rem' }),
                     ]),
                   )
-                : [el('div', { className: 'bug-line', text: 'Shared diffs skipped · locale OK' })],
+                : [el('div', { className: 'bug-line', text: 'No findings · locale checks OK' })],
             ]),
           ),
         ),
@@ -1048,28 +1070,6 @@ function renderStage(j) {
       );
       break;
     }
-    case 'cua-adversarial':
-      wrap.append(
-        el('div', { className: 'pill-row' }, [
-          pill('Exploratory', 'high'),
-          pill(j.verdict || '', 'fail'),
-          pill(j.cost || ''),
-        ]),
-        el(
-          'ul',
-          { className: 'cua-steps', id: 'cua-list' },
-          (j.plan || []).map((r) =>
-            el('li', { className: r.v === 'FAIL' ? 'fail-row' : '' }, [
-              el('div', {}, [
-                el('div', { text: r.a }),
-                el('div', { className: 'muted', text: r.note }),
-              ]),
-              pill(r.v, r.v === 'FAIL' ? 'fail' : 'pass'),
-            ]),
-          ),
-        ),
-      );
-      break;
     case 'bva':
       wrap.append(
         el('div', { className: 'pill-row' }, [
@@ -1152,23 +1152,6 @@ function renderStage(j) {
           ),
         ]),
         j.note ? el('div', { className: 'result-banner', text: j.note }) : null,
-      );
-      break;
-    case 'ask':
-      wrap.append(
-        el('div', { className: 'intent-box' }, [
-          el('div', { className: 'kicker', text: 'You asked' }),
-          el('p', { text: j.question }),
-        ]),
-        el('div', { className: 'ai-verdict pass' }, [
-          el('div', { className: 'pill-row' }, [pill('Answer · cited', 'pass'), pill(j.cost || '')]),
-          el('p', { className: 'ask-answer', text: j.answer }),
-          el(
-            'div',
-            { className: 'pill-row', style: 'margin-top:0.5rem' },
-            (j.sources || []).map((s) => pill(s, 'cr')),
-          ),
-        ]),
       );
       break;
     case 'opcost':
@@ -1331,8 +1314,8 @@ function startContentAutoScroll(duration) {
   stopContentScroll();
   const port = document.getElementById('journey');
   if (!port) return;
-  const startId = setTimeout(() => {
-    if (paused || mode !== 'journey') return;
+  later(() => {
+    if (mode !== 'journey') return;
     const dur = Math.max(2200, Math.min((duration || 4500) * 0.88, 10000));
     contentScrollState = {
       port,
@@ -1342,24 +1325,20 @@ function startContentAutoScroll(duration) {
     };
     contentScrollRaf = requestAnimationFrame(runContentScrollTick);
   }, 240);
-  checklistTimers.push(startId);
 }
 
 /** After list animations, ease to bottom once more content is painted. */
 function scheduleTailScroll(duration) {
   const at = Math.max(1000, Math.min((duration || 4500) * 0.62, 5500));
-  checklistTimers.push(
-    setTimeout(() => {
-      if (paused) return;
-      const port = document.getElementById('journey');
-      if (!port) return;
-      const max = contentScrollMax(port);
-      if (max > 8) {
-        userScrollUntil = performance.now() + 900;
-        port.scrollTo({ top: max, behavior: 'smooth' });
-      }
-    }, at),
-  );
+  later(() => {
+    const port = document.getElementById('journey');
+    if (!port) return;
+    const max = contentScrollMax(port);
+    if (max > 8) {
+      userScrollUntil = performance.now() + 900;
+      port.scrollTo({ top: max, behavior: 'smooth' });
+    }
+  }, at);
 }
 
 function pauseContentScrollClock() {
@@ -1381,32 +1360,19 @@ function resumeContentScrollClock() {
 function animateGenerate() {
   const items = [...document.querySelectorAll('#gen-list li')];
   items.forEach((node, i) => {
-    checklistTimers.push(
-      setTimeout(() => {
-        if (paused) return;
-        node.classList.add('on');
-        revealInStage(node);
-      }, 320 + i * 520),
-    );
+    later(() => {
+      node.classList.add('on');
+      revealInStage(node);
+    }, 320 + i * 520);
   });
-  const n = items.length;
-  checklistTimers.push(
-    setTimeout(() => {
-      if (paused) return;
-      const r = document.getElementById('gen-result');
-      if (r) r.hidden = false;
-      const p = document.getElementById('gen-preview');
-      if (p) p.hidden = false;
-      revealInStage(r || p);
-      if (p) {
-        checklistTimers.push(
-          setTimeout(() => {
-            if (!paused) revealInStage(p.lastElementChild || p);
-          }, 450),
-        );
-      }
-    }, 320 + n * 520 + 200),
-  );
+  later(() => {
+    const r = document.getElementById('gen-result');
+    if (r) r.hidden = false;
+    const p = document.getElementById('gen-preview');
+    if (p) p.hidden = false;
+    revealInStage(r || p);
+    if (p) later(() => revealInStage(p.lastElementChild || p), 450);
+  }, 320 + items.length * 520 + 200);
 }
 
 function animateCua() {
@@ -1418,13 +1384,10 @@ function animateCua() {
         ? '#dedupe-list li'
         : '#cua-list li';
   [...document.querySelectorAll(sel)].forEach((node, i) => {
-    checklistTimers.push(
-      setTimeout(() => {
-        if (paused) return;
-        node.classList.add('on');
-        revealInStage(node);
-      }, 280 + i * 560),
-    );
+    later(() => {
+      node.classList.add('on');
+      revealInStage(node);
+    }, 280 + i * 560);
   });
 }
 
@@ -1434,26 +1397,19 @@ function animateStageWalk() {
   if (!stage) return;
   const nodes = [
     ...stage.querySelectorAll(
-      '.ticket-box li, .meta-cell, .mr-card, .bug-line, .param, .meta-grid .meta-cell, .advisory-list li, .evidence-list li, .bug-card h3, .bug-card .plan-list li, .bug-actions, .metric, .ai-verdict, .ai-bullets li, .result-banner, .summary-grid > div, .done-cta, .intent-box, .pill-row, .learn-rules li, .opcost-list li, .ask-answer, .opcost-hero',
+      '.ticket-box li, .meta-cell, .mr-card, .bug-line, .param, .meta-grid .meta-cell, .advisory-list li, .evidence-list li, .bug-card h3, .bug-card .plan-list li, .bug-actions, .metric, .ai-verdict, .ai-bullets li, .result-banner, .summary-grid > div, .done-cta, .intent-box, .pill-row, .learn-rules li, .opcost-list li, .opcost-hero',
     ),
   ].filter((n, i, arr) => !arr.some((other, j) => j !== i && other.contains(n) && other !== n));
   if (!nodes.length) {
-    checklistTimers.push(
-      setTimeout(() => {
-        if (!paused) revealInStage(stage.lastElementChild || stage);
-      }, 300),
-    );
+    later(() => revealInStage(stage.lastElementChild || stage), 300);
     return;
   }
   const gap = Math.min(640, Math.max(320, Math.floor(3600 / Math.max(nodes.length, 1))));
   nodes.forEach((node, i) => {
-    checklistTimers.push(
-      setTimeout(() => {
-        if (paused) return;
-        node.classList.add('ap-seen');
-        revealInStage(node);
-      }, 240 + i * gap),
-    );
+    later(() => {
+      node.classList.add('ap-seen');
+      revealInStage(node);
+    }, 240 + i * gap);
   });
 }
 
@@ -1476,7 +1432,12 @@ function paintApHeader(i, journeyLen, phase, running) {
   if (track) track.setAttribute('aria-valuenow', String(pct));
 }
 
+function isLastStep(i) {
+  return !!data && i === data.journey.length - 1;
+}
+
 function runApTick() {
+  stopApTick();
   const fill = document.getElementById('ap-fill-step');
   if (!fill || apStepDur <= 0) return;
   const tick = (now) => {
@@ -1512,6 +1473,7 @@ function showStep(i, opts = {}) {
   const journey = data.journey;
   if (i < 0 || i >= journey.length) return;
   step = i;
+  crawlOnResume = false;
   if (!stayPaused) setPaused(false);
 
   const j = journey[i];
@@ -1521,6 +1483,13 @@ function showStep(i, opts = {}) {
   document.getElementById('j-progress').style.width = `${Math.round(((i + 1) / journey.length) * 100)}%`;
   document.getElementById('rail').style.transform = `scaleY(${(i + 1) / journey.length})`;
   paintApHeader(i, journey.length, j.phase, !stayPaused && !paused);
+  const done = isLastStep(i);
+  if (done) {
+    setPaused(false);
+    document.getElementById('ap-state').textContent = 'Complete';
+  }
+  document.getElementById('btn-pause').hidden = done;
+  document.getElementById('btn-skip').hidden = done;
 
   const panel = document.getElementById('journey');
   panel.classList.remove('swap');
@@ -1530,7 +1499,6 @@ function showStep(i, opts = {}) {
   renderStage(j);
   panel.scrollTop = 0;
   if (
-    j.ui === 'cua-adversarial' ||
     j.ui === 'investigation' ||
     j.ui === 'bug' ||
     (j.ui === 'bva' && (j.runs || []).some((r) => r.v === 'FAIL')) ||
@@ -1560,14 +1528,15 @@ function showStep(i, opts = {}) {
       document.querySelectorAll('#dedupe-list li').forEach((n) => n.classList.add('on'));
     } else if (j.ui === 'investigation') {
       document.querySelectorAll('#investig-list li').forEach((n) => n.classList.add('on'));
-    } else if (['cua-testset', 'cua-manual', 'cua-adversarial', 'cua-advisory', 'bva'].includes(j.ui)) {
+    } else if (['cua-testset', 'cua-manual', 'cua-advisory', 'bva'].includes(j.ui)) {
       document.querySelectorAll('#cua-list li').forEach((n) => n.classList.add('on'));
     }
+    crawlOnResume = true;
     focusJourneyCard();
     return;
   }
 
-  const listUi = ['generate', 'mcp', 'dedupe', 'cua-testset', 'cua-manual', 'cua-adversarial', 'cua-advisory', 'investigation', 'bva'].includes(j.ui);
+  const listUi = ['generate', 'mcp', 'dedupe', 'cua-testset', 'cua-manual', 'cua-advisory', 'investigation', 'bva'].includes(j.ui);
   if (j.ui === 'generate') animateGenerate();
   else if (listUi) animateCua();
   else animateStageWalk();
@@ -1670,12 +1639,18 @@ function setPaused(next) {
   if (paused && !was) {
     apElapsedBeforePause += performance.now() - apStepStarted;
     pauseContentScrollClock();
-    clearTimers(); // stop reveal timers; keep crawl state frozen for resume
+    clearStepTimer();
+    holdTasks();
     focusJourneyCard();
   } else if (!paused && was) {
     apStepStarted = performance.now();
     if (apStepDur > 0 && apElapsedBeforePause < apStepDur) runApTick();
     resumeContentScrollClock();
+    resumeTasks();
+    if (crawlOnResume) {
+      crawlOnResume = false;
+      startContentAutoScroll(apStepDur);
+    }
   }
 }
 
@@ -1700,10 +1675,10 @@ function onJourneyWheel(e) {
 }
 
 function togglePause() {
-  if (step < 0) return;
+  if (step < 0 || isLastStep(step)) return;
   setPaused(!paused);
   if (paused) {
-    clearTimers();
+    clearStepTimer();
   } else if (data.journey[step].duration > 0 && step < data.journey.length - 1) {
     const left = Math.max(350, apStepDur - apElapsedBeforePause);
     timer = setTimeout(() => {
@@ -1810,5 +1785,8 @@ async function main() {
 }
 
 main().catch((err) => {
-  document.getElementById('landing-hint').textContent = String(err.message || err);
+  console.error(err);
+  document.getElementById('landing-hint').textContent = 'The demo could not load. Please reload the page.';
+  document.getElementById('go-btn').disabled = true;
+  document.body.classList.add('ready');
 });

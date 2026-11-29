@@ -12,26 +12,26 @@
     "prompt": "test my Story",
     "placeholder": "SHOP-2048 \u00b7 Express gift wrap on cart (Northwind)",
     "cta": "GO",
-    "hint": "GO = 18 steps \u00b7 Claude /generate beat \u00b7 Investigation \u00b7 BVA"
+    "hint": "18-step autopilot \u00b7 Claude connector \u00b7 Investigation \u00b7 BVA"
   },
   "scenes": [
     {
       "id": "hero",
       "kicker": "Product tour",
       "title": "QA that runs the store \u2014 not a doc dump.",
-      "body": "Story \u2192 cases \u2192 gate \u2192 Describe / Test Set / Investigation charter \u2192 BVA \u2192 evidence \u2192 perf QA.",
+      "body": "Story \u2192 code review \u2192 cases \u2192 gate \u2192 Describe / Test Set / Investigation \u2192 BVA \u2192 evidence \u2192 perf QA.",
       "stats": [
-        {
-          "v": "~12 min",
-          "l": "story \u2192 runnable suite"
-        },
         {
           "v": "47",
           "l": "cases \u00b7 118/118 proven"
         },
         {
+          "v": "8",
+          "l": "quality gate scores"
+        },
+        {
           "v": "LIVE",
-          "l": "CUA caught price bug"
+          "l": "CUA catches the price bug"
         },
         {
           "v": "$0",
@@ -43,7 +43,7 @@
       "id": "pain",
       "kicker": "The gap",
       "title": "Spreadsheets don\u2019t click Buy.",
-      "body": "GenAI alone invents ZIPs. TMS never reads the diff. One bot can\u2019t batch, explore, and script PDP. Nobody knows what the run cost.",
+      "body": "GenAI alone invents data. TMS never reads the diff. One bot can\u2019t batch, explore, and script PDP. Nobody knows what the run cost.",
       "cards": [
         {
           "bad": true,
@@ -71,12 +71,12 @@
       "id": "loop",
       "kicker": "Our answer",
       "title": "AI + CUA on one rail.",
-      "body": "Generate and review overlap. Gate proves coverage. Three CUA surfaces plus Playwright BVA. Learning feeds the next prompt. Cost on every call.",
+      "body": "Code review feeds the cases. The gate proves coverage. CUA (a browser agent that tests like a user) runs three ways, plus a BVA script for product page options. Learning feeds the next prompt. Cost on every AI call.",
       "steps": [
         {
           "n": "01",
           "h": "Ingest",
-          "p": "Story + designs + live MRs"
+          "p": "Story + designs + merge request review"
         },
         {
           "n": "02",
@@ -85,50 +85,186 @@
         },
         {
           "n": "03",
+          "h": "Claude",
+          "p": "Same run from chat \u00b7 /status \u00b7 /cases \u00b7 /save"
+        },
+        {
+          "n": "04",
           "h": "CUA",
           "p": "Describe \u00b7 Test Set \u00b7 Investigation"
         },
         {
-          "n": "04",
-          "h": "BVA",
-          "p": "PDP script \u00b7 zero tokens"
-        },
-        {
           "n": "05",
-          "h": "Claude",
-          "p": "/generate \u00b7 /cases \u00b7 /save as you"
+          "h": "BVA",
+          "p": "Product page script \u00b7 zero tokens"
         },
         {
           "n": "06",
           "h": "Close",
-          "p": "Evidence \u00b7 defect \u00b7 perf \u00b7 $"
+          "p": "Perf \u00b7 evidence \u00b7 defect \u00b7 cost"
         }
+      ]
+    },
+    {
+      "id": "cr",
+      "kicker": "Review first",
+      "title": "Merge findings \u2192 tests.",
+      "body": "Runs alongside setup. Three merge requests, shared files reviewed once. Each HIGH/MEDIUM bug becomes an F item the suite must prove.",
+      "mrs": [
+        {
+          "label": "Storefront",
+          "iid": "!1042",
+          "verdict": "Needs decision",
+          "bugs": [
+            {
+              "sev": "HIGH",
+              "rule": "ERR-UI",
+              "f": "F1",
+              "t": "Wrap API returns 500; UI still shows success toast with old subtotal"
+            },
+            {
+              "sev": "MEDIUM",
+              "rule": "SCOPE",
+              "f": "F2",
+              "t": "Wrap chip renders on Canada catalog cards (US + EU only)"
+            }
+          ]
+        },
+        {
+          "label": "EU fork",
+          "iid": "!1048",
+          "verdict": "Needs decision",
+          "bugs": [
+            {
+              "sev": "MEDIUM",
+              "rule": "SCOPE",
+              "f": "F2",
+              "t": "Ported wrap chip has no store guard; also shows on Canada catalog"
+            }
+          ]
+        },
+        {
+          "label": "Checkout theme",
+          "iid": "!1051",
+          "verdict": "Clean",
+          "bugs": []
+        }
+      ]
+    },
+    {
+      "id": "generate",
+      "kicker": "Generate",
+      "title": "Ticket before code. Every row proven.",
+      "body": "Full coverage fills gaps. Review bugs become checklist items. Validated learnings ride the prompt \u2014 so the next run is smarter.",
+      "ticket": {
+        "key": "SHOP-2048",
+        "summary": "Express gift wrap on cart and checkout (US + EU stores)",
+        "ac": [
+          "Cart shows Add gift wrap with live ribbon color preview",
+          "Toggle updates line price (+$8.00) and order subtotal immediately",
+          "Checkout summary shows wrap icon per eligible line",
+          "Guest bag keeps wrap after customer signs in",
+          "Canada catalog and checkout unchanged"
+        ]
+      },
+      "pills": [
+        "Full coverage",
+        "Dedupe",
+        "Suite QC",
+        "47 cases",
+        "96/100 gate"
+      ]
+    },
+    {
+      "id": "dedupe",
+      "kicker": "Dedupe",
+      "title": "61 \u2192 47 \u00b7 every merge verified.",
+      "body": "Semantic dedupe groups repeats, then pairwise verify \u2014 merge mode folds into the keeper; coverage guard undoes if proof breaks.",
+      "before": 61,
+      "after": 47,
+      "highlights": [
+        "9 merge groups \u00b7 14 cases folded in",
+        "2 pairs rejected",
+        "0 coverage undos",
+        "Merge mode \u00b7 not blind delete"
+      ]
+    },
+    {
+      "id": "qc",
+      "kicker": "Suite QC",
+      "title": "QC before the quality gate.",
+      "body": "Step linter, Fix with AI, baseline compare vs saved set. Then the eight-score quality gate.",
+      "highlights": [
+        "Unclear-step lint",
+        "QC fixes applied to a copy",
+        "Baseline NEW/UPDATE",
+        "CUA export gate OK"
+      ]
+    },
+    {
+      "id": "gate",
+      "kicker": "Prove",
+      "title": "96 / 100 \u00b7 weakest counts half.",
+      "body": "Eight scores. Independent reviewer. Not vibes.",
+      "overall": 96,
+      "passed": true,
+      "scores": [
+        {
+          "l": "AC coverage",
+          "s": 98
+        },
+        {
+          "l": "Functional depth",
+          "s": 97
+        },
+        {
+          "l": "Backend depth",
+          "s": 95
+        },
+        {
+          "l": "No duplicates",
+          "s": 98
+        },
+        {
+          "l": "Atomicity",
+          "s": 97
+        },
+        {
+          "l": "Risk thinking",
+          "s": 96
+        },
+        {
+          "l": "Precision",
+          "s": 97
+        },
+        {
+          "l": "Executability",
+          "s": 98
+        }
+      ],
+      "dedupe": "61 \u2192 47 \u00b7 9 merge groups \u00b7 coverage guard kept every item",
+      "house": [
+        "Live deploy",
+        "Escape + focus",
+        "Scope leak",
+        "Phone fit"
       ]
     },
     {
       "id": "mcp-claude",
       "kicker": "Claude connector",
       "title": "Angara QA inside Claude.",
-      "body": "Hosted MCP connector \u2014 not a separate bot. Slash commands run as your Angara user with your permissions: generate, revise, save to test sets. claude.ai custom connector (OAuth) or Claude Code with a personal token.",
+      "body": "Hosted MCP connector, not a separate bot. Slash commands run as your Angara user with your permissions. Works in claude.ai (OAuth) or Claude Code (personal token).",
       "runId": "gen-shop2048-m7k2",
       "whoami": "QA engineer (sample) \u00b7 generate:create \u00b7 test-sets:create",
-      "threadSample": "Same thread as GO autopilot step 02 \u2014 fictional Northwind SHOP-2048",
       "thread": [
-        {
-          "who": "you",
-          "text": "/generate SHOP-2048 Only regression on wrap toggle and checkout"
-        },
-        {
-          "who": "angara",
-          "text": "Started \u00b7 run gen-shop2048-m7k2 \u00b7 ledger + coverage check running"
-        },
         {
           "who": "you",
           "text": "/status gen-shop2048-m7k2"
         },
         {
           "who": "angara",
-          "text": "Draft complete \u00b7 61 cases \u00b7 dedupe queued \u00b7 ~$3.90"
+          "text": "Complete \u00b7 47 cases \u00b7 quality gate 96/100"
         },
         {
           "who": "you",
@@ -136,7 +272,15 @@
         },
         {
           "who": "angara",
-          "text": "#8 High \u2014 API 500 must not toast success (F1) \u00b7 From CR"
+          "text": "#8 High \u00b7 API 500 must not toast success (F1) \u00b7 From CR"
+        },
+        {
+          "who": "you",
+          "text": "/save TS-SHOP-2048"
+        },
+        {
+          "who": "angara",
+          "text": "Saved to TS-SHOP-2048 \u00b7 duplicates already in the set skipped"
         }
       ],
       "commands": [
@@ -156,155 +300,13 @@
           "cmd": "/save [set]",
           "p": "Baseline dedupe \u00b7 skip duplicates in set"
         }
-      ],
-      "note": "Separate from the stdio MCP dev image \u2014 streamable HTTP on MCP_PUBLIC_URL"
-    },
-    {
-      "id": "generate",
-      "kicker": "Author",
-      "title": "Ticket before code. Every row proven.",
-      "body": "Full coverage fills gaps. Review bugs become checklist items. Validated learnings ride the prompt \u2014 so the next run is smarter.",
-      "ticket": {
-        "key": "SHOP-2048",
-        "summary": "Express gift wrap toggle on cart + checkout",
-        "ac": [
-          "Cart line shows \u201cAdd gift wrap\u201d with ribbon preview",
-          "Toggling wrap updates line price and order subtotal",
-          "Wrapped lines show ribbon icon in checkout summary",
-          "Guest bag persists wrap after sign-in",
-          "Canada storefront unchanged (US + EU only)"
-        ]
-      },
-      "pills": [
-        "Full coverage",
-        "Dedupe",
-        "Suite QC",
-        "47 cases",
-        "96/100 gate"
-      ]
-    },
-    {
-      "id": "dedupe",
-      "kicker": "Dedupe",
-      "title": "61 \u2192 47 \u00b7 every merge verified.",
-      "body": "Semantic dedupe groups repeats, then pairwise verify \u2014 merge mode folds into the keeper; coverage guard undoes if proof breaks.",
-      "before": 61,
-      "after": 47,
-      "highlights": [
-        "9 merges kept",
-        "2 pairs rejected",
-        "0 coverage undos",
-        "Merge mode \u00b7 not blind delete"
-      ]
-    },
-    {
-      "id": "qc",
-      "kicker": "Suite QC",
-      "title": "QC before the quality gate.",
-      "body": "Step linter, Fix with AI, baseline compare vs saved set \u2014 then the seven-parameter gate scores publish readiness.",
-      "highlights": [
-        "unclear-step lint",
-        "QC fixes saved",
-        "Baseline NEW/UPDATE",
-        "CUA export gate OK"
-      ]
-    },
-    {
-      "id": "cr",
-      "kicker": "Review while generating",
-      "title": "Merge findings \u2192 tests.",
-      "body": "Three branches. Shared diffs reviewed once. Each HIGH/MEDIUM bug becomes an F item the suite must prove.",
-      "mrs": [
-        {
-          "label": "Storefront",
-          "iid": "!1042",
-          "verdict": "Needs decision",
-          "bugs": [
-            {
-              "sev": "HIGH",
-              "rule": "ERR-STATUS",
-              "f": "F1",
-              "t": "Wrap API 500 shows success toast with old subtotal"
-            },
-            {
-              "sev": "MEDIUM",
-              "rule": "SCOPE",
-              "f": "F2",
-              "t": "Wrap UI mounts on CA catalog cards"
-            }
-          ]
-        },
-        {
-          "label": "EU fork",
-          "iid": "!1048",
-          "verdict": "Needs decision",
-          "bugs": [
-            {
-              "sev": "MEDIUM",
-              "rule": "SCOPE",
-              "f": "F2",
-              "t": "Same wrap banner on EU fork (out of scope)"
-            }
-          ]
-        },
-        {
-          "label": "Checkout theme",
-          "iid": "!1051",
-          "verdict": "Clean",
-          "bugs": []
-        }
-      ]
-    },
-    {
-      "id": "gate",
-      "kicker": "Prove",
-      "title": "96 / 100 \u2014 weakest parameter caps.",
-      "body": "Seven scores. Independent reviewer. Not vibes.",
-      "overall": 96,
-      "passed": true,
-      "scores": [
-        {
-          "l": "AC coverage",
-          "s": 97
-        },
-        {
-          "l": "Functional depth",
-          "s": 96
-        },
-        {
-          "l": "Backend depth",
-          "s": 94
-        },
-        {
-          "l": "No duplicates",
-          "s": 97
-        },
-        {
-          "l": "Risk thinking",
-          "s": 95
-        },
-        {
-          "l": "Precision",
-          "s": 96
-        },
-        {
-          "l": "Executability",
-          "s": 97
-        }
-      ],
-      "dedupe": "61 \u2192 47 \u00b7 9 merges \u00b7 coverage guard kept every item",
-      "house": [
-        "Live deploy",
-        "Escape + focus",
-        "Scope leak",
-        "Phone fit"
       ]
     },
     {
       "id": "run",
       "kicker": "CUA + BVA",
-      "title": "Same suite. Three ways to run it.",
-      "body": "Manual QA Agent (Describe + Test Set) and Exploratory QA Agent (approved Investigation charter). BVA script on PDP.",
+      "title": "One Story. Four ways to test it.",
+      "body": "Manual QA Agent (Describe + Test Set), Exploratory QA Agent (approved Investigation charter), and a BVA script for the product page.",
       "panels": [
         {
           "tag": "Describe",
@@ -312,16 +314,16 @@
           "lines": [
             "\u201cToggle wrap \u2026 subtotal +$8.00\u201d",
             "AI step check before run",
-            "~$0.35 \u00b7 6 steps"
+            "$0.36 \u00b7 6 steps"
           ]
         },
         {
           "tag": "Test Set",
           "h": "TS-SHOP-2048",
           "lines": [
-            "12 picked \u00b7 step-priced estimate",
+            "6 picked \u00b7 step-priced estimate",
             "FAIL on F1 \u2014 wrong subtotal on screen",
-            "Recording + inspect_elements"
+            "Recording + DOM check"
           ]
         },
         {
@@ -337,7 +339,7 @@
           "tag": "BVA script",
           "h": "Northwind trail boot PDP",
           "lines": [
-            "M1\u2013M8 \u00b7 cart matches PDP",
+            "M1\u2013M5 \u00b7 cart matches product page",
             "$0 \u00b7 ~48 s",
             "Catches wrong option label"
           ]
@@ -376,7 +378,7 @@
         },
         {
           "h": "PageSpeed QA",
-          "p": "Lab run + AI pass/fail on checkout perf"
+          "p": "Lab run + AI pass/fail on page performance"
         },
         {
           "h": "Claude MCP",
@@ -390,9 +392,9 @@
     },
     {
       "id": "close",
-      "kicker": "Next",
+      "kicker": "Run it",
       "title": "Hit GO. Watch it run.",
-      "body": "Fictional Story \u2014 same QA rail as production: author, prove, execute, file.",
+      "body": "Fictional Story, same QA flow as the real tool: author, prove, execute, file.",
       "cta": "Launch Autopilot \u2192"
     }
   ],
@@ -430,53 +432,65 @@
           },
           {
             "k": "Merge requests",
-            "v": "3 \u00b7 review starts with generate"
+            "v": "3 \u00b7 reviewed first, findings feed the cases"
           }
         ]
       }
     },
     {
-      "id": "mcp-generate",
-      "phase": "02 \u00b7 Claude MCP",
-      "title": "/generate SHOP-2048 from Claude.",
-      "voice": "Same AI-first pipeline as the app \u2014 started from a slash command in Claude. Your token, your permissions; status and cases stream back in chat.",
+      "id": "cr",
+      "phase": "02 \u00b7 Code review",
+      "title": "Bugs become F1 / F2.",
+      "voice": "While setup runs, three merge requests are reviewed and shared files are read once. Findings go into generation, so cases must check each bug.",
       "duration": 4800,
-      "ui": "mcp",
-      "whoami": "QA engineer (sample) \u00b7 generate:create \u00b7 test-sets:create",
-      "runId": "gen-shop2048-m7k2",
-      "thread": [
+      "ui": "cr",
+      "mrs": [
         {
-          "who": "you",
-          "text": "/generate SHOP-2048 Only regression on wrap toggle and checkout"
+          "label": "Storefront !1042",
+          "target": "main",
+          "verdict": "Needs decision",
+          "bugs": [
+            {
+              "sev": "HIGH",
+              "f": "F1",
+              "rule": "ERR-UI",
+              "t": "Wrap API returns 500; UI still shows success toast with old subtotal"
+            },
+            {
+              "sev": "MEDIUM",
+              "f": "F2",
+              "rule": "SCOPE",
+              "t": "Wrap chip renders on Canada catalog cards (US + EU only)"
+            }
+          ]
         },
         {
-          "who": "angara",
-          "text": "Started \u00b7 run gen-shop2048-m7k2 \u00b7 ledger + coverage check running"
+          "label": "EU fork !1048",
+          "target": "eu",
+          "verdict": "Needs decision",
+          "bugs": [
+            {
+              "sev": "MEDIUM",
+              "f": "F2",
+              "rule": "SCOPE",
+              "t": "Ported wrap chip has no store guard; also shows on Canada catalog"
+            }
+          ]
         },
         {
-          "who": "you",
-          "text": "/status gen-shop2048-m7k2"
-        },
-        {
-          "who": "angara",
-          "text": "Draft complete \u00b7 61 cases \u00b7 dedupe queued \u00b7 ~$3.90"
-        },
-        {
-          "who": "you",
-          "text": "/cases gen-shop2048-m7k2 8"
-        },
-        {
-          "who": "angara",
-          "text": "#8 High \u2014 API 500 must not toast success (F1) \u00b7 From CR"
+          "label": "Checkout !1051",
+          "target": "theme",
+          "verdict": "Clean",
+          "bugs": []
         }
       ],
-      "note": "Next steps in autopilot = same run inside Angara \u00b7 /save uses baseline dedupe"
+      "note": "Translations parity OK \u00b7 no merge conflicts \u00b7 review billed to this run"
     },
     {
       "id": "generate",
       "phase": "03 \u00b7 AI generate",
-      "title": "47 cases in one pass.",
-      "voice": "Ledger from the Story alone \u2014 then change cases from the diff. Coverage check refuses \u201cprobably covered.\u201d Same run as Claude\u2019s \u2014 now inside Angara.",
+      "title": "61 cases drafted from Story + diffs.",
+      "voice": "Ledger from the Story first, then change cases from the diff. The coverage check refuses \u201cprobably covered.\u201d",
       "duration": 5200,
       "ui": "generate",
       "progress": [
@@ -489,7 +503,7 @@
           "ok": true
         },
         {
-          "t": "LEARNED RULES \u2014 bag must say guest + contents",
+          "t": "Learned rule \u2014 bag must say guest + contents",
           "ok": true
         },
         {
@@ -582,60 +596,11 @@
           "why": "Different API vs UI layer \u2014 both kept"
         }
       ],
-      "note": "9 merges applied \u00b7 2 rejected \u00b7 0 coverage-guard undos"
-    },
-    {
-      "id": "cr",
-      "phase": "05 \u00b7 Code review",
-      "title": "Bugs become F1 / F2.",
-      "voice": "While cases draft, three MRs reviewed \u2014 shared files read once. Findings feed generate; cases must prove each defect can\u2019t happen.",
-      "duration": 4800,
-      "ui": "cr",
-      "mrs": [
-        {
-          "label": "Storefront !1042",
-          "target": "main",
-          "verdict": "Needs decision",
-          "bugs": [
-            {
-              "sev": "HIGH",
-              "f": "F1",
-              "rule": "ERR-STATUS",
-              "t": "Wrap service error returns 200; UI toasts success with stale subtotal"
-            },
-            {
-              "sev": "MEDIUM",
-              "f": "F2",
-              "rule": "SCOPE",
-              "t": "Wrap chip rendered on CA catalog card component"
-            }
-          ]
-        },
-        {
-          "label": "EU fork !1048",
-          "target": "eu",
-          "verdict": "Needs decision",
-          "bugs": [
-            {
-              "sev": "MEDIUM",
-              "f": "F2",
-              "rule": "SCOPE",
-              "t": "Ported banner visible on EU home (should be US+EU checkout only)"
-            }
-          ]
-        },
-        {
-          "label": "Checkout !1051",
-          "target": "theme",
-          "verdict": "Clean",
-          "bugs": []
-        }
-      ],
-      "note": "Translations parity OK \u00b7 no merge conflicts \u00b7 review billed to this run"
+      "note": "9 merge groups (5 shown) \u00b7 14 cases folded in \u00b7 2 rejected \u00b7 0 coverage-guard undos"
     },
     {
       "id": "qc",
-      "phase": "06 \u00b7 Suite QC",
+      "phase": "05 \u00b7 Suite QC",
       "title": "QC before the quality gate.",
       "voice": "Suite QC: step linter, assumptions, Fix with AI on weak cases, baseline compare vs saved set \u2014 then the independent quality gate scores the suite.",
       "duration": 4600,
@@ -652,8 +617,8 @@
           "tone": "ok"
         },
         {
-          "l": "QC fixes saved",
-          "v": "#31 bag setup \u00b7 #44 split actions",
+          "l": "QC fixes applied",
+          "v": "#31 bag setup \u00b7 #35 split actions",
           "tone": "pass"
         },
         {
@@ -667,13 +632,13 @@
           "tone": "pass"
         }
       ],
-      "note": "QC fixes are tester-approved \u00b7 gate still runs after"
+      "note": "QC fixes applied to a copy \u00b7 original kept \u00b7 gate still runs after"
     },
     {
       "id": "gate",
-      "phase": "07 \u00b7 Quality gate",
-      "title": "96 / 100 \u2014 independent QC score.",
-      "voice": "Quality gate: seven parameters, weakest caps overall. After suite QC and dedupe \u2014 this is the publish bar.",
+      "phase": "06 \u00b7 Quality gate",
+      "title": "96 / 100 \u00b7 independent quality score.",
+      "voice": "Eight scores; the weakest one counts for half the result, and each must reach 70. This is the publish bar, after dedupe and suite QC.",
       "duration": 4600,
       "ui": "gate",
       "overall": 96,
@@ -682,37 +647,42 @@
       "scores": [
         {
           "l": "AC coverage",
-          "s": 97,
+          "s": 98,
           "note": "Every R + F proven"
         },
         {
           "l": "Functional depth",
-          "s": 96,
+          "s": 97,
           "note": "State after each click"
         },
         {
           "l": "Backend depth",
-          "s": 94,
+          "s": 95,
           "note": "Error path \u2260 happy UI"
         },
         {
           "l": "No duplicates",
+          "s": 98,
+          "note": "9 merge groups verified"
+        },
+        {
+          "l": "Atomicity",
           "s": 97,
-          "note": "9 merges verified"
+          "note": "One check per case"
         },
         {
           "l": "Risk thinking",
-          "s": 95,
+          "s": 96,
           "note": "Journey + scope + reload"
         },
         {
           "l": "Precision",
-          "s": 96,
+          "s": 97,
           "note": "On-scope only"
         },
         {
           "l": "Executability",
-          "s": 97,
+          "s": 98,
           "note": "Relative URLs \u00b7 one action/step"
         }
       ],
@@ -737,10 +707,47 @@
       ]
     },
     {
+      "id": "mcp-generate",
+      "phase": "07 \u00b7 Claude MCP",
+      "title": "Same run, from Claude.",
+      "voice": "Prefer chat? /generate in Claude starts this same pipeline. Here Claude reads the finished run and saves it, with your token and your permissions.",
+      "duration": 4800,
+      "ui": "mcp",
+      "whoami": "QA engineer (sample) \u00b7 generate:create \u00b7 test-sets:create",
+      "runId": "gen-shop2048-m7k2",
+      "thread": [
+        {
+          "who": "you",
+          "text": "/status gen-shop2048-m7k2"
+        },
+        {
+          "who": "angara",
+          "text": "Complete \u00b7 47 cases \u00b7 quality gate 96/100"
+        },
+        {
+          "who": "you",
+          "text": "/cases gen-shop2048-m7k2 8"
+        },
+        {
+          "who": "angara",
+          "text": "#8 High \u00b7 API 500 must not toast success (F1) \u00b7 From CR"
+        },
+        {
+          "who": "you",
+          "text": "/save TS-SHOP-2048"
+        },
+        {
+          "who": "angara",
+          "text": "Saved to TS-SHOP-2048 \u00b7 duplicates already in the set skipped"
+        }
+      ],
+      "note": "Same run as in the app \u00b7 /save skips duplicates already in the set"
+    },
+    {
       "id": "cua-advisory",
       "phase": "08 \u00b7 CUA load checks",
       "title": "Smart batch before browsers spin up.",
-      "voice": "Untick what no page can judge. Merge same-setup read-only flows. AI step check fixes vague Describe lists \u2014 wow is fewer wasted runs.",
+      "voice": "Untick what no page can judge. Group read-only checks that share a setup. An AI step check fixes vague Describe lists, so fewer runs are wasted.",
       "duration": 4600,
       "ui": "cua-advisory",
       "advisories": [
@@ -752,15 +759,15 @@
         },
         {
           "kind": "merge",
-          "case": "#5 + #6 desktop/mobile wrap",
+          "case": "#16 + #17 ribbon preview checks",
           "action": "Group",
-          "why": "Same bag \u00b7 same toggle \u00b7 one agent run"
+          "why": "Same bag \u00b7 same page \u00b7 one agent run"
         },
         {
           "kind": "repeat",
-          "case": "#14 subtotal math",
+          "case": "#18 order summary total",
           "action": "Unticked",
-          "why": "Covered by #2"
+          "why": "Its check already runs inside #2"
         },
         {
           "kind": "steps",
@@ -775,7 +782,7 @@
       "id": "cua-manual",
       "phase": "09 \u00b7 CUA \u00b7 Describe",
       "title": "Plain English \u2192 live browser.",
-      "voice": "Tester types intent \u2014 agent opens cart, toggles wrap, reads the total. No test author syntax. That\u2019s AI + CUA in one breath.",
+      "voice": "The tester types the intent. The agent opens the cart, turns on wrap and reads the total. No test syntax needed.",
       "duration": 5200,
       "ui": "cua-manual",
       "intent": "On staging Northwind: add Trail Boot size 10, open cart, turn on gift wrap, confirm subtotal increases by $8.00 and ribbon preview shows.",
@@ -783,7 +790,7 @@
       "cost": "$0.36 \u00b7 6 steps",
       "artifacts": [
         "Recording",
-        "inspect_elements"
+        "DOM check"
       ],
       "plan": [
         "Open /cart with boot in bag",
@@ -804,9 +811,9 @@
       "set": {
         "key": "TS-SHOP-2048",
         "env": "Staging \u00b7 US \u00b7 Desktop",
-        "selected": 10,
+        "selected": 6,
         "total": 44,
-        "cost": "$3.85 \u00b7 step-priced"
+        "cost": "$1.93 \u00b7 step-priced"
       },
       "runs": [
         {
@@ -830,7 +837,7 @@
           "cost": "$0.27"
         },
         {
-          "case": "#12 Escape closes wrap drawer",
+          "case": "#13 Escape closes wrap drawer",
           "v": "PASS",
           "cost": "$0.21"
         },
@@ -878,7 +885,7 @@
         },
         {
           "id": "R4",
-          "risk": "wait_for_text \u00b7 \u201cGift wrap added\u201d",
+          "risk": "Toast check \u00b7 \u201cGift wrap added\u201d",
           "v": "validated",
           "note": "Toast + subtotal moved"
         }
@@ -895,8 +902,8 @@
     {
       "id": "bva",
       "phase": "12 \u00b7 BVA script",
-      "title": "PDP without a model \u2014 $0.",
-      "voice": "Playwright walks option groups: pick non-default metal, reload, add to bag, cart matches PDP, Edit Cart changes group. Pennies of compute, not dollars of tokens.",
+      "title": "Product page check without a model \u00b7 $0.",
+      "voice": "A Playwright script walks the option groups: picks a non-default size, width and color, reloads, adds to bag, checks the cart matches the page, then changes an option in Edit Cart.",
       "duration": 5000,
       "ui": "bva",
       "product": "/p/northwind-trail-boot",
@@ -925,115 +932,13 @@
           "note": "PDP says Midnight \u00b7 cart says Navy"
         }
       ],
-      "note": "Agent BVA ~$0.85/case here \u00b7 script caught label drift at $0"
-    },
-    {
-      "id": "evidence",
-      "phase": "13 \u00b7 Evidence",
-      "title": "FAIL = proof pack.",
-      "voice": "Video, step log, DOM quote, network line \u2014 enough to trust or dismiss without reproducing from memory.",
-      "duration": 4000,
-      "ui": "evidence",
-      "items": [
-        {
-          "k": "Recording",
-          "v": "cua-wrap-f1.webm \u00b7 38s"
-        },
-        {
-          "k": "Screenshot",
-          "v": "toast-success-stale-subtotal.png"
-        },
-        {
-          "k": "inspect_elements",
-          "v": "[data-subtotal] still $142.00 (expected $150.00)"
-        },
-        {
-          "k": "Network",
-          "v": "POST /api/wrap \u2192 500 \u00b7 UI toast = success"
-        },
-        {
-          "k": "BVA still",
-          "v": "cart label Navy vs PDP Midnight"
-        },
-        {
-          "k": "Investigation",
-          "v": "Per-risk screenshots \u00b7 V2_cua_evidence 90d"
-        },
-        {
-          "k": "Report tabs",
-          "v": "Coverage / Outcomes / Investigation / Process"
-        },
-        {
-          "k": "Learning queue",
-          "v": "Wrong verdict \u2192 candidate rule"
-        }
-      ]
-    },
-    {
-      "id": "bug",
-      "phase": "14 \u00b7 Human gate",
-      "title": "Defect card \u2014 you decide.",
-      "voice": "Nothing auto-files. F1 from review + CUA FAIL + exploratory align \u2014 you choose File defect, test problem, or skip.",
-      "duration": 4200,
-      "ui": "bug",
-      "bug": {
-        "status": "awaiting_review",
-        "sev": "High",
-        "summary": "Wrap API error still shows success toast; subtotal does not include $8 wrap fee",
-        "covers": "F1 \u00b7 Test Set #8 \u00b7 Investigation R1",
-        "repro": [
-          "Staging cart with Trail Boot",
-          "Enable gift wrap",
-          "Simulate wrap API 500",
-          "Observe green toast but subtotal unchanged"
-        ],
-        "actions": [
-          "File defect",
-          "Test problem",
-          "Environment",
-          "Skip"
-        ]
-      }
-    },
-    {
-      "id": "learning",
-      "phase": "15 \u00b7 Learning Engine",
-      "title": "Learning model \u2192 rules on prompts.",
-      "voice": "Free scan picks up QC edits and wrong CUA verdicts. Learning analyse model groups them into rules \u2014 you validate once; they ride Generate, review, and CUA prompts with repeat tracking.",
-      "duration": 5000,
-      "ui": "learning",
-      "model": "learning.analyse \u00b7 standard tier",
-      "analyseCost": "$0.24",
-      "stats": [
-        {
-          "l": "Scan",
-          "v": "6 candidates (edits + CUA)"
-        },
-        {
-          "l": "Analyse call",
-          "v": "1 \u00b7 adaptive thinking"
-        },
-        {
-          "l": "Validated",
-          "v": "3 rules active"
-        },
-        {
-          "l": "Repeat avoided",
-          "v": "2 (30d holdout)"
-        }
-      ],
-      "rules": [
-        "Cart/checkout cases state guest vs signed-in and what is in the bag",
-        "Never assert subtotal without naming the visible line items",
-        "Refresh-after-toggle wrap must match fee on screen"
-      ],
-      "note": "LEARNED RULES block capped \u00b7 same rules next generate run"
+      "note": "Agent BVA ~$0.85/case here \u00b7 script caught the color label bug at $0"
     },
     {
       "id": "pagespeed",
-      "phase": "16 \u00b7 PageSpeed QA",
+      "phase": "13 \u00b7 PageSpeed QA",
       "title": "Perf test: FAIL mobile cart.",
-      "voice": "QA perf lane: lab metrics plus AI verdict on whether checkout is acceptable to test/sign off on mobile.",
+      "voice": "QA performance check: lab metrics plus an AI verdict on whether the mobile cart is ready to sign off.",
       "duration": 5000,
       "ui": "pagespeed",
       "url": "https://staging.shopdemo.example/cart",
@@ -1058,9 +963,9 @@
           "tone": "good"
         },
         {
-          "l": "INP",
+          "l": "TBT",
           "s": 80,
-          "raw": "165ms",
+          "raw": "210ms",
           "tone": "ok"
         }
       ],
@@ -1069,7 +974,7 @@
         "headline": "Mobile cart not ready \u2014 wrap hero competes with LCP",
         "bullets": [
           "LCP 3.6s \u2014 large ribbon hero loads before cart lines",
-          "Performance 58 < 80 checkout bar",
+          "Performance 58 < 80 cart bar",
           "CLS good \u2014 not a layout bug",
           "Fix: defer wrap marketing image \u00b7 target LCP \u2264 2.5s \u00b7 re-run"
         ]
@@ -1077,13 +982,115 @@
       "compare": "Desktop 86 \u00b7 AI GOOD \u2014 mobile-only hold"
     },
     {
+      "id": "evidence",
+      "phase": "14 \u00b7 Evidence",
+      "title": "FAIL = proof pack.",
+      "voice": "Video, step log, DOM quote, network line \u2014 enough to trust or dismiss without reproducing from memory.",
+      "duration": 4000,
+      "ui": "evidence",
+      "items": [
+        {
+          "k": "Recording",
+          "v": "cua-wrap-f1.webm \u00b7 38s"
+        },
+        {
+          "k": "Screenshot",
+          "v": "toast-success-stale-subtotal.png"
+        },
+        {
+          "k": "DOM check",
+          "v": "[data-subtotal] still $142.00 (expected $150.00)"
+        },
+        {
+          "k": "Network",
+          "v": "POST /api/wrap \u2192 500 \u00b7 UI toast = success"
+        },
+        {
+          "k": "BVA still",
+          "v": "cart label Navy vs product page Midnight"
+        },
+        {
+          "k": "Investigation",
+          "v": "Per-risk screenshots \u00b7 kept 90 days"
+        },
+        {
+          "k": "Report tabs",
+          "v": "Coverage / Outcomes / Investigation / Process"
+        },
+        {
+          "k": "Learning queue",
+          "v": "Wrong verdict \u2192 candidate rule"
+        }
+      ]
+    },
+    {
+      "id": "bug",
+      "phase": "15 \u00b7 Human gate",
+      "title": "Defect card \u2014 you decide.",
+      "voice": "Nothing auto-files. Code review, the CUA FAIL and Investigation all point to F1. You choose: File defect, Test problem, Environment or Skip. The BVA color label bug waits as its own card.",
+      "duration": 4200,
+      "ui": "bug",
+      "bug": {
+        "status": "awaiting_review",
+        "sev": "High",
+        "summary": "Wrap API error still shows success toast; subtotal does not include $8 wrap fee",
+        "covers": "F1 \u00b7 Test Set #8 \u00b7 Investigation R1",
+        "repro": [
+          "Staging cart with Trail Boot",
+          "Enable gift wrap",
+          "Simulate wrap API 500",
+          "Observe green toast but subtotal unchanged"
+        ],
+        "actions": [
+          "File defect",
+          "Test problem",
+          "Environment",
+          "Skip"
+        ]
+      }
+    },
+    {
+      "id": "learning",
+      "phase": "16 \u00b7 Learning Engine",
+      "title": "Learning model \u2192 rules on prompts.",
+      "voice": "A free scan picks up QC edits and wrong CUA verdicts. The Learning analyse model groups them into rules. You validate once, and they apply to generation, review and CUA prompts, with repeat tracking.",
+      "duration": 5000,
+      "ui": "learning",
+      "model": "Learning analyse model",
+      "analyseCost": "$0.24",
+      "stats": [
+        {
+          "l": "Scan",
+          "v": "6 candidates (edits + CUA)"
+        },
+        {
+          "l": "Analyse call",
+          "v": "1"
+        },
+        {
+          "l": "Validated",
+          "v": "3 rules active"
+        },
+        {
+          "l": "Repeat tracking",
+          "v": "starts next run"
+        }
+      ],
+      "rules": [
+        "Cart/checkout cases state guest vs signed-in and what is in the bag",
+        "Never assert subtotal without naming the visible line items",
+        "Refresh-after-toggle wrap must match fee on screen"
+      ],
+      "note": "Active rules apply on the next generate run"
+    },
+    {
       "id": "opcost",
       "phase": "17 \u00b7 QA run cost",
-      "title": "This QA loop: $7.05.",
-      "voice": "Generate, dedupe verify, MR review, QC + gate, CUA, learning analyse model, PageSpeed QA. BVA $0.",
+      "title": "This QA loop: $9.37.",
+      "voice": "Generate, dedupe verify, code review, QC + gate, CUA, learning analyse and PageSpeed. BVA costs $0.",
       "duration": 4600,
       "ui": "opcost",
-      "total": "$7.05",
+      "total": "$9.37",
       "parts": [
         {
           "l": "Generate + coverage",
@@ -1107,8 +1114,8 @@
         },
         {
           "l": "CUA + Investigation",
-          "v": "$2.33",
-          "calls": "Test Set \u00b7 Describe \u00b7 charter"
+          "v": "$3.44",
+          "calls": "Test Set $1.93 \u00b7 Describe $0.36 \u00b7 Investigation $1.12 \u00b7 step check $0.03"
         },
         {
           "l": "Learning analyse",
@@ -1126,7 +1133,7 @@
           "calls": "Playwright"
         }
       ],
-      "note": "QA surfaces only \u2014 no KB, release, or admin tooling"
+      "note": "Sample AI spend for this QA loop \u00b7 BVA uses no model"
     },
     {
       "id": "done",
@@ -1138,11 +1145,11 @@
       "summary": [
         {
           "l": "Claude MCP",
-          "v": "/generate SHOP-2048 \u00b7 same run"
+          "v": "/status \u00b7 /cases \u00b7 /save \u00b7 same run"
         },
         {
           "l": "Dedupe",
-          "v": "61 \u2192 47 \u00b7 9 merges"
+          "v": "61 \u2192 47 \u00b7 9 merge groups"
         },
         {
           "l": "Suite QC + gate",
@@ -1162,7 +1169,7 @@
         },
         {
           "l": "BVA",
-          "v": "1 FAIL \u00b7 $0"
+          "v": "1 FAIL \u00b7 color label \u00b7 $0"
         },
         {
           "l": "Learning model",
@@ -1174,7 +1181,7 @@
         },
         {
           "l": "QA AI spend",
-          "v": "$7.05"
+          "v": "$9.37"
         },
         {
           "l": "Next",
