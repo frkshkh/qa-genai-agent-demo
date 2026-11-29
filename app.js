@@ -17,6 +17,11 @@ const INTRO_MIN_MS = 2500;
 const INTRO_MAX_MS = 6500;
 const END_HOLD_MS = 2200;
 const SCROLL_PAD = 56;
+/** Autopilot carries on this long after the viewer's last scroll movement */
+const USER_IDLE_MS = 1500;
+/** First move after that: time to read what the viewer scrolled to, within these limits */
+const RESUME_MIN_MS = 800;
+const RESUME_MAX_MS = 5000;
 const STAGE_BLOCKS = [
   '.pill-row', '.ticket-box > h3', '.ticket-box li', '.meta-cell', '.mr-card header', '.bug-line',
   '.checklist li', '#gen-result', '.case-preview > *', '.cua-steps li', '.rejected-dedupe .kicker', '.rejected-dedupe li', '#dedupe-list li',
@@ -49,8 +54,15 @@ let apTickRaf = 0;
 let apStepStarted = 0;
 let apStepDur = 0;
 let apElapsedBeforePause = 0;
-/** After user wheel/keys, crawl yields until this timestamp */
-let userScrollUntil = 0;
+/** Playback is on hold because the viewer is scrolling */
+let holding = false;
+let idleTimer = 0;
+/** The viewer scrolled while paused: Resume carries on from where they are */
+let userMoved = false;
+/** Reading time still owed for blocks the viewer scrolled to */
+let owedMs = 0;
+/** The mouse button is down on the card's scrollbar */
+let scrollbarHeld = false;
 /** A finger is on the autopilot card */
 let touching = false;
 /** Paused because the tab was hidden (not by the viewer), so it may resume by itself */
@@ -771,11 +783,13 @@ function onKeyNav(e) {
         break;
       case 'Home':
         e.preventDefault();
+        userScrolled();
         journeyScrollPort()?.scrollTo({ top: 0, behavior: 'smooth' });
         break;
       case 'End':
         e.preventDefault();
         {
+          userScrolled();
           const el = journeyScrollPort();
           if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
         }
@@ -1381,15 +1395,97 @@ function renderStage(j) {
   document.getElementById('j-stage').replaceChildren(wrap);
 }
 
-function noteUserScroll() {
-  userScrollUntil = performance.now() + 2200;
+/** The viewer is scrolling the autopilot card: stop everything until they have finished. */
+function userScrolled() {
+  if (mode !== 'journey' || step < 0) return;
+  const card = journeyScrollPort();
+  if (card.scrollHeight <= card.clientHeight + 2) return; // nothing to scroll: carry on
+  if (paused) {
+    userMoved = true;
+    return;
+  }
+  if (!holding) {
+    holding = true;
+    apElapsedBeforePause += performance.now() - apStepStarted;
+    clearStepTimer();
+    holdTasks();
+    stopApTick();
+    // Stops a smooth auto-scroll that is still gliding
+    const port = journeyScrollPort();
+    if (port) port.scrollTo({ top: port.scrollTop, behavior: 'auto' });
+    if (!isLastStep(step)) document.getElementById('ap-state').textContent = 'Scrolling';
+  }
+  armIdle();
+}
+
+function armIdle() {
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    if (!holding) return;
+    if (touching || scrollbarHeld) {
+      armIdle();
+      return;
+    }
+    endHold();
+    document.getElementById('ap-state').textContent = isLastStep(step) ? 'Complete' : 'Auto-running';
+    resumeFromView();
+  }, USER_IDLE_MS);
+}
+
+function endHold() {
+  clearTimeout(idleTimer);
+  idleTimer = 0;
+  holding = false;
+}
+
+/** Light whatever has come into view, so it can be read while scrolling. Returns the rest. */
+function lightVisible() {
+  const port = journeyScrollPort();
+  const viewBottom = port.getBoundingClientRect().bottom;
+  return stageBlocks().filter((node) => {
+    if (node.closest('[hidden]') || node.getBoundingClientRect().bottom > viewBottom + 4) return true;
+    if (!node.classList.contains('on')) {
+      owedMs += readMs(blockWords(node));
+      showBlock(node);
+    }
+    return false;
+  });
+}
+
+/** Carry on at reading pace from wherever the viewer left the card. Never jumps back. */
+function resumeFromView() {
+  const port = journeyScrollPort();
+  if (!port || step < 0) return;
+  clearTimers();
+  stopApTick();
+  const below = lightVisible();
+  const left = playBlocks(below, clamp(owedMs, RESUME_MIN_MS, RESUME_MAX_MS));
+  owedMs = 0;
+  const autoNext = data.journey[step].duration > 0 && !isLastStep(step);
+  apStepDur = autoNext ? apElapsedBeforePause + left : 0;
+  apStepStarted = performance.now();
+  if (autoNext) {
+    runApTick();
+    timer = setTimeout(() => {
+      if (!paused) showStep(step + 1);
+    }, left);
+  }
+}
+
+/** Dragging the scrollbar counts as scrolling too. */
+function onCardPointerDown(e) {
+  const card = e.currentTarget;
+  if (e.pointerType !== 'mouse' || e.target !== card) return;
+  if (e.clientX - card.getBoundingClientRect().left < card.clientWidth) return;
+  scrollbarHeld = true;
+  userScrolled();
 }
 
 /** Scroll journey card so node sits in view (smooth, port-local). */
 function revealInStage(node) {
   const port = document.getElementById('journey');
   if (!node || !port || paused) return;
-  if (touching || performance.now() < userScrollUntil) return; // the viewer is scrolling
+  if (touching || holding) return; // the viewer is scrolling
   const pRect = port.getBoundingClientRect();
   const nRect = node.getBoundingClientRect();
   const below = nRect.bottom - pRect.bottom + SCROLL_PAD;
@@ -1444,6 +1540,12 @@ function pointBrain(node) {
 function playStage(j) {
   const blocks = stageBlocks();
   let at = clamp(wordCount(`${j.title} ${j.voice}`) * MS_PER_WORD, INTRO_MIN_MS, INTRO_MAX_MS);
+  return playBlocks(blocks, at);
+}
+
+/** Queue blocks from `start` ms. Returns when the step is over, in ms from now. */
+function playBlocks(blocks, start) {
+  let at = start;
   blocks.forEach((node) => {
     const ms = readMs(blockWords(node));
     later(() => {
@@ -1517,7 +1619,9 @@ function showStep(i, opts = {}) {
   if (i < 0 || i >= journey.length) return;
   step = i;
   replayOnResume = false;
-  userScrollUntil = 0;
+  endHold();
+  userMoved = false;
+  owedMs = 0;
   if (!stayPaused) setPaused(false);
 
   const j = journey[i];
@@ -1618,6 +1722,9 @@ function exitJourney() {
   mode = 'home';
   autoPaused = false;
   touching = false;
+  scrollbarHeld = false;
+  endHold();
+  userMoved = false;
   replayOnResume = false; // no step left to replay: unpausing must not try to
   setPaused(false);
   document.documentElement.classList.remove('lock-scroll');
@@ -1668,11 +1775,23 @@ function setPaused(next) {
   const state = document.getElementById('ap-state');
   if (state) state.textContent = paused ? 'Paused' : 'Auto-running';
   if (paused && !was) {
-    apElapsedBeforePause += performance.now() - apStepStarted;
-    clearStepTimer();
-    holdTasks();
+    if (holding) {
+      // Pause pressed during a manual scroll: the clock is already stopped
+      endHold();
+      userMoved = true;
+    } else {
+      apElapsedBeforePause += performance.now() - apStepStarted;
+      clearStepTimer();
+      holdTasks();
+    }
     focusJourneyCard();
   } else if (!paused && was) {
+    if (userMoved && step >= 0) {
+      userMoved = false;
+      replayOnResume = false;
+      resumeFromView();
+      return;
+    }
     apStepStarted = performance.now();
     if (apStepDur > 0 && apElapsedBeforePause < apStepDur) runApTick();
     resumeTasks();
@@ -1688,7 +1807,7 @@ function setPaused(next) {
 function scrollJourney(dy, smooth = true) {
   const el = journeyScrollPort();
   if (!el) return;
-  noteUserScroll();
+  userScrolled();
   el.scrollBy({ top: dy, behavior: smooth ? 'smooth' : 'auto' });
 }
 
@@ -1701,7 +1820,8 @@ function onJourneyWheel(e) {
   const tag = (e.target && e.target.tagName) || '';
   if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
   e.preventDefault();
-  noteUserScroll();
+  if (!e.deltaY) return;
+  userScrolled();
   el.scrollTop += e.deltaY;
 }
 
@@ -1711,7 +1831,7 @@ function togglePause() {
   setPaused(!paused);
   if (paused) {
     clearStepTimer();
-  } else if (data.journey[step].duration > 0 && step < data.journey.length - 1) {
+  } else if (!timer && data.journey[step].duration > 0 && step < data.journey.length - 1) {
     const left = Math.max(350, apStepDur - apElapsedBeforePause);
     timer = setTimeout(() => {
       if (!paused) showStep(step + 1);
@@ -1776,7 +1896,6 @@ function bindSwipe(card) {
   };
   card.addEventListener('touchstart', (e) => {
     touching = true;
-    noteUserScroll();
     const t = e.touches[0];
     const usable = e.touches.length === 1
       && t.clientX > SWIPE_EDGE && t.clientX < window.innerWidth - SWIPE_EDGE
@@ -1784,19 +1903,21 @@ function bindSwipe(card) {
     g = usable ? { x: t.clientX, y: t.clientY, lastX: t.clientX, lastY: t.clientY, axis: '' } : null;
   }, opts);
   card.addEventListener('touchmove', (e) => {
-    noteUserScroll();
     if (e.touches.length > 1) g = null;
     if (g) track(e.touches[0]);
+    // A tap or a left/right swipe is not scrolling
+    if (!g || g.axis === 'scroll') userScrolled();
   }, opts);
   card.addEventListener('touchend', (e) => {
     touching = e.touches.length > 0;
-    noteUserScroll();
+    if (holding) armIdle(); // the wait starts when the finger lifts
     if (g) track(e.changedTouches[0]);
     finish();
   }, opts);
   // Some in-app browsers cancel the touch once they start scrolling the card.
   card.addEventListener('touchcancel', () => {
     touching = false;
+    if (!g || g.axis !== 'side') userScrolled();
     finish();
   }, opts);
 }
@@ -1916,7 +2037,18 @@ async function main() {
   new ResizeObserver(() => {
     document.documentElement.style.setProperty('--top-h', `${topbar.offsetHeight}px`);
   }).observe(topbar);
-  bindSwipe(document.getElementById('journey'));
+  const card = document.getElementById('journey');
+  bindSwipe(card);
+  // A flick keeps scrolling after the finger lifts: wait until the card stands still
+  card.addEventListener('scroll', () => {
+    if (holding) armIdle();
+    if (holding || (paused && userMoved)) lightVisible();
+  }, { passive: true });
+  card.addEventListener('pointerdown', onCardPointerDown);
+  window.addEventListener('pointerup', () => {
+    if (scrollbarHeld && holding) armIdle();
+    scrollbarHeld = false;
+  });
   PHONE_QUERY.addEventListener('change', () => {
     placeControls();
     layoutSnaps();
