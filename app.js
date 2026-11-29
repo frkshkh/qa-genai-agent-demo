@@ -56,7 +56,9 @@ let touching = false;
 let autoPaused = false;
 /** Phones, upright or sideways. Keep in step with the same query in styles.css. */
 const PHONE_QUERY = window.matchMedia('(max-width: 600px), (pointer: coarse) and (max-height: 500px)');
-const SWIPE_MIN = 60;
+const SWIPE_MIN = 50;
+/** Finger travel at which a gesture is decided to be a swipe or a scroll */
+const SWIPE_LOCK = 14;
 /** Swipes starting this close to a side edge belong to the browser's back gesture */
 const SWIPE_EDGE = 24;
 
@@ -1555,6 +1557,7 @@ function exitJourney() {
   mode = 'home';
   autoPaused = false;
   touching = false;
+  replayOnResume = false; // no step left to replay: unpausing must not try to
   setPaused(false);
   document.documentElement.classList.remove('lock-scroll');
   setBodyMode('mode-home');
@@ -1689,8 +1692,27 @@ function insideSideScroller(node, stop) {
 
 /** Up/down scrolls the card natively; a clear left/right swipe changes step. */
 function bindSwipe(card) {
-  let from = null;
+  let g = null; // { x, y, lastX, lastY, axis: '' | 'side' | 'scroll' }
   const opts = { passive: true };
+  const track = (t) => {
+    g.lastX = t.clientX;
+    g.lastY = t.clientY;
+    const dx = Math.abs(t.clientX - g.x);
+    const dy = Math.abs(t.clientY - g.y);
+    // Decide once, early: a thumb often arcs, so what happens later must not change it.
+    if (!g.axis && Math.max(dx, dy) >= SWIPE_LOCK) g.axis = dx >= dy ? 'side' : 'scroll';
+  };
+  const finish = () => {
+    const done = g;
+    g = null;
+    if (!done) return;
+    const dx = done.lastX - done.x;
+    const dy = done.lastY - done.y;
+    // Up to about 45 degrees of slant still counts as left or right.
+    if (done.axis !== 'side' || Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return;
+    if (dx < 0) skip();
+    else prevStep();
+  };
   card.addEventListener('touchstart', (e) => {
     touching = true;
     noteUserScroll();
@@ -1698,27 +1720,23 @@ function bindSwipe(card) {
     const usable = e.touches.length === 1
       && t.clientX > SWIPE_EDGE && t.clientX < window.innerWidth - SWIPE_EDGE
       && !insideSideScroller(e.target, card);
-    from = usable ? { x: t.clientX, y: t.clientY } : null;
+    g = usable ? { x: t.clientX, y: t.clientY, lastX: t.clientX, lastY: t.clientY, axis: '' } : null;
   }, opts);
   card.addEventListener('touchmove', (e) => {
     noteUserScroll();
-    if (e.touches.length > 1) from = null;
+    if (e.touches.length > 1) g = null;
+    if (g) track(e.touches[0]);
   }, opts);
   card.addEventListener('touchend', (e) => {
     touching = e.touches.length > 0;
     noteUserScroll();
-    if (!from) return;
-    const t = e.changedTouches[0];
-    const dx = t.clientX - from.x;
-    const dy = t.clientY - from.y;
-    from = null;
-    if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < 2 * Math.abs(dy)) return;
-    if (dx < 0) skip();
-    else prevStep();
+    if (g) track(e.changedTouches[0]);
+    finish();
   }, opts);
+  // Some in-app browsers cancel the touch once they start scrolling the card.
   card.addEventListener('touchcancel', () => {
     touching = false;
-    from = null;
+    finish();
   }, opts);
 }
 
