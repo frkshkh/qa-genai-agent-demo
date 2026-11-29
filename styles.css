@@ -169,7 +169,8 @@ a:hover { text-decoration: underline; }
   padding: 0.4rem 0.8rem;
   font-size: 0.78rem;
 }
-.btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+.btn:disabled { opacity: 0.35; cursor: default; }
+.btn-ghost:hover:not(:disabled) { color: var(--text); border-color: var(--accent); }
 
 .top-status {
   display: inline-flex;
@@ -1377,3 +1378,42 @@ body.launching .layer-go .landing {
 
 /* long URLs wrap on narrow phones */
 #j-stage .ticket-key { overflow-wrap: anywhere; }
+
+/* ===== Controls: top bar on desktop, bottom of the screen on phones ===== */
+.ap-nav { display: inline-flex; align-items: center; gap: 0.35rem; }
+.ap-dock { display: none; }
+.tour-nav-top { display: inline-flex; gap: 0.35rem; }
+.tour-nav-top:empty { display: none; }
+.tour-nav-top .rail-nav { flex-direction: row; gap: 0.3rem; width: auto; height: 34px; padding: 0 0.7rem; border-radius: 999px; }
+@media (max-width: 960px) {
+  body.has-top-nav .scene-dots { display: none; }
+}
+@media (max-height: 560px) {
+  body.has-top-nav .chapter-rail { display: none; }
+}
+
+@media (max-width: 600px), (pointer: coarse) and (max-height: 500px) {
+  .ap-dock {
+    display: flex;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 55;
+    justify-content: center;
+    padding: 0.5rem 0.6rem calc(0.5rem + env(safe-area-inset-bottom));
+    background: rgba(11, 18, 32, 0.95);
+    border-top: 1px solid var(--line);
+  }
+  .ap-dock .ap-nav { display: flex; width: 100%; max-width: 30rem; gap: 0.5rem; }
+  .ap-dock .btn { flex: 1; min-height: 46px; font-size: 0.9rem; touch-action: manipulation; }
+  /* The slide fills the space between the header and the controls */
+  .frame-journey {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: stretch;
+    padding: calc(var(--top-h, 5.25rem) + 6px) 0.5rem calc(4.35rem + env(safe-area-inset-bottom));
+  }
+  body.mode-journey .frame-journey .journey.panel { width: 100%; height: 100%; max-height: 100%; }
+  html.snap-tour { scroll-snap-type: y mandatory; }
+  html.snap-tour .foot { scroll-snap-align: end; }
+}
+.snap-pt { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }

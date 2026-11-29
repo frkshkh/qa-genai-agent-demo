@@ -9,7 +9,7 @@ const BLEND_END = 0.94;
 /** Keyboard nudge as fraction of one chapter. */
 const KEY_STEP = 0.22;
 /** Autopilot pace: how long a viewer gets to read, in ms. Raise MS_PER_WORD to slow everything. */
-const MS_PER_WORD = 190;
+const MS_PER_WORD = 165;
 const BLOCK_BASE_MS = 300;
 const BLOCK_MIN_MS = 700;
 const BLOCK_MAX_MS = 4200;
@@ -50,6 +50,15 @@ let apStepDur = 0;
 let apElapsedBeforePause = 0;
 /** After user wheel/keys, crawl yields until this timestamp */
 let userScrollUntil = 0;
+/** A finger is on the autopilot card */
+let touching = false;
+/** Paused because the tab was hidden (not by the viewer), so it may resume by itself */
+let autoPaused = false;
+/** Phones, upright or sideways. Keep in step with the same query in styles.css. */
+const PHONE_QUERY = window.matchMedia('(max-width: 600px), (pointer: coarse) and (max-height: 500px)');
+const SWIPE_MIN = 60;
+/** Swipes starting this close to a side edge belong to the browser's back gesture */
+const SWIPE_EDGE = 24;
 
 function clamp(v, a, b) {
   return Math.max(a, Math.min(b, v));
@@ -726,7 +735,7 @@ function onKeyNav(e) {
       togglePause();
       return;
     }
-    // Don't let focused Pause/Skip/Exit swallow Space / arrows
+    // Don't let focused Prev/Pause/Next/Exit swallow Space / arrows
     if (e.target?.closest?.('.top-actions, .btn')) {
       e.target.blur?.();
     }
@@ -1330,7 +1339,7 @@ function noteUserScroll() {
 function revealInStage(node) {
   const port = document.getElementById('journey');
   if (!node || !port || paused) return;
-  if (performance.now() < userScrollUntil) return; // the viewer is scrolling
+  if (touching || performance.now() < userScrollUntil) return; // the viewer is scrolling
   const pRect = port.getBoundingClientRect();
   const nRect = node.getBoundingClientRect();
   const below = nRect.bottom - pRect.bottom + SCROLL_PAD;
@@ -1447,6 +1456,7 @@ function showStep(i, opts = {}) {
   if (i < 0 || i >= journey.length) return;
   step = i;
   replayOnResume = false;
+  userScrollUntil = 0;
   if (!stayPaused) setPaused(false);
 
   const j = journey[i];
@@ -1462,7 +1472,8 @@ function showStep(i, opts = {}) {
     document.getElementById('ap-state').textContent = 'Complete';
   }
   document.getElementById('btn-pause').hidden = done;
-  document.getElementById('btn-skip').hidden = done;
+  document.getElementById('btn-prev').disabled = i === 0;
+  document.getElementById('btn-next').disabled = done;
 
   const panel = document.getElementById('journey');
   panel.classList.remove('swap');
@@ -1502,6 +1513,7 @@ function showStep(i, opts = {}) {
       if (!paused) showStep(i + 1);
     }, total);
   }
+  if (document.visibilityState === 'hidden') onVisibility();
 }
 
 function setBodyMode(next) {
@@ -1522,6 +1534,7 @@ function startJourney() {
     stopScrubLoop();
     hideChapterRail();
     setBodyMode('mode-journey');
+    layoutSnaps();
     document.body.dataset.frame = 'journey';
     document.documentElement.classList.add('lock-scroll');
     document.getElementById('pin-wrap').hidden = true;
@@ -1540,6 +1553,8 @@ function exitJourney() {
   stopApTick();
   step = -1;
   mode = 'home';
+  autoPaused = false;
+  touching = false;
   setPaused(false);
   document.documentElement.classList.remove('lock-scroll');
   setBodyMode('mode-home');
@@ -1553,6 +1568,7 @@ function exitJourney() {
   document.getElementById('go-btn').classList.remove('launching');
   setAurora('');
   lastMeta = -1;
+  layoutSnaps();
   snapProgress(0, 0, false);
 }
 
@@ -1627,6 +1643,7 @@ function onJourneyWheel(e) {
 
 function togglePause() {
   if (step < 0 || isLastStep(step)) return;
+  autoPaused = false;
   setPaused(!paused);
   if (paused) {
     clearStepTimer();
@@ -1646,6 +1663,96 @@ function skip() {
 function prevStep() {
   if (step <= 0) return;
   showStep(step - 1, { keepPaused: paused });
+}
+
+/** Hidden tab: stop autoplay. Back again: resume, but never undo the viewer's own Pause. */
+function onVisibility() {
+  if (mode !== 'journey') return;
+  if (document.visibilityState === 'hidden') {
+    if (!paused && step >= 0 && !isLastStep(step)) {
+      togglePause();
+      autoPaused = true;
+    }
+  } else if (autoPaused && paused) {
+    togglePause();
+  }
+}
+
+/* ---------- Phone gestures and control placement ---------- */
+
+function insideSideScroller(node, stop) {
+  for (let n = node; n && n !== stop; n = n.parentElement) {
+    if (n.scrollWidth > n.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true;
+  }
+  return false;
+}
+
+/** Up/down scrolls the card natively; a clear left/right swipe changes step. */
+function bindSwipe(card) {
+  let from = null;
+  const opts = { passive: true };
+  card.addEventListener('touchstart', (e) => {
+    touching = true;
+    noteUserScroll();
+    const t = e.touches[0];
+    const usable = e.touches.length === 1
+      && t.clientX > SWIPE_EDGE && t.clientX < window.innerWidth - SWIPE_EDGE
+      && !insideSideScroller(e.target, card);
+    from = usable ? { x: t.clientX, y: t.clientY } : null;
+  }, opts);
+  card.addEventListener('touchmove', (e) => {
+    noteUserScroll();
+    if (e.touches.length > 1) from = null;
+  }, opts);
+  card.addEventListener('touchend', (e) => {
+    touching = e.touches.length > 0;
+    noteUserScroll();
+    if (!from) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - from.x;
+    const dy = t.clientY - from.y;
+    from = null;
+    if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < 2 * Math.abs(dy)) return;
+    if (dx < 0) skip();
+    else prevStep();
+  }, opts);
+  card.addEventListener('touchcancel', () => {
+    touching = false;
+    from = null;
+  }, opts);
+}
+
+/** One set of buttons: top bar on desktop, bottom of the screen on phones. */
+function placeControls() {
+  const phone = PHONE_QUERY.matches;
+  const apNav = document.getElementById('ap-nav');
+  if (phone) document.getElementById('ap-dock').append(apNav);
+  else document.getElementById('top-actions').prepend(apNav);
+  const prev = document.getElementById('rail-prev');
+  const next = document.getElementById('rail-next');
+  const rail = document.getElementById('chapter-rail');
+  if (phone) {
+    rail.prepend(prev);
+    rail.append(next);
+  } else {
+    document.getElementById('tour-nav-top').append(prev, next);
+  }
+  document.body.classList.toggle('has-top-nav', !phone);
+}
+
+/** Phone tour: one flick moves one chapter, using the browser's own scroll snapping. */
+function layoutSnaps() {
+  const wrap = document.getElementById('pin-wrap');
+  wrap.querySelectorAll('.snap-pt').forEach((n) => n.remove());
+  const on = PHONE_QUERY.matches && mode !== 'journey';
+  document.documentElement.classList.toggle('snap-tour', on);
+  if (!on) return;
+  const units = totalUnits();
+  const max = scrollMax();
+  const stops = [0, ...scenes.map((_, i) => (clamp(1 + i + HOLD_UNTIL * 0.35, 0, units) / units) * max)];
+  stops.forEach((y) => {
+    wrap.append(el('div', { className: 'snap-pt', 'aria-hidden': 'true', style: `top:${Math.round(y)}px` }));
+  });
 }
 
 /* ---------- Boot ---------- */
@@ -1701,7 +1808,8 @@ async function main() {
   document.getElementById('btn-pause').addEventListener('click', () => {
     togglePause();
   });
-  document.getElementById('btn-skip').addEventListener('click', skip);
+  document.getElementById('btn-prev').addEventListener('click', prevStep);
+  document.getElementById('btn-next').addEventListener('click', skip);
   document.getElementById('btn-exit').addEventListener('click', exitJourney);
   document.getElementById('btn-to-go').addEventListener('click', goToAutopilot);
   document.getElementById('frame-journey').addEventListener('wheel', onJourneyWheel, { passive: false });
@@ -1720,8 +1828,22 @@ async function main() {
   window.addEventListener('keydown', onKeyNav, true);
   window.addEventListener('resize', () => {
     layoutTrack();
+    layoutSnaps();
     scrubFromScroll();
   });
+  document.addEventListener('visibilitychange', onVisibility);
+  // The phone header wraps to one or two rows; the autopilot slide starts right under it.
+  const topbar = document.querySelector('.topbar');
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--top-h', `${topbar.offsetHeight}px`);
+  }).observe(topbar);
+  bindSwipe(document.getElementById('journey'));
+  PHONE_QUERY.addEventListener('change', () => {
+    placeControls();
+    layoutSnaps();
+  });
+  placeControls();
+  layoutSnaps();
 
   if (location.hash === '#go' || location.hash === '#autopilot') {
     goToAutopilot();
