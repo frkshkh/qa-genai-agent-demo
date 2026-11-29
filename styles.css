@@ -135,9 +135,6 @@ a:hover { text-decoration: underline; }
   text-decoration: underline;
 }
 .nav-links { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
-@media (max-width: 720px) {
-  .topbar .credit-line .js-copyright { display: none; }
-}
 
 .btn {
   display: inline-flex;
@@ -999,8 +996,8 @@ body.launching .layer-go .landing {
   color: var(--muted); margin-bottom: 0.2rem;
 }
 .mcp-you { border-color: rgba(56, 189, 248, 0.35); }
-.mcp-angara { border-color: rgba(52, 211, 153, 0.35); }
-.mcp-angara .mcp-text { font-family: var(--mono); font-size: 0.8rem; }
+.mcp-agent { border-color: rgba(52, 211, 153, 0.35); }
+.mcp-agent .mcp-text { font-family: var(--mono); font-size: 0.8rem; }
 @media (max-width: 800px) {
   .run-panels, .meta-grid { grid-template-columns: 1fr; }
 }
@@ -1275,7 +1272,7 @@ body.launching .layer-go .landing {
   .scene .mcp-cols .mcp-thread { gap: 0.2rem; }
   .scene .mcp-cols .mcp-thread li { grid-template-columns: 3.2rem minmax(0, 1fr); padding: 0.22rem 0.45rem; font-size: 0.68rem; line-height: 1.3; gap: 0.3rem; }
   .scene .mcp-thread .mcp-who { font-size: 0.56rem; }
-  .scene .mcp-angara .mcp-text { font-size: 0.64rem; }
+  .scene .mcp-agent .mcp-text { font-size: 0.64rem; }
   .scene .mcp-cmds-head { font-size: 0.6rem; margin-bottom: 0; }
   .scene .mcp-cols .mcp-cmds { grid-template-columns: 1fr 1fr; gap: 0.25rem; margin-top: 0.25rem; }
   .scene .mcp-cmds li { padding: 0.25rem 0.35rem; gap: 0.15rem; font-size: 0.62rem; line-height: 1.3; align-content: start; }
@@ -1348,3 +1345,6 @@ body.launching .layer-go .landing {
   .scene .hy-note { margin-top: 0.2rem; }
   .scene[data-id="hybrid"] .body { margin-bottom: 0.35rem; }
 }
+
+/* long URLs wrap on narrow phones */
+#j-stage .ticket-key { overflow-wrap: anywhere; }

@@ -1,10 +1,10 @@
-# Angara GenAI Agent — QA demo
+# QA GenAI Agent — QA demo
 
 One page (`index.html`): **GO** runs a 19-step autopilot, **scroll** opens the product tour. Both read `data/demo.json`; the code is `app.js` and `styles.css`.
 
 `autopilot.html` redirects to `/#go`.
 
-Fictional Northwind Story, sample data only · https://frkshkh.github.io/angara-qa-demo/?v=39
+Fictional Northwind Story, sample data only · https://frkshkh.github.io/qa-genai-agent-demo/?v=40
 
 Run locally (opening the file directly will not load the data):
 
@@ -12,4 +12,4 @@ Run locally (opening the file directly will not load the data):
 python3 -m http.server 8000
 ```
 
-Author: Farukh Shiekh · © 2026 Angara Ecommerce Pvt Ltd
+Author: Farukh Shiekh

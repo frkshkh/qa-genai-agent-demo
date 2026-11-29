@@ -1,11 +1,10 @@
 {
   "product": {
-    "name": "Angara GenAI Agent",
+    "name": "QA GenAI Agent",
     "tagline": "QA: AI cases, agent execution, proven coverage.",
     "disclaimer": "Fictional storefront \u00b7 sample data only \u00b7 not a real ticket",
     "author": "Farukh Shiekh",
-    "authorUrl": "https://www.linkedin.com/in/farukh-shiekh-genaiqa",
-    "copyright": "\u00a9 2026 Angara Ecommerce Pvt Ltd"
+    "authorUrl": "https://www.linkedin.com/in/farukh-shiekh-genaiqa"
   },
   "landing": {
     "greeting": "Hi agent,",
@@ -254,7 +253,7 @@
       "id": "mcp-claude",
       "kicker": "Claude connector",
       "title": "Run QA by chatting with Claude.",
-      "body": "Hosted MCP connector, not a separate bot. Slash commands run as your Angara user with your permissions. Works in claude.ai (OAuth) or Claude Code (personal token).",
+      "body": "Hosted MCP connector, not a separate bot. Slash commands run as your own user with your permissions. Works in claude.ai (OAuth) or Claude Code (personal token).",
       "whoami": "QA engineer (sample) \u00b7 your permissions",
       "thread": [
         {
@@ -262,7 +261,7 @@
           "text": "/review-mr <link to !1042>"
         },
         {
-          "who": "angara",
+          "who": "agent",
           "text": "HIGH F1 \u00b7 wrap API 500, UI still says success"
         },
         {
@@ -270,7 +269,7 @@
           "text": "/cua-run-cases staging TS-SHOP-2048"
         },
         {
-          "who": "angara",
+          "who": "agent",
           "text": "6 cases \u00b7 est. $1.93 \u00b7 run them?"
         },
         {
@@ -278,7 +277,7 @@
           "text": "yes"
         },
         {
-          "who": "angara",
+          "who": "agent",
           "text": "5 pass \u00b7 1 FAIL (F1) \u00b7 report ready"
         }
       ],
@@ -780,7 +779,7 @@
           "text": "/status gen-shop2048-m7k2"
         },
         {
-          "who": "angara",
+          "who": "agent",
           "text": "Complete \u00b7 47 cases \u00b7 quality gate 96/100"
         },
         {
@@ -788,7 +787,7 @@
           "text": "Which cases came from the code review bugs?"
         },
         {
-          "who": "angara",
+          "who": "agent",
           "text": "#8 API 500 \u2260 success toast (F1) \u00b7 #9 no wrap in Canada (F2)"
         },
         {
@@ -796,7 +795,7 @@
           "text": "/save TS-SHOP-2048"
         },
         {
-          "who": "angara",
+          "who": "agent",
           "text": "Saved to TS-SHOP-2048 \u00b7 duplicates already in the set skipped"
         }
       ],

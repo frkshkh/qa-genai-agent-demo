@@ -193,8 +193,8 @@ function buildScene(d) {
             'ul',
             { className: 'mcp-thread tour-static' },
             (d.thread || []).map((line) =>
-              el('li', { className: line.who === 'you' ? 'mcp-you on' : 'mcp-angara on' }, [
-                el('span', { className: 'mcp-who', text: line.who === 'you' ? 'You' : 'Angara' }),
+              el('li', { className: line.who === 'you' ? 'mcp-you on' : 'mcp-agent on' }, [
+                el('span', { className: 'mcp-who', text: line.who === 'you' ? 'You' : 'Agent' }),
                 el('span', { className: 'mcp-text', text: line.text }),
               ]),
             ),
@@ -838,8 +838,8 @@ function renderStage(j) {
           'ul',
           { className: 'mcp-thread', id: 'mcp-thread' },
           (j.thread || []).map((line) =>
-            el('li', { className: line.who === 'you' ? 'mcp-you' : 'mcp-angara' }, [
-              el('span', { className: 'mcp-who', text: line.who === 'you' ? 'You' : 'Angara' }),
+            el('li', { className: line.who === 'you' ? 'mcp-you' : 'mcp-agent' }, [
+              el('span', { className: 'mcp-who', text: line.who === 'you' ? 'You' : 'Agent' }),
               el('span', { className: 'mcp-text', text: line.text }),
             ]),
           ),
@@ -1628,7 +1628,6 @@ async function main() {
   document.getElementById('foot-note').textContent = data.product.disclaimer;
   const author = data.product.author || 'Farukh Shiekh';
   const authorUrl = data.product.authorUrl || 'https://www.linkedin.com/in/farukh-shiekh-genaiqa';
-  const copyright = data.product.copyright || '© 2026 Angara Ecommerce Pvt Ltd';
   document.querySelectorAll('.js-author').forEach((n) => {
     n.textContent = author;
     if (n.tagName === 'A') {
@@ -1636,9 +1635,6 @@ async function main() {
       n.target = '_blank';
       n.rel = 'noopener noreferrer';
     }
-  });
-  document.querySelectorAll('.js-copyright').forEach((n) => {
-    n.textContent = copyright;
   });
 
   const L = data.landing;
