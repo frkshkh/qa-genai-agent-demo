@@ -1004,8 +1004,71 @@
       "cost": "$1.12 · priced from past Exploratory runs"
     },
     {
+      "id": "evidence",
+      "phase": "13 · Evidence",
+      "title": "Screen said success. Server said 500.",
+      "voice": "Records of the same moment disagree. That is the bug, saved with a recording, so nobody has to reproduce it from memory.",
+      "duration": 4000,
+      "ui": "evidence",
+      "items": [
+        {
+          "k": "Shopper saw",
+          "v": "Green toast “Gift wrap added” · screenshot"
+        },
+        {
+          "k": "Page held",
+          "v": "Total still $142.00 · expected $150.00"
+        },
+        {
+          "k": "Server said",
+          "v": "POST /api/wrap → 500"
+        },
+        {
+          "k": "Recording",
+          "v": "cua-wrap-f1.webm · 38s"
+        },
+        {
+          "k": "Investigation",
+          "v": "Per-risk screenshots · kept 90 days"
+        },
+        {
+          "k": "Report tabs",
+          "v": "Coverage / Outcomes / Investigation / Process"
+        },
+        {
+          "k": "Learning queue",
+          "v": "Wrong verdict → candidate rule"
+        }
+      ]
+    },
+    {
+      "id": "bug",
+      "phase": "14 · Human gate",
+      "title": "The defect is drafted. You decide.",
+      "voice": "Nothing goes to Jira on its own. The failed run drafts a defect with its evidence. You review it, then sync or dismiss, and mark whether the fail was real.",
+      "duration": 4200,
+      "ui": "bug",
+      "bug": {
+        "status": "awaiting_review",
+        "sev": "High",
+        "summary": "Wrap API error still shows success toast; subtotal does not include $8 wrap fee",
+        "covers": "F1 · Test Set #8 · Investigation R1 · Review & sync to Jira, or Dismiss",
+        "repro": [
+          "Staging cart with Trail Boot",
+          "Enable gift wrap",
+          "Simulate wrap API 500",
+          "Observe green toast but subtotal unchanged"
+        ],
+        "actions": [
+          "Real bug (correct fail)",
+          "False fail: test problem",
+          "False fail: environment"
+        ]
+      }
+    },
+    {
       "id": "bva",
-      "phase": "13 · BVA script",
+      "phase": "15 · BVA script",
       "title": "Midnight on the page. Navy in the cart.",
       "voice": "Four checks pass. The fifth catches what a quick look misses: the page and the bag name different colors. A script does it, with no AI model.",
       "duration": 5000,
@@ -1044,7 +1107,7 @@
     },
     {
       "id": "ui-design",
-      "phase": "14 · UI + design",
+      "phase": "16 · UI + design",
       "title": "On a small phone, the total is hidden.",
       "voice": "Generate reads the design frames linked on the ticket and writes UI cases from them. A narrow desktop window can’t test a phone layout, so these run on an iPhone SE profile.",
       "duration": 5000,
@@ -1082,7 +1145,7 @@
     },
     {
       "id": "pagespeed",
-      "phase": "15 · PageSpeed QA",
+      "phase": "17 · PageSpeed QA",
       "title": "Desktop passes. Phones wait 3.6 s.",
       "voice": "Same cart: desktop scores 86, mobile 58. AI explains it in plain words, using only measured numbers and the speed tool’s own suggested fixes.",
       "duration": 5000,
@@ -1126,73 +1189,6 @@
         ]
       },
       "compare": "Desktop 86 · AI GOOD — mobile-only hold"
-    },
-    {
-      "id": "evidence",
-      "phase": "16 · Evidence",
-      "title": "Screen said success. Server said 500.",
-      "voice": "Records of the same moment disagree. That is the bug, saved with a recording, so nobody has to reproduce it from memory.",
-      "duration": 4000,
-      "ui": "evidence",
-      "items": [
-        {
-          "k": "Shopper saw",
-          "v": "Green toast “Gift wrap added” · screenshot"
-        },
-        {
-          "k": "Page held",
-          "v": "Total still $142.00 · expected $150.00"
-        },
-        {
-          "k": "Server said",
-          "v": "POST /api/wrap → 500"
-        },
-        {
-          "k": "Recording",
-          "v": "cua-wrap-f1.webm · 38s"
-        },
-        {
-          "k": "Also caught",
-          "v": "Bag says Navy · product page says Midnight"
-        },
-        {
-          "k": "Investigation",
-          "v": "Per-risk screenshots · kept 90 days"
-        },
-        {
-          "k": "Report tabs",
-          "v": "Coverage / Outcomes / Investigation / Process"
-        },
-        {
-          "k": "Learning queue",
-          "v": "Wrong verdict → candidate rule"
-        }
-      ]
-    },
-    {
-      "id": "bug",
-      "phase": "17 · Human gate",
-      "title": "The defect is drafted. You decide.",
-      "voice": "Nothing goes to Jira on its own. The failed run drafts a defect with its evidence. You review it, then sync or dismiss, and mark whether the fail was real.",
-      "duration": 4200,
-      "ui": "bug",
-      "bug": {
-        "status": "awaiting_review",
-        "sev": "High",
-        "summary": "Wrap API error still shows success toast; subtotal does not include $8 wrap fee",
-        "covers": "F1 · Test Set #8 · Investigation R1 · Review & sync to Jira, or Dismiss",
-        "repro": [
-          "Staging cart with Trail Boot",
-          "Enable gift wrap",
-          "Simulate wrap API 500",
-          "Observe green toast but subtotal unchanged"
-        ],
-        "actions": [
-          "Real bug (correct fail)",
-          "False fail: test problem",
-          "False fail: environment"
-        ]
-      }
     },
     {
       "id": "learning",
