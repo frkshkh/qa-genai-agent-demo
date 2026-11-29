@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=40" />
+  <link rel="stylesheet" href="styles.css?v=41" />
 </head>
 <body class="mode-home" data-frame="go">
   <div class="aurora" aria-hidden="true"></div>
@@ -101,21 +101,29 @@
             <span class="scene-kicker" id="scene-kicker"></span>
           </div>
           <div class="stage-frame" id="stage-frame"></div>
-          <p class="scroll-hint" id="scroll-hint-tour">Scroll · arrows also work</p>
+          <p class="scroll-hint" id="scroll-hint-tour">Scroll, or use Prev / Next below</p>
         </div>
       </section>
 
       <!-- Always-on chapter scroller (GO + tour) -->
-      <aside class="chapter-rail" id="chapter-rail" aria-label="Frame scroll range" hidden>
-        <div class="chapter-rail-labels">
-          <span id="rail-from">Now</span>
-          <span id="rail-to">Next</span>
+      <aside class="chapter-rail" id="chapter-rail" aria-label="Chapter navigation" hidden>
+        <button type="button" class="rail-nav" id="rail-prev" aria-label="Previous chapter">
+          <span class="rail-arrow" aria-hidden="true">↑</span><small>Prev</small>
+        </button>
+        <div class="rail-mid">
+          <div class="chapter-rail-labels">
+            <span id="rail-from">Now</span>
+            <span id="rail-to">Next</span>
+          </div>
+          <div class="chapter-rail-track" title="Hold zone then crossfade">
+            <i id="rail-hold" aria-hidden="true"></i>
+            <b id="rail-fill"></b>
+            <span class="chapter-rail-thumb" id="rail-thumb"></span>
+          </div>
         </div>
-        <div class="chapter-rail-track" title="Hold zone then crossfade">
-          <i id="rail-hold" aria-hidden="true"></i>
-          <b id="rail-fill"></b>
-          <span class="chapter-rail-thumb" id="rail-thumb"></span>
-        </div>
+        <button type="button" class="rail-nav rail-next" id="rail-next" aria-label="Next chapter">
+          <span class="rail-arrow" aria-hidden="true">↓</span><small>Next</small>
+        </button>
       </aside>
     </div>
     <div class="scroll-track" id="scroll-track" aria-hidden="true"></div>
@@ -145,6 +153,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=40" defer></script>
+  <script src="app.js?v=41" defer></script>
 </body>
 </html>

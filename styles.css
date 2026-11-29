@@ -419,6 +419,33 @@ body.mode-journey .btn-ghost[aria-pressed="true"] {
   pointer-events: none;
 }
 .chapter-rail[hidden] { display: none !important; }
+.chapter-rail { display: flex; align-items: center; gap: 0.55rem; padding: 0.35rem 0.4rem; width: min(500px, calc(100% - 2rem)); }
+.rail-mid { flex: 1; min-width: 0; }
+.rail-nav {
+  flex: none;
+  width: 46px;
+  height: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.rail-arrow { font-size: 1.05rem; line-height: 1; font-weight: 700; }
+.rail-nav small { font-size: 0.55rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.rail-nav:hover:not(:disabled) { background: rgba(56, 189, 248, 0.3); }
+.rail-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rail-nav:disabled { opacity: 0.3; cursor: default; }
+.rail-next:not(:disabled) .rail-arrow { animation: rail-bob 1.6s ease-in-out infinite; }
+@keyframes rail-bob { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
 .chapter-rail-labels {
   display: flex;
   justify-content: space-between;
@@ -478,7 +505,7 @@ body.mode-home:not(.on-tour) .chapter-rail {
   opacity: 1;
 }
 @media (max-width: 560px) {
-  .chapter-rail { width: calc(100% - 1.25rem); padding: 0.45rem 0.6rem; }
+  .chapter-rail { width: calc(100% - 1.25rem); padding: 0.3rem 0.35rem; }
 }
 
 .frame-journey {
@@ -1156,7 +1183,9 @@ body.launching .layer-go .landing {
     height: min(280px, 58dvh, calc(100dvh - 4.5rem));
     max-height: min(280px, 58dvh, calc(100dvh - 4.5rem));
   }
-  .chapter-rail { display: none; }
+  .chapter-rail { left: auto; right: 0.5rem; bottom: 0.3rem; transform: none; width: auto; padding: 0.2rem; gap: 0.3rem; }
+  .rail-mid { display: none; }
+  .rail-nav { width: 42px; height: 40px; }
   .frame-journey { padding-top: 3.25rem; padding-bottom: 0.45rem; }
   .journey-head { margin-bottom: 0.25rem; }
 }
@@ -1193,7 +1222,7 @@ body.launching .layer-go .landing {
   .landing { max-width: 760px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .go-btn, .fx-ring, .landing .mark-lg, .scroll-cue-line, .frame-journey {
+  .go-btn, .fx-ring, .landing .mark-lg, .scroll-cue-line, .frame-journey, .rail-nav .rail-arrow {
     animation: none !important; transition: none !important;
   }
   .fx-ring.on { display: none; }

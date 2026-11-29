@@ -19,7 +19,7 @@ const END_HOLD_MS = 2200;
 const SCROLL_PAD = 56;
 const STAGE_BLOCKS = [
   '.pill-row', '.ticket-box > h3', '.ticket-box li', '.meta-cell', '.mr-card header', '.bug-line',
-  '.checklist li', '#gen-result', '.case-preview > *', '.cua-steps li', '#dedupe-list li',
+  '.checklist li', '#gen-result', '.case-preview > *', '.cua-steps li', '.rejected-dedupe .kicker', '.rejected-dedupe li', '#dedupe-list li',
   '#investig-list li', '.mcp-thread li', '.advisory-list li', '.intent-box', '.plan-list li',
   '.score-orb', '.param', '.metric', '.ai-verdict', '.ai-bullets li', '.evidence-list li',
   '.bug-card h3', '.bug-actions', '.learn-rules li', '.opcost-hero', '.opcost-list li',
@@ -524,6 +524,7 @@ function readScrollTarget() {
 }
 
 function paintProgress(progress) {
+  if (performance.now() >= navAimUntil) syncRailNav(navPosition(progress));
   if (mode === 'journey') return;
   const n = scenes.length;
   if (!n) {
@@ -669,6 +670,36 @@ function jumpToScene(i) {
   // Land in hold zone of scene i (progress = 1 + i + small)
   const unit = clamp(1 + i + HOLD_UNTIL * 0.35, 0, units);
   snapProgress(unit, (unit / units) * max, true);
+}
+
+// Prev / Next buttons. Position 0 is the GO screen, 1..n are the chapters.
+let navAim = 0;
+let navAimUntil = 0;
+
+function navPosition(progress) {
+  return clamp(Math.round(progress - HOLD_UNTIL * 0.35), 0, scenes.length);
+}
+
+function syncRailNav(pos) {
+  const prev = document.getElementById('rail-prev');
+  const next = document.getElementById('rail-next');
+  if (prev) prev.disabled = pos <= 0;
+  if (next) next.disabled = pos >= scenes.length;
+}
+
+function stepChapter(dir) {
+  const now = performance.now();
+  // Quick repeat clicks count from where the last click is heading, not from mid-scroll.
+  const from = now < navAimUntil ? navAim : navPosition(readScrollTarget());
+  navAim = clamp(from + dir, 0, scenes.length);
+  navAimUntil = now + 1500;
+  if (navAim === 0) {
+    snapProgress(0, 0, false);
+    window.scrollTo(0, 0);
+  } else {
+    jumpToScene(navAim - 1);
+  }
+  syncRailNav(navAim);
 }
 
 function nudgeScroll(deltaUnits, smooth) {
@@ -912,16 +943,6 @@ function renderStage(j) {
           pill(`After ${j.after ?? '—'}`, 'pass'),
           pill('Merge mode', 'cr'),
         ]),
-        el(
-          'ul',
-          { className: 'advisory-list', id: 'dedupe-list' },
-          (j.merges || []).map((m) =>
-            el('li', {}, [
-              el('div', { className: 'pill-row' }, [pill(m.from, 'warn'), pill('→', ''), pill(m.into, 'pass')]),
-              el('p', { text: m.why }),
-            ]),
-          ),
-        ),
         (j.rejected || []).length
           ? el('div', { className: 'rejected-dedupe' }, [
               el('div', { className: 'kicker', text: 'Verifier kept both' }),
@@ -932,6 +953,16 @@ function renderStage(j) {
               ),
             ])
           : null,
+        el(
+          'ul',
+          { className: 'advisory-list', id: 'dedupe-list' },
+          (j.merges || []).map((m) =>
+            el('li', {}, [
+              el('div', { className: 'pill-row' }, [pill(m.from, 'warn'), pill('→', ''), pill(m.into, 'pass')]),
+              el('p', { text: m.why }),
+            ]),
+          ),
+        ),
         j.note ? el('div', { className: 'result-banner', text: j.note }) : null,
       );
       break;
@@ -1057,7 +1088,7 @@ function renderStage(j) {
           { className: 'cua-steps', id: 'cua-list' },
           (j.runs || []).map((r) =>
             el('li', { className: r.v === 'FAIL' ? 'fail-row' : '' }, [
-              el('span', { text: r.case }),
+              el('div', {}, [el('div', { text: r.case }), r.note ? el('div', { className: 'muted', text: r.note }) : null]),
               el('span', { className: 'row-end' }, [pill(r.v, r.v === 'FAIL' ? 'fail' : 'pass'), pill(r.cost || '')]),
             ]),
           ),
@@ -1114,7 +1145,7 @@ function renderStage(j) {
                 el('div', {}, [pill(r.id, 'cr'), ' ', r.risk]),
                 el('div', { className: 'muted', text: r.note }),
               ]),
-              pill(r.v, r.v === 'defect' ? 'fail' : 'pass'),
+              pill(r.v, r.v === 'defect' ? 'fail' : r.v === 'inconclusive' ? 'warn' : 'pass'),
             ]),
           ),
         ),
@@ -1680,6 +1711,9 @@ async function main() {
       exitJourney();
     }
   });
+
+  document.getElementById('rail-prev').addEventListener('click', () => stepChapter(-1));
+  document.getElementById('rail-next').addEventListener('click', () => stepChapter(1));
 
   window.addEventListener('scroll', onScroll, { passive: true });
   // Capture so Pause-button focus can't eat Arrow/Space before we handle them

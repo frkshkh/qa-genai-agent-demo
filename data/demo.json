@@ -107,7 +107,7 @@
     {
       "id": "cr",
       "kicker": "Review first",
-      "title": "A bug found before any test runs.",
+      "title": "Two bugs found before any test runs.",
       "body": "Runs alongside setup. Three merge requests, shared files reviewed once. Each HIGH/MEDIUM bug becomes an F item the suite must prove.",
       "mrs": [
         {
@@ -117,15 +117,14 @@
           "bugs": [
             {
               "sev": "HIGH",
-              "rule": "ERR-UI",
+              "rule": "ERR-FETCH",
               "f": "F1",
-              "t": "Wrap API returns 500; UI still shows success toast with old subtotal"
+              "t": "Wrap API reply is never checked: on a 500 the success toast still shows. The shopper thinks wrap was added."
             },
             {
               "sev": "MEDIUM",
-              "rule": "SCOPE",
               "f": "F2",
-              "t": "Wrap chip renders on Canada catalog cards (US + EU only)"
+              "t": "Wrap chip shows on Canada cards. The Story says US + EU only."
             }
           ]
         },
@@ -136,9 +135,8 @@
           "bugs": [
             {
               "sev": "MEDIUM",
-              "rule": "SCOPE",
               "f": "F2",
-              "t": "Ported wrap chip has no store guard; also shows on Canada catalog"
+              "t": "Same slip copied into the EU fork: no store check, so Canada sees the chip."
             }
           ]
         },
@@ -177,15 +175,15 @@
     {
       "id": "dedupe",
       "kicker": "Dedupe",
-      "title": "61 \u2192 47 \u00b7 every merge verified.",
+      "title": "61 \u2192 47. Look-alikes stay.",
       "body": "Semantic dedupe groups repeats, then pairwise verify \u2014 merge mode folds into the keeper; coverage guard undoes if proof breaks.",
       "before": 61,
       "after": 47,
       "highlights": [
+        "Before vs after refresh: both kept",
         "9 merge groups \u00b7 14 cases folded in",
-        "2 pairs rejected",
-        "0 coverage undos",
-        "Look-alike UI + API pair: both kept"
+        "2 look-alike pairs kept",
+        "0 coverage undos"
       ]
     },
     {
@@ -203,8 +201,8 @@
     {
       "id": "gate",
       "kicker": "Prove",
-      "title": "96 / 100 \u00b7 weakest counts half.",
-      "body": "Eight scores. Independent reviewer. Not vibes.",
+      "title": "A 92 average still failed.",
+      "body": "One score was 60: it checked the success toast, never what the server saved. Held at 76. Fixed, re-reviewed: 96.",
       "overall": 96,
       "passed": true,
       "scores": [
@@ -497,8 +495,8 @@
     {
       "id": "cr",
       "phase": "02 \u00b7 Code review",
-      "title": "Bug F1 found before any test runs.",
-      "voice": "While setup runs, three merge requests are reviewed and shared files are read once. Findings go into generation, so cases must check each bug.",
+      "title": "No test has run. Two bugs already found.",
+      "voice": "Three merge requests are reviewed while setup runs. One is clean. The other two are not, and every bug found here must get its own test.",
       "duration": 4800,
       "ui": "cr",
       "mrs": [
@@ -510,14 +508,13 @@
             {
               "sev": "HIGH",
               "f": "F1",
-              "rule": "ERR-UI",
-              "t": "Wrap API returns 500; UI still shows success toast with old subtotal"
+              "rule": "ERR-FETCH",
+              "t": "Wrap API reply is never checked: on a 500 the success toast still shows. The shopper thinks wrap was added."
             },
             {
               "sev": "MEDIUM",
               "f": "F2",
-              "rule": "SCOPE",
-              "t": "Wrap chip renders on Canada catalog cards (US + EU only)"
+              "t": "Wrap chip shows on Canada cards. The Story says US + EU only."
             }
           ]
         },
@@ -529,8 +526,7 @@
             {
               "sev": "MEDIUM",
               "f": "F2",
-              "rule": "SCOPE",
-              "t": "Ported wrap chip has no store guard; also shows on Canada catalog"
+              "t": "Same slip copied into the EU fork: no store check, so Canada sees the chip."
             }
           ]
         },
@@ -611,8 +607,8 @@
     {
       "id": "dedupe",
       "phase": "04 \u00b7 Semantic dedupe",
-      "title": "61 \u2192 47 \u00b7 every merge verified.",
-      "voice": "Semantic dedupe groups repeats, then pairwise verify \u2014 no blind drops. Merge mode folds into the keeper; coverage guard undoes if a checklist item stops being proven.",
+      "title": "Two cases read alike. Both were needed.",
+      "voice": "61 \u2192 47, checked pair by pair. A case goes only if the one that stays checks the same setup, action and result. A different moment is a different test.",
       "duration": 4800,
       "ui": "dedupe",
       "before": 61,
@@ -647,11 +643,11 @@
       "rejected": [
         {
           "pair": "#4 / #11",
-          "why": "Verifier: different bag setup \u2014 both kept"
+          "why": "Same click, same total. One checks before refresh, one after"
         },
         {
           "pair": "#7 / #15",
-          "why": "Different API vs UI layer \u2014 both kept"
+          "why": "Same wrap save. One checks the API reply, one the Pay button"
         }
       ],
       "note": "9 merge groups (5 shown) \u00b7 14 cases folded in \u00b7 2 rejected \u00b7 0 coverage-guard undos"
@@ -695,8 +691,8 @@
     {
       "id": "gate",
       "phase": "06 \u00b7 Quality gate",
-      "title": "96 / 100 \u00b7 independent quality score.",
-      "voice": "Eight scores; the weakest one counts for half the result, and each must reach 70. This is the publish bar, after dedupe and suite QC.",
+      "title": "A 92 average. Still held back.",
+      "voice": "First review: seven scores 96 or higher, Backend depth 60. It checked the success toast, never what the server saved. Held at 76. Fixed and reviewed again: 96. Every score needs 70.",
       "duration": 4600,
       "ui": "gate",
       "overall": 96,
@@ -747,20 +743,20 @@
       "findings": [],
       "extras": [
         {
+          "k": "First review",
+          "v": "76 \u00b7 held"
+        },
+        {
+          "k": "After fix",
+          "v": "96 \u00b7 pass"
+        },
+        {
           "k": "Checklist",
           "v": "118/118"
         },
         {
-          "k": "Missing",
-          "v": "0"
-        },
-        {
           "k": "Duplicates left",
           "v": "0"
-        },
-        {
-          "k": "Draft eligible",
-          "v": "yes"
         }
       ]
     },
@@ -804,8 +800,8 @@
     {
       "id": "cua-advisory",
       "phase": "08 \u00b7 CUA load checks",
-      "title": "3 extra runs cut before they start.",
-      "voice": "Untick what no page can judge. Group read-only checks that share a setup. An AI step check fixes vague Describe lists, so fewer runs are wasted.",
+      "title": "It catches the step you forgot.",
+      "voice": "Before spending: untick what no page can judge or another case already proves. For typed steps, AI flags a missing check or a made-up value. You apply each fix.",
       "duration": 4600,
       "ui": "cua-advisory",
       "advisories": [
@@ -828,10 +824,16 @@
           "why": "Its check already runs inside #2"
         },
         {
-          "kind": "steps",
-          "case": "Describe \u00b7 5 steps",
-          "action": "Split",
-          "why": "AI check: two clicks in one step"
+          "kind": "missing",
+          "case": "You asked: \u201cafter refresh\u201d. No step does it",
+          "action": "Add step",
+          "why": "Without it, a doubled fee would pass"
+        },
+        {
+          "kind": "invented",
+          "case": "A step says \u201capply SAVE12\u201d",
+          "action": "Fill in",
+          "why": "Your request never gave a coupon code"
         }
       ],
       "summary": "47 \u2192 44 runnable \u00b7 1 merge \u00b7 step advice $0.03"
@@ -863,7 +865,7 @@
       "id": "cua-testset",
       "phase": "10 \u00b7 CUA \u00b7 Test Set",
       "title": "The toast says \u201cadded\u201d. The total disagrees.",
-      "voice": "The scripted case for F1 fails: toast says success but subtotal stuck. Agent saw it. Human gets recording \u2014 not a spreadsheet row.",
+      "voice": "The F1 case fails: the toast says success, the total never moves. You get the recording. A sample of passes comes to you too, to catch a false pass.",
       "duration": 5400,
       "ui": "cua-testset",
       "set": {
@@ -877,7 +879,8 @@
         {
           "case": "#2 Toggle wrap \u2192 +$8 subtotal",
           "v": "PASS",
-          "cost": "$0.29"
+          "cost": "$0.29",
+          "note": "Picked for your spot check"
         },
         {
           "case": "#3 Guest wrap survives sign-in",
@@ -887,7 +890,8 @@
         {
           "case": "#8 API 500 \u2260 success toast (F1)",
           "v": "FAIL",
-          "cost": "$0.51"
+          "cost": "$0.51",
+          "note": "Toast says added \u00b7 total still $142.00"
         },
         {
           "case": "#9 No wrap on CA catalog (F2)",
@@ -905,7 +909,7 @@
           "cost": "$0.31"
         }
       ],
-      "batch": "\u2605 1 FAIL \u2014 the defect review and F item predicted \u00b7 evidence auto-attached"
+      "batch": "\u2605 1 FAIL, predicted by code review (F1) \u00b7 evidence attached"
     },
     {
       "id": "hybrid",
@@ -953,7 +957,7 @@
       "id": "investigation",
       "phase": "12 \u00b7 Investigation charter",
       "title": "Nobody scripted \u201crefresh mid-save\u201d.",
-      "voice": "Draft from Story + merge findings \u2192 mandatory risks. Approver signs. Each risk settled with screenshots and checks \u2014 defect, validated, or inconclusive (never silent pass). Report: Coverage \u00b7 Outcomes \u00b7 Investigation \u00b7 Process.",
+      "voice": "Risks are signed off before the run. A double-click on Pay can look fine, so payment calls are counted. A blocked check is never counted as a pass or a bug.",
       "duration": 5400,
       "ui": "investigation",
       "charter": {
@@ -975,19 +979,19 @@
           "id": "R2",
           "risk": "Refresh during wrap save",
           "v": "defect",
-          "note": "Fee on bag \u00b7 wrap off"
+          "note": "Fee stays on bag \u00b7 wrap shows off"
         },
         {
           "id": "R3",
-          "risk": "Double Pay burst (timing)",
+          "risk": "Double-click Pay",
           "v": "validated",
-          "note": "Single payment intent"
+          "note": "Screen alone can\u2019t prove it \u00b7 1 payment call counted"
         },
         {
           "id": "R4",
-          "risk": "Toast check \u00b7 \u201cGift wrap added\u201d",
-          "v": "validated",
-          "note": "Toast + subtotal moved"
+          "risk": "Wallet pay with wrap",
+          "v": "inconclusive",
+          "note": "Blocked: needs a wallet account"
         }
       ],
       "reportTabs": [
@@ -996,14 +1000,14 @@
         "Investigation",
         "Process"
       ],
-      "verdict": "2 defects \u00b7 2 validated \u00b7 human-gated file",
+      "verdict": "2 defects \u00b7 1 validated \u00b7 1 inconclusive",
       "cost": "$1.12 \u00b7 priced from past Exploratory runs"
     },
     {
       "id": "bva",
       "phase": "13 \u00b7 BVA script",
       "title": "Midnight on the page. Navy in the cart.",
-      "voice": "A Playwright script walks the option groups: picks a non-default size, width and color, reloads, adds to bag, checks the cart matches the page, then changes an option in Edit Cart.",
+      "voice": "Four checks pass. The fifth catches what a quick look misses: the page and the bag name different colors. A script does it, with no AI model.",
       "duration": 5000,
       "ui": "bva",
       "product": "/p/northwind-trail-boot",
@@ -1012,19 +1016,23 @@
       "runs": [
         {
           "case": "M1 Size \u00b7 non-default",
-          "v": "PASS"
+          "v": "PASS",
+          "note": "Label, price and image match store data"
         },
         {
           "case": "M2 Width \u00b7 reload + bag",
-          "v": "PASS"
+          "v": "PASS",
+          "note": "Same width and price after reload"
         },
         {
-          "case": "M3 Cart label matches PDP",
-          "v": "PASS"
+          "case": "M3 Add to bag",
+          "v": "PASS",
+          "note": "Bag line matches the page"
         },
         {
           "case": "M4 Edit Cart width swap",
-          "v": "PASS"
+          "v": "PASS",
+          "note": "One line \u00b7 new width \u00b7 new price"
         },
         {
           "case": "M5 Color swatch label",
@@ -1032,13 +1040,13 @@
           "note": "PDP says Midnight \u00b7 cart says Navy"
         }
       ],
-      "note": "Agent BVA ~$0.85/case here \u00b7 script caught the color label bug at $0"
+      "note": "$0 script caught the color bug \u00b7 agent BVA is ~$0.85/case"
     },
     {
       "id": "pagespeed",
       "phase": "14 \u00b7 PageSpeed QA",
-      "title": "Slow cart? The AI names the cause.",
-      "voice": "QA performance check: lab metrics plus an AI verdict on whether the mobile cart is ready to sign off.",
+      "title": "Desktop passes. Phones wait 3.6 s.",
+      "voice": "Same cart: desktop scores 86, mobile 58. AI explains it in plain words, using only measured numbers and the speed tool\u2019s own suggested fixes.",
       "duration": 5000,
       "ui": "pagespeed",
       "url": "https://staging.shopdemo.example/cart",
@@ -1071,12 +1079,12 @@
       ],
       "ai": {
         "verdict": "BAD",
-        "headline": "Mobile cart not ready \u2014 wrap hero competes with LCP",
+        "headline": "Mobile cart is not ready to sign off",
         "bullets": [
-          "LCP 3.6s \u2014 large ribbon hero loads before cart lines",
-          "Performance 58 < 80 cart bar",
-          "CLS good \u2014 not a layout bug",
-          "Fix: defer wrap marketing image \u00b7 target LCP \u2264 2.5s \u00b7 re-run"
+          "Main content takes 3.6 s \u00b7 good is 2.5 s or less",
+          "Layout barely shifts (CLS 0.02)",
+          "Blocking time 210 ms \u00b7 just over the 200 ms good line",
+          "Top suggested fix: serve a smaller cart image"
         ]
       },
       "compare": "Desktop 86 \u00b7 AI GOOD \u2014 mobile-only hold"
@@ -1084,30 +1092,30 @@
     {
       "id": "evidence",
       "phase": "15 \u00b7 Evidence",
-      "title": "Proof, not just \u201cit failed\u201d.",
-      "voice": "Video, step log, DOM quote, network line \u2014 enough to trust or dismiss without reproducing from memory.",
+      "title": "Screen said success. Server said 500.",
+      "voice": "Records of the same moment disagree. That is the bug, saved with a recording, so nobody has to reproduce it from memory.",
       "duration": 4000,
       "ui": "evidence",
       "items": [
+        {
+          "k": "Shopper saw",
+          "v": "Green toast \u201cGift wrap added\u201d \u00b7 screenshot"
+        },
+        {
+          "k": "Page held",
+          "v": "Total still $142.00 \u00b7 expected $150.00"
+        },
+        {
+          "k": "Server said",
+          "v": "POST /api/wrap \u2192 500"
+        },
         {
           "k": "Recording",
           "v": "cua-wrap-f1.webm \u00b7 38s"
         },
         {
-          "k": "Screenshot",
-          "v": "toast-success-stale-subtotal.png"
-        },
-        {
-          "k": "DOM check",
-          "v": "[data-subtotal] still $142.00 (expected $150.00)"
-        },
-        {
-          "k": "Network",
-          "v": "POST /api/wrap \u2192 500 \u00b7 UI toast = success"
-        },
-        {
-          "k": "BVA still",
-          "v": "cart label Navy vs product page Midnight"
+          "k": "Also caught",
+          "v": "Bag says Navy \u00b7 product page says Midnight"
         },
         {
           "k": "Investigation",
@@ -1126,15 +1134,15 @@
     {
       "id": "bug",
       "phase": "16 \u00b7 Human gate",
-      "title": "Three checks, one bug. You decide.",
-      "voice": "Nothing auto-files. Code review, the CUA FAIL and Investigation all point to F1. You choose: File defect, Test problem, Environment or Skip. The BVA color label bug waits as its own card.",
+      "title": "The defect is drafted. You decide.",
+      "voice": "Nothing goes to Jira on its own. The failed run drafts a defect with its evidence. You review it, then sync or dismiss, and mark whether the fail was real.",
       "duration": 4200,
       "ui": "bug",
       "bug": {
         "status": "awaiting_review",
         "sev": "High",
         "summary": "Wrap API error still shows success toast; subtotal does not include $8 wrap fee",
-        "covers": "F1 \u00b7 Test Set #8 \u00b7 Investigation R1",
+        "covers": "F1 \u00b7 Test Set #8 \u00b7 Investigation R1 \u00b7 Review & sync to Jira, or Dismiss",
         "repro": [
           "Staging cart with Trail Boot",
           "Enable gift wrap",
@@ -1142,18 +1150,17 @@
           "Observe green toast but subtotal unchanged"
         ],
         "actions": [
-          "File defect",
-          "Test problem",
-          "Environment",
-          "Skip"
+          "Real bug (correct fail)",
+          "False fail: test problem",
+          "False fail: environment"
         ]
       }
     },
     {
       "id": "learning",
       "phase": "17 \u00b7 Learning Engine",
-      "title": "Fix it once. The next run knows.",
-      "voice": "A free scan picks up QC edits and wrong CUA verdicts. The Learning analyse model groups them into rules. You validate once, and they apply to generation, review and CUA prompts, with repeat tracking.",
+      "title": "Fix it three times? Make it a rule.",
+      "voice": "A free scan collects QC edits and wrong run verdicts. The analyse model groups repeats into a rule. Nothing applies until a person approves it.",
       "duration": 5000,
       "ui": "learning",
       "model": "Learning analyse model",
@@ -1177,11 +1184,11 @@
         }
       ],
       "rules": [
-        "Cart/checkout cases state guest vs signed-in and what is in the bag",
-        "Never assert subtotal without naming the visible line items",
-        "Refresh-after-toggle wrap must match fee on screen"
+        "Name the visible cart lines before checking a subtotal \u00b7 seen 3\u00d7",
+        "State guest or signed-in, and what is in the bag \u00b7 seen 2\u00d7",
+        "After refresh, the fee must still match the screen \u00b7 seen 2\u00d7"
       ],
-      "note": "Active rules apply on the next generate run"
+      "note": "Approved rules reach the next generate, review and run"
     },
     {
       "id": "opcost",
@@ -1269,7 +1276,7 @@
         },
         {
           "l": "Investigation",
-          "v": "2 defects \u00b7 2 validated"
+          "v": "2 defects \u00b7 1 validated \u00b7 1 open"
         },
         {
           "l": "BVA",
@@ -1289,7 +1296,7 @@
         },
         {
           "l": "Next",
-          "v": "File defect \u00b7 retest \u00b7 re-GO"
+          "v": "Sync defect \u00b7 retest \u00b7 re-GO"
         }
       ]
     }
