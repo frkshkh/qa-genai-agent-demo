@@ -11,7 +11,7 @@
     "prompt": "test my Story",
     "placeholder": "SHOP-2048 · Express gift wrap on cart (Northwind)",
     "cta": "GO",
-    "hint": "20-step autopilot · Hybrid QA Agent · Claude connector · BVA"
+    "hint": "21-step autopilot · Hybrid QA Agent · Claude connector · BVA"
   },
   "scenes": [
     {
@@ -442,6 +442,10 @@
         {
           "h": "Suite QC",
           "p": "Linter · Fix with AI · baseline NEW/UPDATE · export gate"
+        },
+        {
+          "h": "Cortex",
+          "p": "Admin view: which of six QA agents is working"
         }
       ]
     },
@@ -1225,8 +1229,102 @@
       "note": "Approved rules reach the next generate, review and run"
     },
     {
+      "id": "cortex",
+      "phase": "19 · Cortex",
+      "title": "Which agent is working? Look at the brain.",
+      "voice": "An admin page pins six QA agents on a brain. An agent lights up when its task is running. Under it: the knowledge base and recent browser runs.",
+      "duration": 5000,
+      "ui": "cortex",
+      "agents": [
+        {
+          "id": "generate",
+          "lobe": "frontal",
+          "role": "plan",
+          "state": "idle",
+          "note": "61 drafted · 47 kept",
+          "x": 78,
+          "y": 78
+        },
+        {
+          "id": "code-review",
+          "lobe": "parietal",
+          "role": "rules",
+          "state": "idle",
+          "note": "3 MRs reviewed",
+          "x": 205,
+          "y": 40
+        },
+        {
+          "id": "knowledge",
+          "lobe": "temporal",
+          "role": "memory",
+          "state": "idle",
+          "note": "synced 2h ago",
+          "x": 135,
+          "y": 132
+        },
+        {
+          "id": "cua",
+          "lobe": "occipital",
+          "role": "vision",
+          "state": "run",
+          "note": "retesting #8",
+          "x": 295,
+          "y": 84
+        },
+        {
+          "id": "mcp",
+          "lobe": "cerebellum",
+          "role": "tools",
+          "state": "wait",
+          "note": "/save queued",
+          "x": 270,
+          "y": 145
+        },
+        {
+          "id": "learning",
+          "lobe": "insula",
+          "role": "hold",
+          "state": "idle",
+          "note": "3 rules active",
+          "x": 132,
+          "y": 64
+        }
+      ],
+      "tasks": [
+        {
+          "agent": "cua",
+          "task": "Retest Test Set #8",
+          "state": "run"
+        },
+        {
+          "agent": "mcp",
+          "task": "/save",
+          "state": "wait"
+        }
+      ],
+      "kb": {
+        "title": "Knowledge base",
+        "lines": [
+          "Last sync 2h ago",
+          "12 feature packs",
+          "2 gaps found by Live Ask"
+        ]
+      },
+      "runs": {
+        "title": "Browser runs · last 20",
+        "strip": "PPPPFPPPPPFPPPPEPFPR",
+        "lines": [
+          "83% of 18 passed or failed",
+          "15 passed · 3 failed",
+          "1 running · 1 error or stopped",
+          "Browser slots 1 of 4 in use"
+        ]
+      }
+    },
+    {
       "id": "opcost",
-      "phase": "19 · QA run cost",
+      "phase": "20 · QA run cost",
       "title": "This QA loop: $9.75.",
       "voice": "Generate, dedupe verify, code review, QC + gate, CUA, Hybrid, learning analyse and PageSpeed. BVA costs $0.",
       "duration": 4600,
@@ -1278,7 +1376,7 @@
     },
     {
       "id": "done",
-      "phase": "20 · Done",
+      "phase": "21 · Done",
       "title": "QA loop complete.",
       "voice": "Cases authored and proven · agent found F1 · evidence ready · you file or skip. Re-GO or scroll the tour.",
       "duration": 0,
@@ -1327,6 +1425,10 @@
         {
           "l": "Learning model",
           "v": "3 rules on prompts"
+        },
+        {
+          "l": "Cortex",
+          "v": "6 agents · 1 running"
         },
         {
           "l": "QA AI spend",

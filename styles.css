@@ -799,6 +799,8 @@ body.launching .layer-go .landing {
 
 .card-grid, .plat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
 .plat-grid { grid-template-columns: repeat(3, 1fr); }
+/* 10 cells: five across on wide screens, so the last one does not start a fourth row */
+@media (min-width: 1000px) { .plat-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .mini-card {
   border-radius: 12px; padding: 0.8rem 0.9rem;
   border: 1px solid var(--line); background: var(--card2);
@@ -1417,3 +1419,54 @@ body.launching .layer-go .landing {
   html.snap-tour .foot { scroll-snap-align: end; }
 }
 .snap-pt { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
+
+/* ===== Cortex step ===== */
+.cx-map { margin: 0 auto 0.6rem; max-width: 30rem; }
+.cx-map svg { display: block; width: 100%; height: auto; max-height: 12rem; }
+.cx-brain { fill: rgba(45, 212, 191, 0.06); stroke: rgba(94, 234, 212, 0.55); stroke-width: 1.5; }
+.cx-fold { fill: none; stroke: rgba(94, 234, 212, 0.22); stroke-width: 1.5; stroke-linecap: round; }
+.cx-link { fill: none; stroke: rgba(148, 163, 184, 0.3); stroke-width: 1.5; }
+.cx-link.run { stroke: #5eead4; stroke-width: 2.5; stroke-dasharray: 7 6; animation: cx-flow 0.9s linear infinite; }
+.cx-link.wait { stroke: #fbbf24; stroke-dasharray: 3 5; }
+.cx-hub { fill: #0b1220; stroke: #38bdf8; stroke-width: 2; }
+.cx-node { fill: #475569; }
+.cx-node.run { fill: #5eead4; filter: drop-shadow(0 0 6px #5eead4); }
+.cx-node.wait { fill: #fbbf24; }
+@keyframes cx-flow { to { stroke-dashoffset: -13; } }
+/* Playback lights one agent at a time: dim until reached, ringed while it is the current one */
+.cx-ag { opacity: 0.22; transition: opacity 0.4s ease; }
+.cx-ag.lit { opacity: 1; }
+.cx-ring { fill: none; stroke: #e2e8f0; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.cx-ag.cx-now .cx-ring { opacity: 1; animation: cx-pulse 1.2s ease-in-out infinite; }
+@keyframes cx-pulse { 50% { transform: scale(1.35); opacity: 0.35; } }
+.cx-agents, .cx-tasks { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; gap: 0.35rem; }
+.cx-agents { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cx-agents li, .cx-tasks li, .cx-cards > div { border: 1px solid var(--line); border-radius: 10px; background: var(--card2); padding: 0.4rem 0.6rem; }
+.cx-agents li { display: flex; flex-direction: column; font-size: 0.76rem; line-height: 1.35; }
+.cx-agents li, .cx-tasks li, .cx-cards > div { opacity: 0.35; transition: opacity 0.3s ease, box-shadow 0.3s ease; }
+.cx-agents li.on, .cx-tasks li.on, .cx-cards > div.on { opacity: 1; }
+.cx-agents li.cx-now, .cx-tasks li.cx-now, .cx-cards > div.cx-now { box-shadow: 0 0 0 2px #e2e8f0; }
+.cx-agents small, .cx-cards p { color: var(--muted); }
+.cx-agents li.run { border-color: #5eead4; }
+.cx-agents li.run span, .cx-tasks li.run em { color: #5eead4; }
+.cx-agents li.wait { border-color: #fbbf24; }
+.cx-agents li.wait span, .cx-tasks li.wait em { color: #fbbf24; }
+.cx-tasks li { display: flex; gap: 0.6rem; font-size: 0.8rem; }
+.cx-tasks span { flex: 1; color: var(--muted); }
+.cx-tasks em { font-style: normal; font-family: var(--mono); }
+.cx-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.cx-cards h4 { margin: 0 0 0.3rem; font-size: 0.78rem; }
+.cx-cards p { margin: 0; font-size: 0.75rem; line-height: 1.45; }
+.cx-strip { display: flex; gap: 2px; margin-bottom: 0.35rem; }
+.cx-strip i { flex: 1; height: 14px; border-radius: 2px; background: #64748b; }
+.cx-strip .pass { background: #34d399; }
+.cx-strip .fail { background: #f87171; }
+.cx-strip .run { background: #38bdf8; }
+@media (max-width: 600px) {
+  .cx-agents { grid-template-columns: 1fr 1fr; }
+  .cx-cards { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-link.run, .cx-ag.cx-now .cx-ring { animation: none; }
+  .cx-ag, .cx-agents li, .cx-tasks li, .cx-cards > div { transition: none; }
+}

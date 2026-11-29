@@ -24,6 +24,7 @@ const STAGE_BLOCKS = [
   '.score-orb', '.param', '.metric', '.ai-verdict', '.ai-bullets li', '.evidence-list li',
   '.bug-card h3', '.bug-actions', '.learn-rules li', '.opcost-hero', '.opcost-list li',
   '.summary-grid > div', '.done-cta', '.result-banner', '.note', '.stats > *',
+  '.cx-map', '.cx-agents li', '.cx-tasks li', '.cx-cards > div',
 ].join(', ');
 let data = null;
 let scenes = [];
@@ -857,6 +858,25 @@ function goToAutopilot() {
 
 /* ---------- Journey renderers ---------- */
 
+/** Brain map for the Cortex step: a drawing only, every label is HTML below it so nothing clips on a phone. */
+function cortexMap(agents) {
+  const hub = { x: 190, y: 98 };
+  // One group per agent, so playback can light its line and dot together.
+  const spokes = agents.map((a) => {
+    const bend = `${(hub.x + a.x) / 2} ${Math.min(hub.y, a.y) - 18}`;
+    return `<g class="cx-ag" data-agent="${a.id}"><path class="cx-link ${a.state}" d="M${hub.x} ${hub.y} Q${bend} ${a.x} ${a.y}"/>`
+      + `<circle class="cx-ring" cx="${a.x}" cy="${a.y}" r="12"/><circle class="cx-node ${a.state}" cx="${a.x}" cy="${a.y}" r="7"/></g>`;
+  }).join('');
+  return el('div', {
+    className: 'cx-map',
+    'aria-hidden': 'true',
+    html: `<svg viewBox="0 0 360 180" focusable="false">
+      <path class="cx-brain" d="M42 98C38 58 82 22 142 20C172 4 228 8 252 26C300 28 336 58 332 96C338 120 318 134 300 134C304 160 266 172 238 156C224 166 204 160 196 148C160 170 108 162 104 138C70 140 44 124 42 98Z"/>
+      <path class="cx-fold" d="M80 62q26 8 22 34M150 34q-6 26 22 34M226 32q18 20 2 42M290 62q-22 14-10 36M112 112q30-8 46 14M214 124q24-14 52 0"/>
+      ${spokes}<circle class="cx-hub" cx="${hub.x}" cy="${hub.y}" r="10"/></svg>`,
+  });
+}
+
 function hybridRow(r, cls = '') {
   const tone = r.v === 'PASS' ? 'pass' : r.v === 'FAIL' ? 'fail' : '';
   return el('li', { className: cls }, [
@@ -1187,6 +1207,31 @@ function renderStage(j) {
         j.note ? el('div', { className: 'result-banner', text: j.note }) : null,
       );
       break;
+    case 'cortex': {
+      const card = (c, agent, extra) => el('div', { 'data-agent': agent }, [
+        el('h4', { text: c.title }),
+        extra,
+        ...c.lines.map((line) => el('p', { text: line })),
+      ]);
+      const tone = { P: 'pass', F: 'fail', R: 'run', E: 'other' };
+      wrap.append(
+        cortexMap(j.agents),
+        el('ul', { className: 'cx-agents' }, j.agents.map((a) => el('li', { className: a.state, 'data-agent': a.id }, [
+          el('strong', { text: a.id }),
+          el('small', { text: `${a.lobe} · ${a.role}` }),
+          el('span', { text: `${a.state} · ${a.note}` }),
+        ]))),
+        el('ul', { className: 'cx-tasks' }, j.tasks.map((t) => el('li', { className: t.state, 'data-agent': t.agent }, [
+          el('strong', { text: t.agent }), el('span', { text: t.task }), el('em', { text: t.state }),
+        ]))),
+        el('div', { className: 'cx-cards' }, [
+          card(j.kb, 'knowledge', null),
+          card(j.runs, 'cua', el('div', { className: 'cx-strip', 'aria-hidden': 'true' },
+            [...j.runs.strip].map((k) => el('i', { className: tone[k] })))),
+        ]),
+      );
+      break;
+    }
     case 'evidence':
       wrap.append(
         el(
@@ -1377,8 +1422,19 @@ function blockWords(node) {
 
 function showBlock(node) {
   node.classList.add('on', 'ap-seen');
+  if (node.dataset.agent) pointBrain(node);
   const hiddenBox = node.closest('[hidden]');
   if (hiddenBox) hiddenBox.hidden = false;
+}
+
+/** Cortex step: light the agent this box is about, and ring it as the current one. */
+function pointBrain(node) {
+  const stage = document.getElementById('j-stage');
+  if (!stage) return;
+  stage.querySelectorAll('.cx-now').forEach((n) => n.classList.remove('cx-now'));
+  node.classList.add('cx-now');
+  const spoke = stage.querySelector(`.cx-ag[data-agent="${node.dataset.agent}"]`);
+  if (spoke) spoke.classList.add('lit', 'cx-now');
 }
 
 /** Light up one block at a time and wait long enough to read it. Returns the step length in ms. */
@@ -1502,6 +1558,8 @@ function showStep(i, opts = {}) {
     apStepDur = 0;
     apElapsedBeforePause = 0;
     stageBlocks().forEach(showBlock);
+    // Everything is shown at once here, so no box is the "current" one.
+    document.querySelectorAll('#j-stage .cx-now').forEach((n) => n.classList.remove('cx-now'));
     replayOnResume = true;
     focusJourneyCard();
     return;

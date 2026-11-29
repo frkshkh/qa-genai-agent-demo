@@ -1,10 +1,10 @@
 # QA GenAI Agent — QA demo
 
-One page (`index.html`): **GO** runs a 20-step autopilot, **scroll** opens the product tour. Both read `data/demo.json`; the code is `app.js` and `styles.css`.
+One page (`index.html`): **GO** runs a 21-step autopilot, **scroll** opens the product tour. Both read `data/demo.json`; the code is `app.js` and `styles.css`.
 
 `autopilot.html` redirects to `/#go`.
 
-Fictional Northwind Story, sample data only · https://frkshkh.github.io/qa-genai-agent-demo/?v=43
+Fictional Northwind Story, sample data only · https://frkshkh.github.io/qa-genai-agent-demo/?v=45
 
 Run locally (opening the file directly will not load the data):
 
