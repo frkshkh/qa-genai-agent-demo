@@ -170,8 +170,8 @@ footer{padding:28px 22px 44px;color:var(--dim);font-size:14px;display:flex;flex-
     <div class="loader" id="loader"><div class="in"><div class="ring"></div><p id="loadTxt">Waking the agents</p></div></div>
     <div class="fallback" id="fallback"><div>
       <h2>This view needs WebGL.</h2>
-      <p>Your browser could not start the 3D scene. The 2D film tells the same story.</p>
-      <a class="btn primary" href="../film/">Open the film →</a>
+      <p>Your browser could not start the 3D scene. The guided demo tells the same story, step by step.</p>
+      <a class="btn primary" href="../?s=47">Open the guided demo →</a>
     </div></div>
   </div>
 </div>
@@ -196,7 +196,7 @@ footer{padding:28px 22px 44px;color:var(--dim);font-size:14px;display:flex;flex-
 </footer>
 
 <script>
-  // If the 3D module cannot start (no WebGL, CDN blocked), offer the 2D film instead.
+  // If the 3D module cannot start (no WebGL, CDN blocked), offer the guided demo instead.
   setTimeout(function () { if (!window.__liveOk) { document.getElementById('fallback').classList.add('on'); document.getElementById('loader').classList.add('done'); } }, 12000);
 </script>
 <script type="module" src="app.js?v=3"></script>
