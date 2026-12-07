@@ -452,6 +452,24 @@ function paintScene(node, vis, dir) {
   node.style.pointerEvents = v > 0.65 ? 'auto' : 'none';
   node.style.zIndex = String(dir > 0 ? 5 : Math.round(v * 4));
   node.setAttribute('aria-hidden', v > 0.5 ? 'false' : 'true');
+  // Visual only: light the tiles and roll the numbers each time a screen becomes current.
+  const on = v > 0.6;
+  if (on !== node.classList.contains('tour-on')) {
+    node.classList.toggle('tour-on', on);
+    if (on) rollNumbers(node);
+  }
+}
+
+/** Count up the single number in each stat when its tour screen arrives ("47", "96%", "61 → 47" stays as is). */
+function rollNumbers(node) {
+  if (!window.QAFX || window.QAFX.reduce) return;
+  node.querySelectorAll('.stat strong, .score-orb .big').forEach((n) => {
+    const m = /^(\D*)(\d{1,4})(\D*)$/.exec(n.dataset.fxText || n.textContent.trim());
+    if (!m) return;
+    n.dataset.fxText = m[0];
+    const to = +m[2];
+    window.QAFX.countTo(n, Math.round(to * 0.4), to, 900, (x) => `${m[1]}${x}${m[3]}`);
+  });
 }
 
 /** Only ever touch the active pair — never flash a third frame. t already eased. */

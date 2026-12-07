@@ -8,7 +8,7 @@ One page (`index.html`): **GO** runs a 22-step autopilot, **scroll** opens the p
 
 `case-study/` is a one-page write-up of the same sample run, for readers who prefer text.
 
-Fictional Northwind Story, sample data only · https://frkshkh.github.io/qa-genai-agent-demo/?v=54
+Fictional Northwind Story, sample data only · https://frkshkh.github.io/qa-genai-agent-demo/?v=55
 
 **Fresh pages:** `version.json` holds the build number. Each page carries its own number and checks `version.json` on load; if a newer build is published it reloads once at that build (`?b=`), so visitors never stay on an old copy. After any change, run:
 
