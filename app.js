@@ -899,6 +899,30 @@ function hybridRow(r, cls = '') {
   ]);
 }
 
+/* ---------- View counter (free counter service, no cookies) ---------- */
+const VIEWS_BASE = 1000; // the shown count starts at 1,000
+const VIEWS_API = 'https://abacus.jasoncameron.dev';
+const VIEWS_KEY = 'qa-genai-agent-demo/home-views';
+/** Counts one view per browser tab session. Open the site once with ?me=1 to never count that browser. */
+function initViews() {
+  const box = document.getElementById('views');
+  if (!box) return;
+  const store = (kind, key, val) => { try { const s = window[kind]; if (val === undefined) return s.getItem(key); s.setItem(key, val); } catch (e) { return null; } };
+  if (new URLSearchParams(location.search).has('me')) store('localStorage', 'qa-demo-owner', '1');
+  const skip = store('localStorage', 'qa-demo-owner') === '1' || store('sessionStorage', 'qa-demo-viewed') === '1';
+  fetch(`${VIEWS_API}/${skip ? 'get' : 'hit'}/${VIEWS_KEY}`, { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((j) => {
+      if (!skip) store('sessionStorage', 'qa-demo-viewed', '1');
+      const n = VIEWS_BASE + (Number(j.value) || 0), out = document.getElementById('views-n');
+      const fmt = (v) => v.toLocaleString('en-US');
+      out.textContent = fmt(n);
+      box.hidden = false;
+      if (window.QAFX) window.QAFX.countTo(out, Math.max(VIEWS_BASE, n - 40), n, 1200, fmt);
+    })
+    .catch(() => {});
+}
+
 let stageField = null;
 const LIVE_URL = 'live/';
 function liveLink(text) {
@@ -2015,6 +2039,7 @@ async function main() {
   document.getElementById('landing-hint').textContent = L.hint;
   document.getElementById('go-label').textContent = L.cta;
   document.getElementById('story-input').value = L.placeholder;
+  initViews();
   const lb = document.getElementById('landing-brain');
   const intro = data.journey.find((s) => s.id === 'cortex-intro');
   if (lb && intro && window.QAFX) {

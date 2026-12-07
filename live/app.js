@@ -489,7 +489,26 @@ function sFromScroll() {
   const y = scrollY - film.offsetTop;
   return clamp(y / (innerHeight * SEG), 0, BEATS.length - 1);
 }
-function goTo(i, instant) { scrollTo({top:film.offsetTop + i * innerHeight * SEG, behavior:instant || reduce ? 'auto' : 'smooth'}); }
+// Our own glide (not the browser's smooth scroll, which a trackpad's momentum cancels).
+let glideT = null;
+function glide(i, ms = 900) {
+  const y0 = scrollY, y1 = film.offsetTop + i * innerHeight * SEG;
+  if (glideT) cancelAnimationFrame(glideT.raf);
+  if (reduce || ms <= 0 || Math.abs(y1 - y0) < 2) { glideT = null; scrollTo(0, y1); return; }
+  const g = glideT = {to:i, t0:performance.now(), ms, raf:0};
+  const step = now => {
+    if (glideT !== g) return;
+    const u = clamp((now - g.t0) / ms, 0, 1), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    scrollTo(0, y0 + (y1 - y0) * e);
+    if (u < 1) g.raf = requestAnimationFrame(step); else glideT = null;
+  };
+  g.raf = requestAnimationFrame(step);
+}
+function gliding() {
+  if (glideT && performance.now() - glideT.t0 > glideT.ms + 150) glideT = null; // rAF paused in a hidden tab
+  return !!glideT;
+}
+function goTo(i, instant) { if (instant) { if (glideT) cancelAnimationFrame(glideT.raf); glideT = null; scrollTo(0, film.offsetTop + i * innerHeight * SEG); } else glide(i); }
 
 /* ------------------------------------------------------------------ */
 /* Build                                                                */
@@ -555,36 +574,83 @@ function startAuto() {
   };
   auto = requestAnimationFrame(step);
 }
-function stopAuto() { if (auto) cancelAnimationFrame(auto); auto = null; rest = Math.round(sFromScroll()); snapTo = -1; $('playBtn').textContent = '▶ Play'; }
+function stopAuto() { if (auto) cancelAnimationFrame(auto); auto = null; $('playBtn').textContent = '▶ Play'; }
 $('playBtn').addEventListener('click', () => auto ? stopAuto() : startAuto());
 caps.addEventListener('click', e => { if (e.target.closest('[data-play]')) startAuto(); if (e.target.closest('[data-again]')) { stopAuto(); goTo(0); } });
 $('again').addEventListener('click', e => { e.preventDefault(); stopAuto(); goTo(0); });
 $('home').addEventListener('click', e => { e.preventDefault(); stopAuto(); goTo(0); });
 ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, e => { if (auto && !(e.target.closest && e.target.closest('#playBtn,[data-play]'))) stopAuto(); }, {passive:true}));
 
-// When scrolling stops between two scenes, settle on a scene so a shape is never left
-// half-formed. One gesture moves one scene in its direction; a long scroll or a drag
-// of the scrollbar settles on the nearest scene instead.
-let snapT = 0, touching = false, rest = null, snapTo = -1;
-function queueSnap() {
+// Paging: inside the flight, one gesture moves exactly one scene.
+// Wheel and trackpad momentum after the move are swallowed, so a flick never skips two.
+const LAST = () => BEATS.length - 1;
+function rawS() { return (scrollY - film.offsetTop) / (innerHeight * SEG); }
+function inFlight(dir) { // should this gesture page the flight, or scroll the page as normal?
+  const r = rawS();
+  return dir > 0 ? r >= -.01 && r < LAST() - .01 : r > .01 && r <= LAST() + .01;
+}
+function page(dir) {
+  const r = rawS(), near = Math.round(r);
+  const to = clamp(gliding() ? glideT.to + dir // a new push while moving: one more scene
+    : Math.abs(r - near) < .05 ? near + dir
+    : dir > 0 ? Math.ceil(r) : Math.floor(r), 0, LAST());
+  if (auto) stopAuto();
+  unfocus();
+  glide(to);
+}
+let wheelLock = 0, lastWheel = 0, lastMag = 0, wheelAcc = 0;
+addEventListener('wheel', e => {
+  if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; // pinch zoom or sideways
+  const dir = Math.sign(e.deltaY); if (!dir || !inFlight(dir)) return;
+  e.preventDefault();
+  const now = performance.now(), mag = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1);
+  const quiet = now - lastWheel > 220;
+  // A new push: after a pause, or clearly stronger than the fading momentum.
+  const fresh = quiet || (mag > lastMag * 1.6 && mag > 24 && !gliding());
+  lastWheel = now; lastMag = mag;
+  if (fresh) wheelAcc = 0;
+  if (now < wheelLock && !fresh) return;
+  wheelAcc += mag;
+  if (wheelAcc < 18) return; // ignore a tiny brush of the trackpad
+  wheelAcc = -1e9; // one move per push
+  wheelLock = now + 900;
+  page(dir);
+}, {passive:false});
+// Touch: a swipe pages the flight; native scrolling only before/after it.
+let tY = null, tDir = 0;
+addEventListener('touchstart', e => { tY = e.touches.length === 1 ? e.touches[0].clientY : null; tDir = 0; }, {passive:true});
+addEventListener('touchmove', e => {
+  if (tY === null) return;
+  const dy = tY - e.touches[0].clientY;
+  if (!tDir && Math.abs(dy) > 6) tDir = Math.sign(dy);
+  if (tDir && inFlight(tDir) && e.cancelable) e.preventDefault();
+}, {passive:false});
+addEventListener('touchend', e => {
+  if (tY === null) return;
+  const dy = tY - (e.changedTouches[0] ? e.changedTouches[0].clientY : tY); tY = null;
+  if (Math.abs(dy) > 36 && inFlight(Math.sign(dy)) && !e.target.closest('a,button')) page(Math.sign(dy));
+}, {passive:true});
+addEventListener('touchcancel', () => { tY = null; }, {passive:true});
+// Keys
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+  if ((e.key === ' ' || e.key === 'Spacebar') && e.target.closest && e.target.closest('button,a')) return;
+  const dir = ['ArrowDown', 'PageDown', ' ', 'Spacebar'].includes(e.key) ? (e.shiftKey && e.key === ' ' ? -1 : 1) : ['ArrowUp', 'PageUp'].includes(e.key) ? -1 : 0;
+  if (!dir || !inFlight(dir)) return;
+  e.preventDefault();
+  if (!e.repeat || !gliding()) page(dir);
+});
+// Anything else that leaves the page between scenes (scrollbar drag, find-in-page) settles on the nearest.
+let snapT = 0;
+addEventListener('scroll', () => {
   clearTimeout(snapT);
   snapT = setTimeout(() => {
-    const s = sFromScroll(), last = BEATS.length - 1;
-    if (rest === null) rest = Math.round(s);
-    if (auto || touching || focus >= 0) return;
-    if (snapTo >= 0 && Math.abs(s - snapTo) < .03) { rest = snapTo; snapTo = -1; return; } // our glide ended
-    const from = snapTo >= 0 ? snapTo : rest; snapTo = -1;
-    if (s <= 0 || s >= last) { rest = Math.round(s); return; } // before the film or in the after-section
-    const d = s - from;
-    let to = Math.abs(d) < .04 ? from : Math.abs(d) < 1.6 ? from + Math.sign(d) : Math.round(s);
-    to = clamp(to, 0, last);
-    if (Math.abs(s - to) < .005) { rest = to; return; }
-    snapTo = to; goTo(to, Math.abs(s - to) < .08); // tiny gaps jump, so a smooth scroll is not skipped
-  }, 240);
-}
-addEventListener('scroll', () => { if (!auto) queueSnap(); }, {passive:true});
-addEventListener('touchstart', () => { touching = true; clearTimeout(snapT); }, {passive:true});
-addEventListener('touchend', () => { touching = false; queueSnap(); }, {passive:true});
+    if (auto || gliding() || focus >= 0 || tY !== null) return;
+    const r = rawS(), near = Math.round(r);
+    if (r <= 0 || r >= LAST() || Math.abs(r - near) < .01) return;
+    glide(near, 500);
+  }, 260);
+}, {passive:true});
 
 /* ------------------------------------------------------------------ */
 /* Pointer parallax                                                     */

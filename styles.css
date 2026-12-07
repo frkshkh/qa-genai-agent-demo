@@ -1642,3 +1642,21 @@ body.mode-journey .landing-brain, body.launching .landing-brain { display: none;
 @media (prefers-reduced-motion: reduce) {
   :where(.journey .stage-inner .on) { animation: none; }
 }
+
+/* View counter on the GO screen */
+.views {
+  display: inline-flex; align-items: center; gap: 0.45rem; margin: 0.6rem auto 0;
+  padding: 0.22rem 0.7rem; border-radius: 999px; border: 1px solid rgba(148, 197, 255, 0.18);
+  background: rgba(15, 25, 42, 0.55); font: 500 0.74rem var(--mono); color: var(--muted); letter-spacing: 0.02em;
+}
+.views[hidden] { display: none; }
+.views #views-n { color: var(--text); font-weight: 600; }
+.views-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pass); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); animation: viewsPulse 2s ease-out infinite; }
+@keyframes viewsPulse { 70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
+@media (max-height: 560px) { .views { margin-top: 0.35rem; } }
+@media (prefers-reduced-motion: reduce) { .views-dot { animation: none; } }
+/* Short phones: the view count takes the place of the feature line, so neither hides under the bottom bar */
+@media (max-width: 600px) and (max-height: 640px) {
+  .landing .hint:has(+ .views:not([hidden])) { display: none; }
+  .landing .views { margin-top: 0.3rem; padding-block: 0.12rem; }
+}
