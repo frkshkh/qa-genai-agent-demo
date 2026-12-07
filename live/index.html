@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .cap h1 em,.cap h2 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--accent) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .cap p{color:var(--muted);font-size:clamp(15px,1.25vw,18px);margin:0 0 .6em;max-width:40ch}
 .cap .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.cap .detail{display:inline-block;margin-top:4px;font:600 13px var(--mono);letter-spacing:.02em;color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(94,234,212,.35);padding-bottom:2px}
+.cap .ln.detail{display:inline-block;margin-top:4px;font:600 13px var(--mono);letter-spacing:.02em;color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(94,234,212,.35);padding-bottom:2px}
 .cap .detail:hover{color:var(--text);border-color:var(--accent)}
 .cap .ln{display:block;opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),filter .7s}
 .cap.on .ln{opacity:1;transform:none;filter:none}
@@ -199,6 +199,6 @@ footer{padding:28px 22px 44px;color:var(--dim);font-size:14px;display:flex;flex-
   // If the 3D module cannot start (no WebGL, CDN blocked), offer the guided demo instead.
   setTimeout(function () { if (!window.__liveOk) { document.getElementById('fallback').classList.add('on'); document.getElementById('loader').classList.add('done'); } }, 12000);
 </script>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>

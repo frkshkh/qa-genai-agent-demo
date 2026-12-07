@@ -562,6 +562,22 @@ $('again').addEventListener('click', e => { e.preventDefault(); stopAuto(); goTo
 $('home').addEventListener('click', e => { e.preventDefault(); stopAuto(); goTo(0); });
 ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, e => { if (auto && !(e.target.closest && e.target.closest('#playBtn,[data-play]'))) stopAuto(); }, {passive:true}));
 
+// When scrolling stops between two scenes, settle on the nearest one,
+// so a shape is never left half-formed on screen.
+let snapT = 0, touching = false;
+function queueSnap() {
+  clearTimeout(snapT);
+  snapT = setTimeout(() => {
+    if (auto || touching || focus >= 0) return;
+    const s = sFromScroll(), near = Math.round(s);
+    if (s <= 0 || s >= BEATS.length - 1 || Math.abs(s - near) < .02) return;
+    goTo(near);
+  }, 240);
+}
+addEventListener('scroll', () => { if (!auto) queueSnap(); }, {passive:true});
+addEventListener('touchstart', () => { touching = true; clearTimeout(snapT); }, {passive:true});
+addEventListener('touchend', () => { touching = false; queueSnap(); }, {passive:true});
+
 /* ------------------------------------------------------------------ */
 /* Pointer parallax                                                     */
 /* ------------------------------------------------------------------ */
