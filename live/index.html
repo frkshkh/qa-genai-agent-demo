@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>QA GenAI Agent · Live</title>
+<meta name="description" content="Fly through an AI QA loop in 3D: one ticket, six agents, one bug caught before release. Fictional store, sample data." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="QA GenAI Agent · Live" />
+<meta property="og:description" content="Fly through an AI QA loop in 3D. One ticket, six agents, one bug caught before release. Sample data." />
+<meta property="og:url" content="https://frkshkh.github.io/qa-genai-agent-demo/live/" />
+<meta property="og:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share.png?v=40" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="theme-color" content="#03060d" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=40" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#03060d;--text:#f4f7fb;--muted:#a8b8cc;--dim:#6f819a;--accent:#38bdf8;--teal:#2dd4bf;--pass:#34d399;--warn:#fbbf24;--fail:#fb7185;--violet:#a78bfa;
+  --font:"IBM Plex Sans",system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--display:"Fraunces",Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--font)}
+body{overflow-x:hidden}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#film{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#040814}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 55% 50%,transparent 50%,rgba(3,6,13,.85) 100%)}
+
+.top{position:absolute;z-index:8;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;padding:16px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;color:var(--text);white-space:nowrap}
+.brand b{color:var(--accent)}
+.pill{font:500 12px var(--mono);padding:4px 10px;border-radius:99px;border:1px solid rgba(186,210,240,.26);color:var(--muted);white-space:nowrap}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--font);padding:9px 16px;border-radius:99px;border:1px solid rgba(186,210,240,.3);background:rgba(15,25,45,.55);color:var(--text);cursor:pointer;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .2s,transform .2s,background .2s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:#04121f;border-color:var(--accent)}
+.icon-btn{width:38px;height:38px;padding:0;justify-content:center}
+
+/* Captions */
+.cap{position:absolute;z-index:6;left:clamp(20px,5vw,80px);top:50%;transform:translateY(-50%);width:min(440px,36vw);pointer-events:none;opacity:0;transition:opacity .45s}
+.cap.on{opacity:1}
+.cap.on>*{pointer-events:auto}
+.cap .eb{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px}
+.cap .eb::before{content:"";width:22px;height:1px;background:var(--teal)}
+.cap h1,.cap h2{font-family:var(--display);font-weight:700;line-height:1.04;letter-spacing:-.02em;margin:.28em 0 .32em}
+.cap h1{font-size:clamp(36px,5vw,72px)}
+.cap h2{font-size:clamp(30px,3.6vw,52px)}
+.cap h1 em,.cap h2 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--accent) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cap p{color:var(--muted);font-size:clamp(15px,1.25vw,18px);margin:0 0 .6em;max-width:40ch}
+.cap .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cap .ln{display:block;opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),filter .7s}
+.cap.on .ln{opacity:1;transform:none;filter:none}
+.cap.on .ln:nth-child(2){transition-delay:.07s}.cap.on .ln:nth-child(3){transition-delay:.14s}.cap.on .ln:nth-child(4){transition-delay:.21s}
+.num{font:700 1.2em/1 var(--display);background:linear-gradient(90deg,var(--teal),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* 3D-anchored labels */
+.labels{position:absolute;inset:0;z-index:5;pointer-events:none}
+.lbl{position:absolute;left:0;top:0;font:600 12.5px var(--mono);color:var(--text);padding:5px 11px;border-radius:99px;background:rgba(3,6,13,.66);border:1px solid rgba(186,210,240,.32);white-space:nowrap;opacity:0;transition:opacity .35s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);will-change:transform}
+.lbl.on{opacity:1}
+.lbl.warn{color:var(--warn);border-color:rgba(251,191,36,.6)}
+.lbl.fail{color:#ffc7d0;border-color:rgba(251,113,133,.7);background:rgba(50,8,20,.7);box-shadow:0 0 24px -6px rgba(251,113,133,.8)}
+.lbl.pass{color:#b4f5dc;border-color:rgba(52,211,153,.6)}
+.lbl.ag{font:600 13px var(--font);border-color:var(--c);box-shadow:0 0 22px -6px var(--c);cursor:pointer;pointer-events:auto}
+.lbl.ag:not(.on){pointer-events:none}
+.lbl.ag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px;box-shadow:0 0 10px var(--c)}
+.lbl.ag:hover{background:rgba(20,30,55,.85)}
+.lbl.ag .hint{font:500 10.5px var(--mono);color:var(--muted);margin-left:8px}
+
+/* Agent focus card */
+.agent-card{position:absolute;z-index:9;right:clamp(16px,4vw,64px);bottom:clamp(16px,6vh,64px);width:min(360px,calc(100% - 32px));padding:18px;border-radius:18px;background:linear-gradient(180deg,rgba(15,25,45,.88),rgba(6,10,20,.92));border:1px solid var(--c,#38bdf8);box-shadow:0 0 60px -20px var(--c,#38bdf8),0 30px 60px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:opacity .35s,transform .35s}
+.agent-card.on{opacity:1;transform:none;pointer-events:auto}
+.agent-card .k{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.agent-card h3{font:700 24px/1.1 var(--display);margin:6px 0 8px}
+.agent-card p{color:var(--muted);margin:0 0 10px;font-size:15px}
+.agent-card .st{display:flex;align-items:center;gap:8px;font:500 13px var(--mono);padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
+.agent-card .st i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.agent-card .x{position:absolute;top:10px;right:10px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;padding:6px}
+
+/* Rail + progress */
+.rail{position:absolute;z-index:7;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px}
+.rail button{width:9px;height:9px;padding:0;border-radius:99px;border:1.5px solid rgba(186,210,240,.45);background:none;cursor:pointer;transition:.3s;position:relative}
+.rail button.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 12px var(--accent);height:22px}
+.rail button span{position:absolute;right:20px;top:50%;transform:translateY(-50%);font:500 11px var(--mono);color:var(--muted);white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}
+.rail button:hover span,.rail button.on span{opacity:1}
+.prog{position:absolute;z-index:8;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--teal),var(--accent),var(--violet));box-shadow:0 0 12px var(--accent)}
+.scroll-hint{position:absolute;z-index:6;left:50%;bottom:24px;transform:translateX(-50%);font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);text-align:center;transition:opacity .4s}
+.scroll-hint i{display:block;width:1px;height:30px;margin:8px auto 0;background:linear-gradient(var(--accent),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Loader + fallback */
+.loader{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);transition:opacity .9s}
+.loader.done{opacity:0;pointer-events:none}
+.loader .in{text-align:center}
+.loader .ring{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;border:2px solid rgba(56,189,248,.18);border-top-color:var(--accent);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader p{font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.fallback{display:none;position:absolute;inset:0;z-index:21;place-items:center;background:var(--bg);text-align:center;padding:24px}
+.fallback.on{display:grid}
+.fallback h2{font:700 28px var(--display);margin:0 0 8px}
+.fallback p{color:var(--muted);margin:0 0 18px}
+
+@media (max-width:760px){
+  .cap{left:14px;right:14px;width:auto;top:auto;bottom:max(16px,env(safe-area-inset-bottom));transform:none;padding:16px 16px 14px;border-radius:18px;background:linear-gradient(180deg,rgba(3,6,13,.5),rgba(3,6,13,.9));border:1px solid rgba(186,210,240,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .cap h1{font-size:31px}.cap h2{font-size:26px}.cap p{font-size:14.5px}
+  .rail{right:7px;top:84px;transform:none;gap:6px}.rail button span{display:none}
+  .scroll-hint{display:none}
+  .top{padding:12px 14px}.top .pill{display:none}
+  .lbl{font-size:11px;padding:4px 9px}.lbl.ag{font-size:11.5px}.lbl.ag .hint{display:none}
+  .agent-card{bottom:auto;top:66px;right:14px}
+}
+
+/* After the film */
+.after{position:relative;z-index:2;padding:90px 22px 40px;text-align:center;background:linear-gradient(180deg,var(--bg),#081022)}
+.after h2{font:700 clamp(30px,4.4vw,52px)/1.08 var(--display);margin:0 0 12px;letter-spacing:-.02em}
+.after p{color:var(--muted);max-width:58ch;margin:0 auto 26px;font-size:17px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1100px;margin:0 auto 34px;text-align:left}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tiles{grid-template-columns:1fr}}
+.tile{padding:18px;border-radius:18px;background:linear-gradient(180deg,#101b31,#0b1426);border:1px solid rgba(186,210,240,.14)}
+.tile b{display:block;font:700 30px/1 var(--display);margin-bottom:6px;background:linear-gradient(90deg,var(--teal),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile span{color:var(--muted);font-size:14.5px}
+.after .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+footer{padding:28px 22px 44px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;background:#081022}
+@media (prefers-reduced-motion:reduce){.cap,.cap .ln,.lbl,.agent-card{transition:none!important}.scroll-hint i,.loader .ring,.agent-card .st i{animation:none}}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div id="film">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="vig"></div>
+    <div class="grain"></div>
+    <div class="labels" id="labels"></div>
+    <header class="top">
+      <a class="brand" href="#" id="home" aria-label="QA GenAI Agent, back to start">
+        <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#0b1426" stroke="#38bdf8" stroke-opacity=".55"/><circle cx="8" cy="9" r="2.6" fill="#38bdf8"/><circle cx="20" cy="9" r="2.6" fill="#2dd4bf"/><circle cx="14" cy="19.5" r="2.6" fill="#a78bfa"/><path d="M10.4 9h7.2M18.8 11.2l-3.6 6.2M9.2 11.2l3.6 6.2" stroke="#a8b8cc" stroke-width="1.4"/></svg>
+        <span>QA <b>GenAI</b> Agent</span>
+      </a>
+      <span class="pill">Live · fictional store · sample data</span>
+      <span class="sp"></span>
+      <button class="btn" id="playBtn" type="button">▶ Play</button>
+    </header>
+    <div id="caps"></div>
+    <nav class="rail" id="rail" aria-label="Chapters"></nav>
+    <div class="scroll-hint" id="hint">Scroll to fly in<i></i></div>
+    <aside class="agent-card" id="agentCard" aria-live="polite">
+      <button class="x" id="agentClose" type="button" aria-label="Close">×</button>
+      <div class="k" id="acK"></div>
+      <h3 id="acH"></h3>
+      <p id="acP"></p>
+      <div class="st"><i></i><span id="acS"></span></div>
+    </aside>
+    <div class="loader" id="loader"><div class="in"><div class="ring"></div><p id="loadTxt">Waking the agents</p></div></div>
+    <div class="fallback" id="fallback"><div>
+      <h2>This view needs WebGL.</h2>
+      <p>Your browser could not start the 3D scene. The 2D film tells the same story.</p>
+      <a class="btn primary" href="../film/">Open the film →</a>
+    </div></div>
+  </div>
+</div>
+
+<section class="after">
+  <h2>One ticket. Caught before release.</h2>
+  <p>A gap found before testing, two bugs found in review, a suite that had to earn its pass, and a defect that waited for a person.</p>
+  <div class="tiles">
+    <div class="tile"><b>1 gap</b><span>found by comparing the ticket with the code, before any test</span></div>
+    <div class="tile"><b>2 bugs</b><span>found in the merge request while setup ran</span></div>
+    <div class="tile"><b>61 → 47</b><span>cases after merging only true duplicates</span></div>
+    <div class="tile"><b>0 auto-filed</b><span>every defect waits for your decision</span></div>
+  </div>
+  <div class="row">
+    <a class="btn primary" href="../?s=47">Open the guided demo →</a>
+    <a class="btn" href="#" id="again">↺ Fly again</a>
+  </div>
+</section>
+<footer>
+  <span>Author <a href="https://www.linkedin.com/in/farukh-shiekh-genaiqa" target="_blank" rel="noopener noreferrer">Farukh Shiekh</a></span>
+  <span>Fictional storefront · sample data only · not a real ticket</span>
+</footer>
+
+<script>
+  // If the 3D module cannot start (no WebGL, CDN blocked), offer the 2D film instead.
+  setTimeout(function () { if (!window.__liveOk) { document.getElementById('fallback').classList.add('on'); document.getElementById('loader').classList.add('done'); } }, 12000);
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
