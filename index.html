@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=48" />
+  <link rel="stylesheet" href="styles.css?v=50" />
 </head>
 <body class="mode-home" data-frame="go">
   <div class="aurora" aria-hidden="true"></div>
@@ -74,6 +74,7 @@
     <div class="pin-stage" id="pin-stage">
       <!-- Layer 0: Autopilot GO -->
       <section class="layer layer-go" id="layer-go" aria-label="Autopilot">
+        <canvas class="landing-brain" id="landing-brain" aria-hidden="true"></canvas>
         <div class="panel landing" id="landing">
           <img class="mark-lg" src="assets/mark.svg?v=40" width="52" height="52" alt="" />
           <p class="kicker">Autopilot · closed-loop demo</p>
@@ -165,6 +166,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=48" defer></script>
+  <script src="fx.js?v=50" defer></script>
+  <script src="app.js?v=50" defer></script>
 </body>
 </html>

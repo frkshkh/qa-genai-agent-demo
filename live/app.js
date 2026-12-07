@@ -466,12 +466,15 @@ function updateSparks(now, kind, weight) {
 /* Captions, rail, labels                                              */
 /* ------------------------------------------------------------------ */
 const caps = $('caps'), rail = $('rail'), labelsEl = $('labels');
+// Scene → the same step in the guided demo, opened at that step.
+const DETAIL = ['', 'ingest', 'cortex-intro', 'cr', 'generate', 'dedupe', 'gate', 'gate', 'cua-testset', 'cua-testset', 'evidence', 'bug', 'learning', ''];
 BEATS.forEach((b, i) => {
   const d = document.createElement('div'); d.className = 'cap'; d.setAttribute('aria-hidden', 'true');
   const H = b.hero ? 'h1' : 'h2';
   d.innerHTML = `<span class="ln eb">${b.eb}</span><${H} class="ln">${b.h}</${H}><p class="ln">${b.p}</p>` +
     (b.hero ? `<div class="ln row"><button class="btn primary" type="button" data-play>▶ Play the flight</button><a class="btn" href="../?s=47">Guided demo</a></div>` : '') +
-    (b.end ? `<div class="ln row"><a class="btn primary" href="../?s=47">See every screen →</a><button class="btn" type="button" data-again>↺ Fly again</button></div>` : '');
+    (b.end ? `<div class="ln row"><a class="btn primary" href="../?s=47">See every screen →</a><button class="btn" type="button" data-again>↺ Fly again</button></div>` : '') +
+    (DETAIL[i] ? `<a class="ln detail" href="../#step=${DETAIL[i]}">See this step in detail →</a>` : '');
   caps.appendChild(d);
   const r = document.createElement('button'); r.type = 'button'; r.setAttribute('aria-label', 'Scene: ' + b.name); r.innerHTML = `<span>${b.name}</span>`;
   r.addEventListener('click', () => { stopAuto(); goTo(i); }); rail.appendChild(r);
@@ -633,7 +636,7 @@ function frame(now) {
   const cap = clamp(Math.floor(s + .42), 0, BEATS.length - 1);
   if (cap !== capOn) {
     capOn = cap;
-    [...caps.children].forEach((d, k) => { d.classList.toggle('on', k === cap); d.setAttribute('aria-hidden', k === cap ? 'false' : 'true'); });
+    [...caps.children].forEach((d, k) => { d.classList.toggle('on', k === cap); d.setAttribute('aria-hidden', k === cap ? 'false' : 'true'); d.querySelectorAll('a,button').forEach((n) => { n.tabIndex = k === cap ? 0 : -1; }); });
     [...rail.children].forEach((b, k) => b.classList.toggle('on', k === cap));
     $('hint').style.opacity = cap === 0 ? 1 : 0;
   }

@@ -884,7 +884,7 @@ function cortexMap(agents) {
   return el('div', {
     className: 'cx-map',
     'aria-hidden': 'true',
-    html: `<svg viewBox="0 0 360 180" focusable="false">
+    html: `<canvas class="cx-field"></canvas><svg viewBox="0 0 360 180" focusable="false">
       <path class="cx-brain" d="M42 98C38 58 82 22 142 20C172 4 228 8 252 26C300 28 336 58 332 96C338 120 318 134 300 134C304 160 266 172 238 156C224 166 204 160 196 148C160 170 108 162 104 138C70 140 44 124 42 98Z"/>
       <path class="cx-fold" d="M80 62q26 8 22 34M150 34q-6 26 22 34M226 32q18 20 2 42M290 62q-22 14-10 36M112 112q30-8 46 14M214 124q24-14 52 0"/>
       ${spokes}<circle class="cx-hub" cx="${hub.x}" cy="${hub.y}" r="10"/></svg>`,
@@ -899,8 +899,15 @@ function hybridRow(r, cls = '') {
   ]);
 }
 
+let stageField = null;
+const LIVE_URL = 'live/';
+function liveLink(text) {
+  return el('a', { className: 'live-link in-stage', href: LIVE_URL, html: `<span class="live-new">3D</span><span>${text}</span><span aria-hidden="true">→</span>` });
+}
+
 function renderStage(j) {
   const wrap = el('div', { className: 'stage-inner' });
+  if (stageField) { stageField.destroy(); stageField = null; }
 
   switch (j.ui) {
     case 'mcp':
@@ -980,14 +987,20 @@ function renderStage(j) {
       }
       break;
     }
-    case 'dedupe':
+    case 'dedupe': {
+      const afterPill = pill(`After ${j.after ?? '—'}`, 'pass');
+      const row = el('div', { className: 'pill-row' }, [
+        pill(`Before ${j.before ?? '—'}`, 'warn'),
+        pill('→', ''),
+        afterPill,
+        pill('Merge mode', 'cr'),
+      ]);
+      if (Number.isFinite(j.before) && Number.isFinite(j.after)) {
+        Object.assign(row.dataset, { fxDedupe: '1', fxBefore: j.before, fxAfter: j.after });
+        afterPill.dataset.fxCount = '1';
+      }
       wrap.append(
-        el('div', { className: 'pill-row' }, [
-          pill(`Before ${j.before ?? '—'}`, 'warn'),
-          pill('→', ''),
-          pill(`After ${j.after ?? '—'}`, 'pass'),
-          pill('Merge mode', 'cr'),
-        ]),
+        row,
         (j.rejected || []).length
           ? el('div', { className: 'rejected-dedupe' }, [
               el('div', { className: 'kicker', text: 'Verifier kept both' }),
@@ -1011,6 +1024,7 @@ function renderStage(j) {
         j.note ? el('div', { className: 'result-banner', text: j.note }) : null,
       );
       break;
+    }
     case 'qc':
       wrap.append(
         el(
@@ -1056,14 +1070,19 @@ function renderStage(j) {
         j.note ? el('div', { className: 'result-banner', text: j.note }) : null,
       );
       break;
-    case 'gate':
+    case 'gate': {
+      // The orb opens at the first review score and climbs once the fixed scores appear.
+      const first = parseInt((j.extras || []).find((x) => /first review/i.test(x.k))?.v, 10);
+      const climb = j.passed && Number.isFinite(first) && first < j.overall;
+      const orb = el('div', { className: climb ? 'orb fx-held' : 'orb' }, [
+        el('div', { className: 'big', text: String(climb ? first : j.overall) }),
+        el('div', { className: 'sub', text: '/ 100' }),
+        climb ? pill('Held · fix needed', 'warn') : pill(j.passed ? 'Pass · strong' : 'Below', j.passed ? 'pass' : 'warn'),
+      ]);
+      if (climb) Object.assign(orb.dataset, { fxFrom: first, fxTo: j.overall });
       wrap.append(
         el('div', { className: 'gate' }, [
-          el('div', { className: 'orb' }, [
-            el('div', { className: 'big', text: String(j.overall) }),
-            el('div', { className: 'sub', text: '/ 100' }),
-            pill(j.passed ? 'Pass · strong' : 'Below', j.passed ? 'pass' : 'warn'),
-          ]),
+          orb,
           el('div', {}, [
             ...(j.scores || []).map((p) =>
               el('div', { className: 'param' }, [
@@ -1088,6 +1107,7 @@ function renderStage(j) {
         ]),
       );
       break;
+    }
     case 'cua-advisory':
       wrap.append(
         el(
@@ -1246,6 +1266,7 @@ function renderStage(j) {
           card(j.runs, 'cua', el('div', { className: 'cx-strip', 'aria-hidden': 'true' },
             [...j.runs.strip].map((k) => el('i', { className: tone[k] })))),
         ]),
+        el('div', { className: 'note live-note' }, [liveLink('Fly into this brain in 3D')]),
       );
       break;
     }
@@ -1386,6 +1407,7 @@ function renderStage(j) {
           }),
           el('button', { type: 'button', className: 'btn btn-ghost', text: 'Back to GO', onclick: () => exitJourney() }),
         ]),
+        el('div', { className: 'note live-note' }, [liveLink('Watch the whole loop in 3D')]),
       );
       break;
     default:
@@ -1393,6 +1415,16 @@ function renderStage(j) {
   }
 
   document.getElementById('j-stage').replaceChildren(wrap);
+  const field = wrap.querySelector('.cx-field');
+  if (field && window.QAFX) {
+    const stage = document.getElementById('j-stage');
+    stageField = new window.QAFX.BrainField(field, {
+      agents: j.agents,
+      count: PHONE_QUERY.matches ? 420 : 650,
+      // light the agents the autopilot has reached
+      getLit: () => [...stage.querySelectorAll('.cx-ag.lit')].map((n) => n.dataset.agent),
+    });
+  }
 }
 
 /** The viewer is scrolling the autopilot card: stop everything until they have finished. */
@@ -1522,6 +1554,7 @@ function blockWords(node) {
 function showBlock(node) {
   node.classList.add('on', 'ap-seen');
   if (node.dataset.agent) pointBrain(node);
+  if (window.QAFX) window.QAFX.onBlock(node);
   const hiddenBox = node.closest('[hidden]');
   if (hiddenBox) hiddenBox.hidden = false;
 }
@@ -1689,8 +1722,9 @@ function setBodyMode(next) {
   document.body.classList.add(next, 'ready');
 }
 
-function startJourney() {
+function startJourney(startAt = 0) {
   if (mode === 'journey') return;
+  if (typeof startAt !== 'number') startAt = 0; // click events pass an Event
   burstFx();
   document.getElementById('go-btn').classList.add('launching');
   document.body.classList.add('launching');
@@ -1711,7 +1745,7 @@ function startJourney() {
     document.getElementById('top-actions').hidden = false;
     fj.classList.add('enter');
     setAurora('running');
-    showStep(0);
+    showStep(clamp(startAt, 0, data.journey.length - 1));
   }, 420);
 }
 
@@ -1981,6 +2015,11 @@ async function main() {
   document.getElementById('landing-hint').textContent = L.hint;
   document.getElementById('go-label').textContent = L.cta;
   document.getElementById('story-input').value = L.placeholder;
+  const lb = document.getElementById('landing-brain');
+  const intro = data.journey.find((s) => s.id === 'cortex-intro');
+  if (lb && intro && window.QAFX) {
+    new window.QAFX.BrainField(lb, { agents: intro.agents, mode: 'bg', alpha: 1, count: PHONE_QUERY.matches ? 1000 : 2200 });
+  }
 
   document.getElementById('stage-frame').replaceChildren(...scenes.map(buildScene));
   sceneNodes = [...document.querySelectorAll('#stage-frame > .scene')];
@@ -2056,7 +2095,12 @@ async function main() {
   placeControls();
   layoutSnaps();
 
-  if (location.hash === '#go' || location.hash === '#autopilot') {
+  const deep = /^#step=([\w-]+)$/.exec(location.hash);
+  const deepAt = deep ? data.journey.findIndex((s, n) => s.id === deep[1] || String(n + 1) === deep[1]) : -1;
+  if (deepAt >= 0) {
+    // Opened from the 3D page: start the autopilot at that step.
+    setTimeout(() => startJourney(deepAt), 120);
+  } else if (location.hash === '#go' || location.hash === '#autopilot') {
     goToAutopilot();
   } else if (location.hash === '#tour') {
     setTimeout(() => jumpToScene(0), 80);

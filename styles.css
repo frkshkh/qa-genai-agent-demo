@@ -1491,3 +1491,86 @@ body.launching .layer-go .landing {
   .cx-link.run, .cx-ag.cx-now .cx-ring { animation: none; }
   .cx-ag, .cx-agents li, .cx-tasks li, .cx-cards > div { transition: none; }
 }
+
+/* ===== v49 revamp: same look as the 3D page ===== */
+/* Film grain over the whole page */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Particle brain behind the GO screen */
+.landing-brain {
+  position: absolute; left: 50%; top: 50%; z-index: 0; pointer-events: none;
+  width: min(1100px, 130vw); height: min(560px, 70vh);
+  transform: translate(-50%, -52%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 80%);
+          mask-image: radial-gradient(ellipse at center, #000 55%, transparent 80%);
+  opacity: 0.9; transition: opacity 0.5s ease;
+}
+.layer-go .landing { position: relative; z-index: 1; }
+body.mode-journey .landing-brain, body.launching .landing-brain { display: none; }
+/* Glowing journey card */
+.journey.panel {
+  border-color: rgba(125, 211, 252, 0.35);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(167, 139, 250, 0.12), 0 0 60px -18px rgba(56, 189, 248, 0.45);
+}
+/* Step change: tilt in from depth, with a light sweep across the card */
+.journey .stage { perspective: 1100px; }
+.journey.swap .stage-inner { animation: sceneIn3d 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: 50% 0; }
+@keyframes sceneIn3d {
+  from { opacity: 0; transform: translateY(22px) rotateX(14deg) scale(0.97); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.journey.panel::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(125, 211, 252, 0.16) 48%, rgba(167, 139, 250, 0.12) 54%, transparent 66%);
+  transform: translateX(-100%);
+}
+.journey.swap.panel::after { animation: glowSweep 0.9s ease-out both; }
+@keyframes glowSweep {
+  0% { opacity: 1; transform: translateX(-100%); }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+/* Cortex: particle brain under the line map */
+.cx-map { position: relative; }
+.cx-map .cx-field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cx-map svg { position: relative; }
+.cx-map .cx-brain { fill: rgba(45, 212, 191, 0.02); }
+/* Links to the 3D page inside steps */
+.live-note { text-align: center; border: 0; background: none; }
+.live-link.in-stage { margin-top: 0.4rem; }
+/* Key moments */
+.bug-line.fx-flash { animation: fxFlash 1.4s ease-out 2; border-radius: 6px; }
+@keyframes fxFlash {
+  0% { background: rgba(248, 113, 113, 0); box-shadow: none; }
+  20% { background: rgba(248, 113, 113, 0.22); box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.7), 0 0 22px -4px rgba(248, 113, 113, 0.8); }
+  100% { background: rgba(248, 113, 113, 0); box-shadow: none; }
+}
+.cua-steps li.fail-row { position: relative; }
+.fx-toast {
+  position: absolute; right: 0.6rem; top: -0.9rem; z-index: 2;
+  padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+  color: #04121f; background: #34d399; box-shadow: 0 6px 18px -4px rgba(52, 211, 153, 0.7);
+  animation: fxToast 2.6s ease both; pointer-events: none; white-space: nowrap;
+}
+@keyframes fxToast {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  12%, 70% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+.cua-steps li.fail-row.fx-fail { animation: fxFail 1.2s ease-out both; }
+@keyframes fxFail {
+  0% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0); }
+  30% { box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.75), 0 0 26px -4px rgba(248, 113, 113, 0.8); background: rgba(248, 113, 113, 0.14); }
+  100% { box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.08); }
+}
+.orb.fx-held .big { color: #fbbf24; text-shadow: 0 0 24px rgba(251, 191, 36, 0.45); transition: color 0.5s, text-shadow 0.5s; }
+.orb.fx-pass .big { color: #34d399; text-shadow: 0 0 28px rgba(52, 211, 153, 0.6); transition: color 0.5s, text-shadow 0.5s; }
+.orb.fx-pass { animation: fxPop 0.6s ease-out; }
+@keyframes fxPop { 40% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) {
+  .journey.swap .stage-inner { animation: none; }
+  .journey.swap.panel::after, .bug-line.fx-flash, .fx-toast, .cua-steps li.fail-row.fx-fail, .orb.fx-pass { animation: none; }
+  .fx-toast { display: none; }
+  .cua-steps li.fail-row.fx-fail { box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.5); }
+}
