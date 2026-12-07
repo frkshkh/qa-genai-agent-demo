@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="build" content="54" />
+  <meta http-equiv="Cache-Control" content="no-cache" />
+  <script>
+    /* Fresh page on every visit: if a newer build is published, reload once at that build. */
+    (function () {
+      var b = document.querySelector('meta[name="build"]').content;
+      fetch('../version.json?ts=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var v = String(j.v), u = new URL(location.href);
+          if (v === b || u.searchParams.get('b') === v) return;
+          u.searchParams.set('b', v);
+          location.replace(u.href);
+        })
+        .catch(function () {});
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QA GenAI Agent · Case study</title>
+  <meta name="description" content="How an AI QA workflow takes one Story from a requirement gap to a reviewed defect: six agents, a quality gate, real-browser runs and a human decision. Sample data only." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="QA GenAI Agent · Case study" />
+  <meta property="og:description" content="One Story, six AI agents, one bug caught before release. How the loop works and where a person decides. Sample data only." />
+  <meta property="og:url" content="https://frkshkh.github.io/qa-genai-agent-demo/case-study/" />
+  <meta property="og:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share.jpg?v=54" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share.jpg?v=54" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=54" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #050a16; --card: rgba(22, 34, 56, 0.66); --line: rgba(148, 197, 255, 0.16); --text: #f4f7fb; --muted: #a8b8cc;
+      --teal: #2dd4bf; --sky: #38bdf8; --violet: #a78bfa; --pass: #34d399; --warn: #fbbf24; --fail: #fb7185;
+      --mono: "IBM Plex Mono", ui-monospace, monospace; --display: "Fraunces", Georgia, serif; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--text); font: 17px/1.6 "IBM Plex Sans", system-ui, sans-serif;
+      background: radial-gradient(70% 50% at 85% 0%, rgba(56, 189, 248, 0.12), transparent 60%),
+        radial-gradient(60% 40% at 0% 30%, rgba(167, 139, 250, 0.10), transparent 60%),
+        linear-gradient(rgba(148, 197, 255, 0.03) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(90deg, rgba(148, 197, 255, 0.03) 1px, transparent 1px) 0 0 / 32px 32px, var(--bg); }
+    a { color: var(--sky); }
+    :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+    .wrap { width: min(880px, 100% - 40px); margin: 0 auto; }
+    header.top { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
+    header.top a.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; }
+    header.top a.brand b { color: #f0c85a; font-weight: 600; }
+    header.top .sp { flex: 1; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 99px; border: 1px solid rgba(186, 210, 240, 0.3);
+      background: rgba(15, 25, 45, 0.6); color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
+    .btn.primary { background: linear-gradient(90deg, var(--teal), var(--sky)); color: #04121f; border-color: transparent; }
+    .kick { font: 500 13px var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); display: flex; align-items: center; gap: 10px; }
+    .kick::before { content: ""; width: 24px; height: 1px; background: var(--teal); }
+    h1 { font: 600 clamp(38px, 6vw, 64px)/1.04 var(--display); letter-spacing: -0.02em; margin: 14px 0 18px; }
+    h1 em, h2 em { font-style: normal; background: linear-gradient(90deg, var(--teal), var(--sky) 55%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    h2 { font: 600 clamp(26px, 3.4vw, 36px)/1.15 var(--display); letter-spacing: -0.01em; margin: 0 0 12px; }
+    h3 { margin: 0 0 4px; font-size: 18px; }
+    .lead { font-size: 20px; color: var(--muted); max-width: 60ch; margin: 0 0 26px; }
+    section { padding: 46px 0; border-top: 1px solid var(--line); }
+    .hero { padding: 40px 0 50px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 34px; }
+    .tile { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+    .tile b { display: block; font: 600 30px/1.1 var(--display); background: linear-gradient(135deg, #fff 20%, var(--teal)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .tile span { color: var(--muted); font-size: 14px; }
+    p { margin: 0 0 14px; }
+    .muted { color: var(--muted); }
+    ol.flow { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; counter-reset: s; }
+    ol.flow li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: inset 3px 0 0 var(--c, var(--sky)); }
+    ol.flow li::before { content: counter(s, decimal-leading-zero); font: 500 14px var(--mono); color: var(--c, var(--sky)); padding-top: 3px; }
+    ol.flow p { margin: 0; color: var(--muted); font-size: 15.5px; }
+    .agents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+    .agents .tile h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+    .agents .tile h3 i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+    .agents .tile p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .callout { background: linear-gradient(180deg, rgba(30, 48, 78, 0.9), rgba(14, 23, 40, 0.9)) padding-box,
+      linear-gradient(120deg, var(--teal), var(--sky) 50%, var(--violet)) border-box; border: 1px solid transparent; border-radius: 16px; padding: 20px 22px; }
+    ul.points { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
+    ul.points li { margin-bottom: 6px; }
+    ul.points strong { color: var(--text); }
+    footer { padding: 34px 0 50px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; }
+    @media (max-width: 400px) { header.top a.brand span { display: none; } }
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .agents { grid-template-columns: 1fr; }
+      header.top .btn:not(.primary) { display: none; }
+      header.top a.brand span { white-space: nowrap; font-size: 15px; }
+      header.top .btn { padding: 8px 12px; font-size: 14px; white-space: nowrap; }
+      body { font-size: 16px; }
+      .lead { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="../"><img src="../assets/mark.svg?v=54" width="32" height="32" alt="" /><span>QA <b>GenAI Agent</b></span></a>
+      <span class="sp"></span>
+      <a class="btn" href="../live/">3D flight</a>
+      <a class="btn primary" href="../?s=47">Open the demo →</a>
+    </header>
+  </div>
+
+  <main class="wrap">
+    <div class="hero">
+      <p class="kick">Case study · sample run</p>
+      <h1>One Story, six agents, <em>one bug caught before release.</em></h1>
+      <p class="lead">How an AI QA workflow takes a single ticket from a requirement gap to a reviewed defect, and where a person makes the call. The store, ticket and numbers are fictional sample data.</p>
+      <div class="row">
+        <a class="btn primary" href="../?s=47">Watch the 22-step autopilot →</a>
+        <a class="btn" href="../live/">Fly through it in 3D</a>
+      </div>
+      <div class="stats" role="list">
+        <div class="tile" role="listitem"><b>1 gap</b><span>found by comparing the ticket with the code, before any test</span></div>
+        <div class="tile" role="listitem"><b>2 bugs</b><span>found in code review while test setup ran</span></div>
+        <div class="tile" role="listitem"><b>61 → 47</b><span>cases after merging only true duplicates</span></div>
+        <div class="tile" role="listitem"><b>76 → 96</b><span>quality gate score, held until the weak area was fixed</span></div>
+      </div>
+    </div>
+
+    <section aria-labelledby="problem">
+      <h2 id="problem">The problem</h2>
+      <p>A Story arrives: <em>express gift wrap on the cart</em>, for US and EU stores. A tester usually writes cases from the ticket, runs them, and files bugs by hand. Three things go wrong often:</p>
+      <ul class="points">
+        <li><strong>Gaps are found late.</strong> What the ticket asks for and what the code does drift apart, and nobody compares them before testing.</li>
+        <li><strong>Suites look complete but are shallow.</strong> A high average score hides one weak area, such as checking a success message but never what the server saved.</li>
+        <li><strong>A green screen is taken as a pass.</strong> The page says "added" while the total never changes.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="loop">
+      <h2 id="loop">The loop, step by step</h2>
+      <p class="muted">Each step hands evidence to the next. Nothing is filed without a person.</p>
+      <ol class="flow">
+        <li style="--c: var(--sky)"><div><h3>Understand first</h3><p>The ticket is compared with the code changes. One rule, the wrap icon at checkout, is only partly in the code. The gap is shown before a single case is written.</p></div></li>
+        <li style="--c: #f472b6"><div><h3>Code review while setup runs</h3><p>Three merge requests are reviewed. One is clean; two have bugs (F1: the wrap API error still shows a success toast; F2: the wrap option also shows on the Canada store, which the Story leaves out). Each finding must get its own test.</p></div></li>
+        <li style="--c: var(--sky)"><div><h3>Generate</h3><p>61 cases are drafted from the Story first, then from the code changes and both findings. A coverage check refuses to call the suite complete while a finding has no test.</p></div></li>
+        <li style="--c: var(--violet)"><div><h3>De-duplicate, carefully</h3><p>61 become 47, checked pair by pair. Two cases that read alike both stay when they check a different moment.</p></div></li>
+        <li style="--c: var(--warn)"><div><h3>Quality gate</h3><p>The first review averages 92 but is held at 76: backend depth scored 60 because cases checked the toast, not the saved order. After the fix the suite scores 96 and every area is 70 or more.</p></div></li>
+        <li style="--c: var(--teal)"><div><h3>Real-browser runs</h3><p>A browser agent runs the cases on staging. Case #8 forces the wrap API to fail: the toast says "added", the subtotal never moves. The run fails, with a recording.</p></div></li>
+        <li style="--c: var(--teal)"><div><h3>Evidence and trace</h3><p>Screen, network and run records of the same moment disagree, and that disagreement is the bug. It links back to its case, the review finding and the acceptance criterion.</p></div></li>
+        <li style="--c: var(--fail)"><div><h3>Human gate</h3><p>The defect is drafted with its evidence. A person reviews it, then files or dismisses it, and marks whether the failure was real.</p></div></li>
+        <li style="--c: var(--pass)"><div><h3>Learning</h3><p>Repeated corrections are grouped into proposed rules. Nothing applies until a person approves it; approved rules shape the next draft, review and run.</p></div></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="agents">
+      <h2 id="agents">Six agents, <em>one brain</em></h2>
+      <p class="muted">Each agent owns one job. An admin view shows which one is working right now.</p>
+      <div class="agents">
+        <div class="tile" style="--c: #38bdf8"><h3><i></i>Generate</h3><p>Drafts and revises cases from the Story, designs and code changes.</p></div>
+        <div class="tile" style="--c: #f472b6"><h3><i></i>Code review</h3><p>Reads merge requests and turns each finding into a required test.</p></div>
+        <div class="tile" style="--c: #a78bfa"><h3><i></i>Knowledge</h3><p>Holds product behaviour, so cases match how the store really works.</p></div>
+        <div class="tile" style="--c: #2dd4bf"><h3><i></i>Browser agent</h3><p>Runs cases in a real browser and checks exact values, not "looks fine".</p></div>
+        <div class="tile" style="--c: #fbbf24"><h3><i></i>MCP</h3><p>Lets a tester start the same pipeline or ask about a run from chat.</p></div>
+        <div class="tile" style="--c: #34d399"><h3><i></i>Learning</h3><p>Turns repeated fixes into rules, after a person approves them.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="decide">
+      <div class="callout">
+        <h2 id="decide">Where a person decides</h2>
+        <ul class="points">
+          <li><strong>Before the run:</strong> risks and the investigation plan are signed off.</li>
+          <li><strong>After the run:</strong> every defect waits for review; a sample of passes is shown too, to catch a false pass.</li>
+          <li><strong>Over time:</strong> learned rules apply only after approval.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="see">
+      <h2 id="see">See it</h2>
+      <p class="muted">Two ways through the same sample run.</p>
+      <div class="row">
+        <a class="btn primary" href="../?s=47">Guided demo: 22-step autopilot →</a>
+        <a class="btn" href="../live/">3D flight: scroll or press play</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <span>Author <a href="https://www.linkedin.com/in/farukh-shiekh-genaiqa" target="_blank" rel="noopener noreferrer">Farukh Shiekh</a></span>
+      <span>Fictional storefront · sample data only · not a real ticket</span>
+    </footer>
+  </div>
+</body>
+</html>

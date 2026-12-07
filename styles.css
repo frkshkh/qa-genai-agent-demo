@@ -1660,3 +1660,8 @@ body.mode-journey .landing-brain, body.launching .landing-brain { display: none;
   .landing .hint:has(+ .views:not([hidden])) { display: none; }
   .landing .views { margin-top: 0.3rem; padding-block: 0.12rem; }
 }
+
+/* Accessibility: landmark wrapper that does not change layout, and a visible focus ring everywhere */
+main.contents { display: contents; }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.live-note .case-link { display: inline-block; margin: 0.5rem 0 0 0.9rem; font: 500 0.8rem var(--mono); color: var(--accent2); }

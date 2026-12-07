@@ -6,9 +6,11 @@ One page (`index.html`): **GO** runs a 22-step autopilot, **scroll** opens the p
 
 `live/` is a separate 3D version (WebGL, Three.js from jsDelivr): a scroll-driven flight through the same story. It is linked from the landing screen.
 
-Fictional Northwind Story, sample data only · https://frkshkh.github.io/qa-genai-agent-demo/?v=53
+`case-study/` is a one-page write-up of the same sample run, for readers who prefer text.
 
-**Fresh pages:** `version.json` holds the build number. Each page carries its own number and checks `version.json` on load; if a newer build is published it reloads once at that build, so visitors never stay on an old copy. After any change, run:
+Fictional Northwind Story, sample data only · https://frkshkh.github.io/qa-genai-agent-demo/?v=54
+
+**Fresh pages:** `version.json` holds the build number. Each page carries its own number and checks `version.json` on load; if a newer build is published it reloads once at that build (`?b=`), so visitors never stay on an old copy. After any change, run:
 
 ```bash
 python3 tools/bump-version.py

@@ -903,12 +903,14 @@ function hybridRow(r, cls = '') {
 const VIEWS_BASE = 1000; // the shown count starts at 1,000
 const VIEWS_API = 'https://abacus.jasoncameron.dev';
 const VIEWS_KEY = 'qa-genai-agent-demo/home-views';
-/** Counts one view per browser tab session. Open the site once with ?me=1 to never count that browser. */
+/** Counts one view per browser tab session. A visit with ?v= or ?me=1 marks the browser as the owner's: never counted. */
 function initViews() {
   const box = document.getElementById('views');
   if (!box) return;
   const store = (kind, key, val) => { try { const s = window[kind]; if (val === undefined) return s.getItem(key); s.setItem(key, val); } catch (e) { return null; } };
-  if (new URLSearchParams(location.search).has('me')) store('localStorage', 'qa-demo-owner', '1');
+  // Owner's own links carry ?v= (or ?me=1): remember this browser and never count it.
+  const qs = new URLSearchParams(location.search);
+  if (qs.has('me') || qs.has('v')) store('localStorage', 'qa-demo-owner', '1');
   const skip = store('localStorage', 'qa-demo-owner') === '1' || store('sessionStorage', 'qa-demo-viewed') === '1';
   fetch(`${VIEWS_API}/${skip ? 'get' : 'hit'}/${VIEWS_KEY}`, { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
@@ -1431,7 +1433,8 @@ function renderStage(j) {
           }),
           el('button', { type: 'button', className: 'btn btn-ghost', text: 'Back to GO', onclick: () => exitJourney() }),
         ]),
-        el('div', { className: 'note live-note' }, [liveLink('Watch the whole loop in 3D')]),
+        el('div', { className: 'note live-note' }, [liveLink('Watch the whole loop in 3D'),
+          el('a', { className: 'case-link', href: 'case-study/', text: 'Read the case study →' })]),
       );
       break;
     default:

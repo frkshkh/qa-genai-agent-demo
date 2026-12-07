@@ -481,6 +481,39 @@ BEATS.forEach((b, i) => {
 });
 
 /* ------------------------------------------------------------------ */
+/* Layers: extra dimensions on the same scene (sample values)          */
+/* ------------------------------------------------------------------ */
+// Per scene: time into the loop, confidence the release is safe, and open risk.
+const DIMS = {
+  time: {k:'Time', c:'#38bdf8', v:['0:00','0:01','0:01','0:04','0:09','0:11','0:13','0:16','0:19','0:22','0:23','0:25','0:26','0:26'],
+    n:['Ticket arrives','Gap found in 40 s','Agents assigned','Review runs with setup','61 cases drafted','Pairs checked one by one','First review','Fix and re-review','Case #8 starts','Fail recorded','Evidence linked','Waiting for you','Rule proposed','One loop, start to decision']},
+  conf: {k:'Confidence', c:'#34d399', v:[0,18,22,35,52,60,48,84,86,72,80,90,93,93],
+    n:['Nothing tested yet','A gap lowers trust','','Two bugs known','Coverage drafted','No lost checks','Held: backend shallow','Every area ≥ 70','Running on staging','A real fail, caught','Cause is proven','Person confirms','Next run starts smarter','Ready to decide']},
+  risk: {k:'Open risk', c:'#fb7185', v:[0,40,40,75,70,65,70,45,45,80,60,30,25,25],
+    n:['Unknown','1 partial rule','','+2 bugs from review','Each bug has a test','','Weak area found','Weak area fixed','','Toast lies, total wrong','Thread to the AC','Defect filed by you','Fewer repeats','Known and owned']}
+};
+const dimOn = new Set((() => { try { return JSON.parse(localStorage.getItem('qa-live-dims') || '[]'); } catch (e) { return []; } })());
+const dimHud = $('dimHud');
+function paintDims(i) {
+  if (i <= 0) { dimHud.replaceChildren(); return; } // the title screen stays clean
+  dimHud.replaceChildren(...[...dimOn].filter(k => DIMS[k]).map(k => {
+    const D = DIMS[k], raw = D.v[i], pct = k === 'time' ? (i / (BEATS.length - 1)) * 100 : raw;
+    const d = document.createElement('div'); d.className = 'd'; d.style.setProperty('--dc', D.c);
+    const val = k === 'time' ? `T+${raw}` : `${raw}%`;
+    d.innerHTML = `<div class="k">${D.k}</div><div class="v">${val}</div><div class="bar"><i style="width:${pct}%"></i></div>` + (D.n[i] ? `<span class="n">${D.n[i]}</span>` : '');
+    return d;
+  }));
+}
+$('dims').addEventListener('click', e => {
+  const b = e.target.closest('[data-dim]'); if (!b) return;
+  const k = b.dataset.dim; dimOn.has(k) ? dimOn.delete(k) : dimOn.add(k);
+  b.setAttribute('aria-pressed', String(dimOn.has(k)));
+  try { localStorage.setItem('qa-live-dims', JSON.stringify([...dimOn])); } catch (err) {}
+  paintDims(Math.max(0, capOn));
+});
+$('dims').querySelectorAll('[data-dim]').forEach(b => b.setAttribute('aria-pressed', String(dimOn.has(b.dataset.dim))));
+
+/* ------------------------------------------------------------------ */
 /* Scroll → scene position                                             */
 /* ------------------------------------------------------------------ */
 const SEG = .9; // viewport heights per scene
@@ -543,9 +576,9 @@ function focusAgent(i) {
   stopAuto(); focus = i; const a = AGENTS[i], card = $('agentCard');
   card.style.setProperty('--c', a.c);
   $('acK').textContent = a.area + ' region'; $('acH').textContent = a.name; $('acP').textContent = a.d; $('acS').textContent = 'Now: ' + a.s + ' (sample)';
-  card.classList.add('on');
+  card.classList.add('on'); document.body.classList.add('agent-open');
 }
-function unfocus() { focus = -1; $('agentCard').classList.remove('on'); }
+function unfocus() { focus = -1; $('agentCard').classList.remove('on'); document.body.classList.remove('agent-open'); }
 $('agentClose').addEventListener('click', unfocus);
 addEventListener('keydown', e => { if (e.key === 'Escape') unfocus(); });
 
@@ -729,6 +762,7 @@ function frame(now) {
     [...caps.children].forEach((d, k) => { d.classList.toggle('on', k === cap); d.setAttribute('aria-hidden', k === cap ? 'false' : 'true'); d.querySelectorAll('a,button').forEach((n) => { n.tabIndex = k === cap ? 0 : -1; }); });
     [...rail.children].forEach((b, k) => b.classList.toggle('on', k === cap));
     $('hint').style.opacity = cap === 0 ? 1 : 0;
+    paintDims(cap);
   }
   $('prog').style.width = (s / (BEATS.length - 1) * 100) + '%';
 

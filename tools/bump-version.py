@@ -8,7 +8,7 @@ Run after any change, before committing:  python3 tools/bump-version.py
 import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FILES = ['index.html', 'autopilot.html', 'live/index.html', 'README.md']
+FILES = ['index.html', 'autopilot.html', 'live/index.html', 'case-study/index.html', 'README.md']
 
 vf = ROOT / 'version.json'
 v = json.loads(vf.read_text())['v'] + 1 if vf.exists() else 1

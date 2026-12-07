@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-  <meta name="build" content="53" />
+  <meta name="build" content="54" />
   <meta http-equiv="Cache-Control" content="no-cache" />
   <script>
     /* Fresh page on every visit: if a newer build is published, reload once at that build. */
@@ -12,8 +12,8 @@
         .then(function (r) { return r.json(); })
         .then(function (j) {
           var v = String(j.v), u = new URL(location.href);
-          if (v === b || u.searchParams.get('v') === v) return;
-          u.searchParams.set('v', v);
+          if (v === b || u.searchParams.get('b') === v) return;
+          u.searchParams.set('b', v);
           location.replace(u.href);
         })
         .catch(function () {});
@@ -26,11 +26,16 @@
 <meta property="og:title" content="QA GenAI Agent · Live" />
 <meta property="og:description" content="Fly through an AI QA loop in 3D. One ticket, six agents, one bug caught before release. Sample data." />
 <meta property="og:url" content="https://frkshkh.github.io/qa-genai-agent-demo/live/" />
-<meta property="og:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share.png?v=53" />
+<meta property="og:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share-live.jpg?v=54" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="QA GenAI Agent Live: fly through an AI QA loop in 3D. Sample data." />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share-live.jpg?v=54" />
 <meta name="robots" content="noindex,nofollow" />
 <meta name="theme-color" content="#03060d" />
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=53" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=54" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -109,6 +114,21 @@ button{font:inherit;color:inherit}
 .rail button.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 12px var(--accent);height:22px}
 .rail button span{position:absolute;right:20px;top:50%;transform:translateY(-50%);font:500 11px var(--mono);color:var(--muted);white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}
 .rail button:hover span,.rail button.on span{opacity:1}
+.dims{display:flex;align-items:center;gap:4px;padding:3px;border-radius:99px;border:1px solid rgba(186,210,240,.2);background:rgba(8,14,28,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dims-l{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 6px 0 8px}
+.dims button{font:600 12.5px var(--font);color:var(--muted);background:none;border:0;border-radius:99px;padding:6px 11px;cursor:pointer;transition:background .2s,color .2s}
+.dims button:hover{color:var(--text)}
+.dims button[aria-pressed="true"]{color:#04121f;background:var(--dc,var(--accent));box-shadow:0 0 16px -4px var(--dc,var(--accent))}
+.dims button[data-dim="time"]{--dc:#38bdf8}.dims button[data-dim="conf"]{--dc:#34d399}.dims button[data-dim="risk"]{--dc:#fb7185}
+.dimhud{position:absolute;z-index:7;left:clamp(20px,5vw,80px);bottom:28px;display:flex;gap:10px;pointer-events:none}
+.dimhud .d{min-width:150px;padding:10px 13px;border-radius:14px;background:linear-gradient(180deg,rgba(15,25,45,.78),rgba(6,10,20,.85));border:1px solid rgba(186,210,240,.16);box-shadow:inset 3px 0 0 var(--dc);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:dimIn .35s ease both}
+.dimhud .k{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dc)}
+.dimhud .v{font:700 19px var(--font);margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.dimhud .n{font-size:12px;color:var(--muted);display:block;margin-top:5px;max-width:22ch}
+.dimhud .bar{height:4px;border-radius:9px;background:rgba(186,210,240,.14);overflow:hidden}
+.dimhud .bar i{display:block;height:100%;background:var(--dc);box-shadow:0 0 10px var(--dc);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+body.agent-open .dimhud{opacity:0}
+@keyframes dimIn{from{opacity:0;transform:translateY(8px)}}
 .prog{position:absolute;z-index:8;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--teal),var(--accent),var(--violet));box-shadow:0 0 12px var(--accent)}
 .scroll-hint{position:absolute;z-index:6;left:50%;bottom:24px;transform:translateX(-50%);font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);text-align:center;transition:opacity .4s}
 .scroll-hint i{display:block;width:1px;height:30px;margin:8px auto 0;background:linear-gradient(var(--accent),transparent);animation:drip 1.8s infinite}
@@ -134,6 +154,10 @@ button{font:inherit;color:inherit}
   .top{padding:12px 14px}.top .pill{display:none}
   .lbl{font-size:11px;padding:4px 9px}.lbl.ag{font-size:11.5px}.lbl.ag .hint{display:none}
   .agent-card{bottom:auto;top:66px;right:14px}
+  .top{gap:8px}.top .brand span{display:none}.top .btn{white-space:nowrap;padding:8px 12px}
+  .dimhud .k{letter-spacing:.06em;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dims-l{display:none}.dims button{padding:5px 8px;font-size:11.5px}
+  .dimhud{left:14px;right:34px;bottom:auto;top:62px;gap:6px}.dimhud .d{min-width:0;flex:1;padding:7px 9px}.dimhud .v{font-size:15px;margin:1px 0 4px}.dimhud .n{display:none}
 }
 
 /* After the film */
@@ -148,17 +172,20 @@ button{font:inherit;color:inherit}
 .tile span{color:var(--muted);font-size:14.5px}
 .after .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 footer{padding:28px 22px 44px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;background:#081022}
-@media (prefers-reduced-motion:reduce){.cap,.cap .ln,.lbl,.agent-card{transition:none!important}.scroll-hint i,.loader .ring,.agent-card .st i{animation:none}}
+@media (prefers-reduced-motion:reduce){.dimhud .d{animation:none}.dimhud .bar i{transition:none}.cap,.cap .ln,.lbl,.agent-card{transition:none!important}.scroll-hint i,.loader .ring,.agent-card .st i{animation:none}}
 </style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin />
 </head>
 <body>
 <div class="prog" id="prog"></div>
+<main id="main">
 <div id="film">
   <div class="stage" id="stage">
     <canvas id="gl" aria-hidden="true"></canvas>
@@ -172,9 +199,16 @@ footer{padding:28px 22px 44px;color:var(--dim);font-size:14px;display:flex;flex-
       </a>
       <span class="pill">Live · fictional store · sample data</span>
       <span class="sp"></span>
+      <div class="dims" id="dims" role="group" aria-label="Extra layers">
+        <span class="dims-l">Layers</span>
+        <button type="button" data-dim="time" aria-pressed="false">Time</button>
+        <button type="button" data-dim="conf" aria-pressed="false">Confidence</button>
+        <button type="button" data-dim="risk" aria-pressed="false">Risk</button>
+      </div>
       <button class="btn" id="playBtn" type="button">▶ Play</button>
     </header>
     <div id="caps"></div>
+    <div class="dimhud" id="dimHud" aria-live="polite"></div>
     <nav class="rail" id="rail" aria-label="Chapters"></nav>
     <div class="scroll-hint" id="hint">Scroll to fly in<i></i></div>
     <aside class="agent-card" id="agentCard" aria-live="polite">
@@ -205,8 +239,10 @@ footer{padding:28px 22px 44px;color:var(--dim);font-size:14px;display:flex;flex-
   <div class="row">
     <a class="btn primary" href="../?s=47">Open the guided demo →</a>
     <a class="btn" href="#" id="again">↺ Fly again</a>
+    <a class="btn" href="../case-study/">Read the case study</a>
   </div>
 </section>
+</main>
 <footer>
   <span>Author <a href="https://www.linkedin.com/in/farukh-shiekh-genaiqa" target="_blank" rel="noopener noreferrer">Farukh Shiekh</a></span>
   <span>Fictional storefront · sample data only · not a real ticket</span>
@@ -216,6 +252,6 @@ footer{padding:28px 22px 44px;color:var(--dim);font-size:14px;display:flex;flex-
   // If the 3D module cannot start (no WebGL, CDN blocked), offer the guided demo instead.
   setTimeout(function () { if (!window.__liveOk) { document.getElementById('fallback').classList.add('on'); document.getElementById('loader').classList.add('done'); } }, 12000);
 </script>
-<script type="module" src="app.js?v=53"></script>
+<script type="module" src="app.js?v=54"></script>
 </body>
 </html>
