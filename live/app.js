@@ -555,23 +555,31 @@ function startAuto() {
   };
   auto = requestAnimationFrame(step);
 }
-function stopAuto() { if (auto) cancelAnimationFrame(auto); auto = null; $('playBtn').textContent = '▶ Play'; }
+function stopAuto() { if (auto) cancelAnimationFrame(auto); auto = null; rest = Math.round(sFromScroll()); snapTo = -1; $('playBtn').textContent = '▶ Play'; }
 $('playBtn').addEventListener('click', () => auto ? stopAuto() : startAuto());
 caps.addEventListener('click', e => { if (e.target.closest('[data-play]')) startAuto(); if (e.target.closest('[data-again]')) { stopAuto(); goTo(0); } });
 $('again').addEventListener('click', e => { e.preventDefault(); stopAuto(); goTo(0); });
 $('home').addEventListener('click', e => { e.preventDefault(); stopAuto(); goTo(0); });
 ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, e => { if (auto && !(e.target.closest && e.target.closest('#playBtn,[data-play]'))) stopAuto(); }, {passive:true}));
 
-// When scrolling stops between two scenes, settle on the nearest one,
-// so a shape is never left half-formed on screen.
-let snapT = 0, touching = false;
+// When scrolling stops between two scenes, settle on a scene so a shape is never left
+// half-formed. One gesture moves one scene in its direction; a long scroll or a drag
+// of the scrollbar settles on the nearest scene instead.
+let snapT = 0, touching = false, rest = null, snapTo = -1;
 function queueSnap() {
   clearTimeout(snapT);
   snapT = setTimeout(() => {
+    const s = sFromScroll(), last = BEATS.length - 1;
+    if (rest === null) rest = Math.round(s);
     if (auto || touching || focus >= 0) return;
-    const s = sFromScroll(), near = Math.round(s);
-    if (s <= 0 || s >= BEATS.length - 1 || Math.abs(s - near) < .02) return;
-    goTo(near);
+    if (snapTo >= 0 && Math.abs(s - snapTo) < .03) { rest = snapTo; snapTo = -1; return; } // our glide ended
+    const from = snapTo >= 0 ? snapTo : rest; snapTo = -1;
+    if (s <= 0 || s >= last) { rest = Math.round(s); return; } // before the film or in the after-section
+    const d = s - from;
+    let to = Math.abs(d) < .04 ? from : Math.abs(d) < 1.6 ? from + Math.sign(d) : Math.round(s);
+    to = clamp(to, 0, last);
+    if (Math.abs(s - to) < .005) { rest = to; return; }
+    snapTo = to; goTo(to, Math.abs(s - to) < .08); // tiny gaps jump, so a smooth scroll is not skipped
   }, 240);
 }
 addEventListener('scroll', () => { if (!auto) queueSnap(); }, {passive:true});

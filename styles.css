@@ -1574,3 +1574,71 @@ body.mode-journey .landing-brain, body.launching .landing-brain { display: none;
   .fx-toast { display: none; }
   .cua-steps li.fail-row.fx-fail { box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.5); }
 }
+
+/* ===== v51: step screens in the 3D page's look (visual only, scoped to the autopilot card) ===== */
+.journey.panel {
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(56, 189, 248, 0.10), transparent 55%),
+    radial-gradient(90% 60% at 0% 100%, rgba(167, 139, 250, 0.08), transparent 55%),
+    linear-gradient(rgba(148, 197, 255, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(148, 197, 255, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+    #0f1828;
+  background-attachment: local;
+}
+/* Glass tiles */
+.journey .stage-inner :is(.ticket-box, .mr-card, .meta-cell, .case-row, .evidence-list li, .metric, .advisory-list li,
+  .intent-box, .mcp-thread li, .checklist li, .cua-steps li, .ai-verdict, .learn-box, .opcost-hero, .opcost-list li,
+  .summary-grid > div, .cx-agents li, .cx-tasks li, .cx-cards > div, .stat) {
+  background: linear-gradient(180deg, rgba(36, 54, 84, 0.62), rgba(16, 26, 44, 0.62));
+  border-color: rgba(148, 197, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 26px -18px rgba(0, 0, 0, 0.9);
+}
+/* Status edge: a thin glowing bar on the left, no layout change */
+.journey .stage-inner :is(.meta-cell.tone-warn, .metric.tone-ok) { box-shadow: inset 3px 0 0 var(--warn), inset 0 1px 0 rgba(255,255,255,.05); border-color: rgba(251, 191, 36, 0.35); }
+.journey .stage-inner :is(.meta-cell.tone-pass, .metric.tone-good, .ai-verdict.pass) { box-shadow: inset 3px 0 0 var(--pass), inset 0 1px 0 rgba(255,255,255,.05); border-color: rgba(52, 211, 153, 0.35); }
+.journey .stage-inner :is(.meta-cell.tone-cr) { box-shadow: inset 3px 0 0 var(--accent), inset 0 1px 0 rgba(255,255,255,.05); border-color: rgba(56, 189, 248, 0.35); }
+.journey .stage-inner :is(.metric.tone-bad, .ai-verdict.fail, .cua-steps li.fail-row) { box-shadow: inset 3px 0 0 var(--fail), 0 0 24px -12px rgba(251, 113, 133, 0.7); border-color: rgba(251, 113, 133, 0.45); }
+.journey .stage-inner .evidence-list li { box-shadow: inset 3px 0 0 var(--accent2), inset 0 1px 0 rgba(255,255,255,.05); }
+.journey .stage-inner .mcp-thread li { box-shadow: inset 3px 0 0 #a78bfa, inset 0 1px 0 rgba(255,255,255,.05); }
+.journey .stage-inner .advisory-list li { box-shadow: inset 3px 0 0 var(--accent), inset 0 1px 0 rgba(255,255,255,.05); }
+/* Hero boxes: gradient border and glow */
+.journey .stage-inner :is(.ticket-box, .intent-box, .learn-box, .opcost-hero) {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, rgba(30, 48, 78, 0.92), rgba(14, 23, 40, 0.92)) padding-box,
+    linear-gradient(120deg, var(--accent2), var(--accent) 50%, #a78bfa) border-box;
+  box-shadow: 0 0 34px -14px rgba(56, 189, 248, 0.55);
+}
+.journey .stage-inner .bug-card {
+  background:
+    repeating-linear-gradient(135deg, rgba(251, 146, 60, 0.05) 0 10px, transparent 10px 20px),
+    linear-gradient(180deg, rgba(64, 38, 24, 0.7), rgba(30, 20, 18, 0.7));
+  border-color: rgba(251, 146, 60, 0.55);
+  box-shadow: 0 0 34px -12px rgba(251, 146, 60, 0.55), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.journey .stage-inner .result-banner {
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0.16), rgba(56, 189, 248, 0.10) 60%, rgba(167, 139, 250, 0.10));
+  border-color: rgba(45, 212, 191, 0.4);
+  box-shadow: 0 0 26px -12px rgba(45, 212, 191, 0.7);
+}
+/* Labels and numbers */
+.journey .stage-inner :is(.meta-cell .l, .summary-grid .l) { font-family: var(--mono); letter-spacing: 0.08em; font-size: 0.64rem; color: #8fb3d9; }
+.journey .stage-inner .ticket-key { text-shadow: 0 0 12px rgba(56, 189, 248, 0.6); }
+.journey .stage-inner :is(.metric strong, .summary-grid .v, .stat strong) {
+  background: linear-gradient(135deg, #fff 20%, var(--accent2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.journey .stage-inner .metric.tone-bad strong { background: linear-gradient(135deg, #fff 10%, var(--fail)); -webkit-background-clip: text; background-clip: text; }
+.journey .stage-inner .pill { box-shadow: 0 0 14px -6px currentColor; }
+.journey .stage-inner .bar { background: rgba(148, 197, 255, 0.1); }
+.journey .stage-inner .bar > i { box-shadow: 0 0 10px -2px rgba(45, 212, 191, 0.9); }
+.journey .stage-inner .case-row .n { text-shadow: 0 0 10px rgba(56, 189, 248, 0.6); }
+/* Every block that lights up gets a short flash as it arrives. Low specificity, so the key moments still win. */
+:where(.journey .stage-inner .on) { animation: blockIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes blockIn {
+  from { transform: translateY(6px); filter: brightness(1.7) saturate(1.3); }
+  to { transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.journey .stage-inner .on) { animation: none; }
+}

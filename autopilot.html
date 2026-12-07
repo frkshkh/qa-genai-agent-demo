@@ -2,6 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="build" content="52" />
+  <meta http-equiv="Cache-Control" content="no-cache" />
+  <script>
+    /* Fresh page on every visit: if a newer build is published, reload once at that build. */
+    (function () {
+      var b = document.querySelector('meta[name="build"]').content;
+      fetch('version.json?ts=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var v = String(j.v), u = new URL(location.href);
+          if (v === b || u.searchParams.get('v') === v) return;
+          u.searchParams.set('v', v);
+          location.replace(u.href);
+        })
+        .catch(function () {});
+    })();
+  </script>
   <meta http-equiv="refresh" content="0; url=./#go" />
   <link rel="canonical" href="./" />
   <title>Autopilot · QA GenAI Agent</title>
