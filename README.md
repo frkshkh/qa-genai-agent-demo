@@ -4,7 +4,9 @@ One page (`index.html`): **GO** runs a 22-step autopilot, **scroll** opens the p
 
 `autopilot.html` redirects to `/#go`.
 
-Fictional Northwind Story, sample data only · https://frkshkh.github.io/qa-genai-agent-demo/?v=47
+`live/` is a separate 3D version (WebGL, Three.js from jsDelivr): a scroll-driven flight through the same story. It is linked from the landing screen.
+
+Fictional Northwind Story, sample data only · https://frkshkh.github.io/qa-genai-agent-demo/?v=48
 
 Run locally (opening the file directly will not load the data):
 

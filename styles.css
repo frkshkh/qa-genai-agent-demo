@@ -647,6 +647,24 @@ body.launching .layer-go .landing {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
 }
+.live-link {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  margin: 0.9rem auto 0; padding: 0.42rem 0.9rem 0.42rem 0.45rem;
+  border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+  color: var(--text); text-decoration: none;
+  background: linear-gradient(var(--bg1), var(--bg1)) padding-box,
+              linear-gradient(90deg, var(--accent2), var(--accent), #a78bfa) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 0 22px -8px rgba(56, 189, 248, 0.7);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.live-link:hover { transform: translateY(-1px); box-shadow: 0 0 28px -6px rgba(167, 139, 250, 0.8); }
+.live-new {
+  font: 600 0.66rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.18rem 0.5rem; border-radius: 999px; color: #04121f;
+  background: linear-gradient(90deg, var(--accent2), var(--accent));
+}
+@media (max-height: 560px) { .live-link { margin-top: 0.55rem; padding-block: 0.3rem; font-size: 0.8rem; } }
 .hint { margin: 1rem 0 0; color: var(--muted); font-size: 0.84rem; max-width: 40ch; margin-inline: auto; }
 
 .go-btn {
