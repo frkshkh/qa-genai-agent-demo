@@ -1,0 +1,1720 @@
+{
+  "product": {
+    "name": "QA GenAI Agent",
+    "tagline": "QA: AI cases, agent execution, proven coverage.",
+    "disclaimer": "Fictional storefront · sample data only · not a real ticket",
+    "author": "Farukh Shiekh",
+    "authorUrl": "https://www.linkedin.com/in/farukh-shiekh-genaiqa"
+  },
+  "landing": {
+    "greeting": "Hi agent,",
+    "prompt": "test my Story",
+    "placeholder": "SHOP-2048 · Express gift wrap on cart (Northwind)",
+    "cta": "GO",
+    "hint": "24-step autopilot · Hybrid QA Agent · Claude connector · BVA"
+  },
+  "scenes": [
+    {
+      "id": "hero",
+      "kicker": "Product tour",
+      "title": "QA that runs the store — not a doc dump.",
+      "body": "Story → code review → cases → gate → Describe / Test Set / Hybrid / Investigation → BVA → perf QA → evidence → Jira panel.",
+      "stats": [
+        {
+          "v": "LIVE",
+          "l": "toast says added · total is wrong"
+        },
+        {
+          "v": "47",
+          "l": "cases · 118/118 proven"
+        },
+        {
+          "v": "8",
+          "l": "quality gate scores"
+        },
+        {
+          "v": "$0",
+          "l": "BVA · no model"
+        }
+      ]
+    },
+    {
+      "id": "pain",
+      "kicker": "The gap",
+      "title": "Spreadsheets don’t click Buy.",
+      "body": "GenAI alone invents data. TMS never reads the diff. One bot can’t batch, explore, and script PDP. Nobody knows what the run cost.",
+      "cards": [
+        {
+          "bad": true,
+          "h": "Paste from chat",
+          "p": "Invents a $10 fee. The Story says $8."
+        },
+        {
+          "bad": true,
+          "h": "Manual-only TMS",
+          "p": "Never reads the diff. A success toast on a 500 slips through."
+        },
+        {
+          "bad": true,
+          "h": "One CUA mode",
+          "p": "Nobody scripts “refresh mid-save”, so nobody tests it."
+        },
+        {
+          "bad": true,
+          "h": "Lighthouse PDF",
+          "p": "Scores 58. Still no ship or hold."
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "kicker": "Our answer",
+      "title": "AI + CUA on one rail.",
+      "body": "Code review feeds the cases. The gate proves coverage. CUA (a browser agent that tests like a user) runs three ways. Hybrid covers written steps, plus a BVA script for product page options. Learning feeds the next prompt. Cost on every AI call.",
+      "steps": [
+        {
+          "n": "01",
+          "h": "Ingest",
+          "p": "Story + designs + merge request review"
+        },
+        {
+          "n": "02",
+          "h": "AI suite",
+          "p": "Ledger · dedupe · QC · gate"
+        },
+        {
+          "n": "03",
+          "h": "Claude",
+          "p": "Same run from chat · /status · /cases · /save"
+        },
+        {
+          "n": "04",
+          "h": "CUA",
+          "p": "Describe · Test Set · Hybrid · Investigation"
+        },
+        {
+          "n": "05",
+          "h": "BVA",
+          "p": "Product page script · zero tokens"
+        },
+        {
+          "n": "06",
+          "h": "Close",
+          "p": "Perf · evidence · defect · cost"
+        }
+      ]
+    },
+    {
+      "id": "cr",
+      "kicker": "Review first",
+      "title": "Two bugs found before any test runs.",
+      "body": "Runs alongside setup. Three merge requests, shared files reviewed once. Each HIGH/MEDIUM bug becomes an F item the suite must prove.",
+      "mrs": [
+        {
+          "label": "Storefront",
+          "iid": "!1042",
+          "verdict": "Needs decision",
+          "bugs": [
+            {
+              "sev": "HIGH",
+              "rule": "ERR-FETCH",
+              "f": "F1",
+              "t": "Wrap API reply is never checked: on a 500 the success toast still shows. The shopper thinks wrap was added."
+            },
+            {
+              "sev": "MEDIUM",
+              "f": "F2",
+              "t": "Wrap chip shows on Canada cards. The Story says US + EU only."
+            }
+          ]
+        },
+        {
+          "label": "EU fork",
+          "iid": "!1048",
+          "verdict": "Needs decision",
+          "bugs": [
+            {
+              "sev": "MEDIUM",
+              "f": "F2",
+              "t": "Same slip copied into the EU fork: no store check, so Canada sees the chip."
+            }
+          ]
+        },
+        {
+          "label": "Checkout theme",
+          "iid": "!1051",
+          "verdict": "Clean",
+          "bugs": []
+        }
+      ]
+    },
+    {
+      "id": "generate",
+      "kicker": "Generate",
+      "title": "Ticket before code. Every row proven.",
+      "body": "Full coverage fills gaps. Review bugs become checklist items. Validated learnings ride the prompt — so the next run is smarter.",
+      "ticket": {
+        "key": "SHOP-2048",
+        "summary": "Express gift wrap on cart and checkout (US + EU stores)",
+        "ac": [
+          "Cart shows Add gift wrap with live ribbon color preview",
+          "Toggle updates line price (+$8.00) and order subtotal immediately",
+          "Checkout summary shows wrap icon per eligible line",
+          "Guest bag keeps wrap after customer signs in",
+          "Canada catalog and checkout unchanged"
+        ]
+      },
+      "pills": [
+        "Full coverage",
+        "Dedupe",
+        "Suite QC",
+        "47 cases",
+        "96/100 gate"
+      ]
+    },
+    {
+      "id": "dedupe",
+      "kicker": "Dedupe",
+      "title": "61 → 47. Look-alikes stay.",
+      "body": "Semantic dedupe groups repeats, then pairwise verify — merge mode folds into the keeper; coverage guard undoes if proof breaks.",
+      "before": 61,
+      "after": 47,
+      "highlights": [
+        "Before vs after refresh: both kept",
+        "9 merge groups · 14 cases folded in",
+        "2 look-alike pairs kept",
+        "0 coverage undos"
+      ]
+    },
+    {
+      "id": "qc",
+      "kicker": "Suite QC",
+      "title": "QC before the quality gate.",
+      "body": "Step linter, Fix with AI, baseline compare vs saved set. Then the eight-score quality gate.",
+      "highlights": [
+        "Invented $10 fee flagged (Story: $8)",
+        "QC fixes applied to a copy",
+        "Baseline NEW/UPDATE",
+        "CUA export gate OK"
+      ]
+    },
+    {
+      "id": "gate",
+      "kicker": "Prove",
+      "title": "A 92 average still failed.",
+      "body": "One score was 60: it checked the success toast, never what the server saved. Held at 76. Fixed, re-reviewed: 96.",
+      "overall": 96,
+      "passed": true,
+      "scores": [
+        {
+          "l": "AC coverage",
+          "s": 98
+        },
+        {
+          "l": "Functional depth",
+          "s": 97
+        },
+        {
+          "l": "Backend depth",
+          "s": 95
+        },
+        {
+          "l": "No duplicates",
+          "s": 98
+        },
+        {
+          "l": "Atomicity",
+          "s": 97
+        },
+        {
+          "l": "Risk thinking",
+          "s": 96
+        },
+        {
+          "l": "Precision",
+          "s": 97
+        },
+        {
+          "l": "Executability",
+          "s": 98
+        }
+      ],
+      "dedupe": "61 → 47 · 9 merge groups · coverage guard kept every item",
+      "house": [
+        "Live deploy",
+        "Escape + focus",
+        "Scope leak",
+        "Phone fit"
+      ]
+    },
+    {
+      "id": "mcp-claude",
+      "kicker": "Claude connector",
+      "title": "Run QA by chatting with Claude.",
+      "body": "Hosted MCP connector, not a separate bot. Slash commands run as your own user with your permissions. Works in claude.ai (OAuth) or Claude Code (personal token).",
+      "whoami": "QA engineer (sample) · your permissions",
+      "thread": [
+        {
+          "who": "you",
+          "text": "/review-mr <link to !1042>"
+        },
+        {
+          "who": "agent",
+          "text": "HIGH F1 · wrap API 500, UI still says success"
+        },
+        {
+          "who": "you",
+          "text": "/cua-run-cases sandbox TS-SHOP-2048"
+        },
+        {
+          "who": "agent",
+          "text": "6 cases · est. $1.93 · run them?"
+        },
+        {
+          "who": "you",
+          "text": "yes"
+        },
+        {
+          "who": "agent",
+          "text": "5 pass · 1 FAIL (F1) · report ready"
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "/generate <ticket>",
+          "p": "AI-first suite · dedupe · QC · gate"
+        },
+        {
+          "cmd": "/review-mr <link>",
+          "p": "Merge request review · bugs to test"
+        },
+        {
+          "cmd": "/cua-run-cases",
+          "p": "Cost first · runs after your yes"
+        },
+        {
+          "cmd": "/save [set]",
+          "p": "Baseline dedupe · skip duplicates in set"
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "kicker": "CUA + BVA",
+      "title": "One Story. Four ways to test it.",
+      "body": "Manual QA Agent (Describe + Test Set), Exploratory QA Agent (approved Investigation charter), and a BVA script for the product page.",
+      "panels": [
+        {
+          "tag": "Describe",
+          "h": "Manual · plain English",
+          "lines": [
+            "“Save wrap, refresh, turn off”",
+            "Does the $8 leave the total?",
+            "$0.36 · 6 steps"
+          ]
+        },
+        {
+          "tag": "Test Set",
+          "h": "TS-SHOP-2048",
+          "lines": [
+            "Toast says “added”",
+            "Total stays wrong: FAIL (F1)",
+            "Recording + DOM check"
+          ]
+        },
+        {
+          "tag": "Investigation",
+          "h": "Exploratory · charter",
+          "lines": [
+            "Tests what nobody scripted",
+            "Refresh mid-save: fee stays, wrap off",
+            "Approver signs the risks first"
+          ]
+        },
+        {
+          "tag": "BVA script",
+          "h": "Northwind trail boot PDP",
+          "lines": [
+            "Page says Midnight, cart says Navy",
+            "M1–M5 option checks",
+            "$0 · ~48 s · no model"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "kicker": "Hybrid QA Agent",
+      "title": "Type the steps. It picks the proof.",
+      "body": "Write steps or plain English. Each case tries the cheapest proof first, and the report shows what settled it.",
+      "ladder": [
+        {
+          "n": "1",
+          "h": "Start check",
+          "p": "Can’t be judged here? Blocked, no browser."
+        },
+        {
+          "n": "2",
+          "h": "Quick checks",
+          "p": "Optional. One-page reads, Add to Bag timing."
+        },
+        {
+          "n": "3",
+          "h": "Script",
+          "p": "Writes a Playwright test from your steps."
+        },
+        {
+          "n": "4",
+          "h": "Browser agent",
+          "p": "Takes over when a script can’t prove it."
+        }
+      ],
+      "rows": [
+        {
+          "case": "Home → pick a boot → Add to Bag → checkout",
+          "why": "Plain English in, test script written for you",
+          "route": "Script",
+          "v": "PASS",
+          "cost": "$0.001"
+        },
+        {
+          "case": "Planted-bug test: price must be $142.00",
+          "why": "Test copy shows $214.00 on purpose. Caught",
+          "route": "Probe → Script → Agent",
+          "v": "FAIL",
+          "cost": "$0.38"
+        },
+        {
+          "case": "Add to Bag responds within 2 s",
+          "why": "3 guest runs: 1.4 · 1.1 · 1.2 s. Timed without AI",
+          "route": "Timing check",
+          "v": "PASS",
+          "cost": "$0.001"
+        },
+        {
+          "case": "Wrap API rejects a negative fee",
+          "why": "API test, not a browser test",
+          "route": "Blocked at start",
+          "v": "BLOCKED",
+          "cost": "$0"
+        }
+      ],
+      "note": "A script passes only if it asserts every expected result. Test sign-ins, orders, payments and phone runs go to the agent."
+    },
+    {
+      "id": "platform",
+      "kicker": "QA depth",
+      "title": "Around the run — still QA.",
+      "body": "Requirements vs code before cases. Learning from tester corrections. Perf as a test gate. Cost per QA AI step.",
+      "grid": [
+        {
+          "h": "Understand First",
+          "p": "Ticket vs MR diff · covered / gap before generate"
+        },
+        {
+          "h": "Learning Engine",
+          "p": "Case edits & wrong CUA verdicts → rules on test prompts"
+        },
+        {
+          "h": "Learning analyse",
+          "p": "Model groups corrections → validated rules on prompts"
+        },
+        {
+          "h": "Investigation charter",
+          "p": "Draft risks · approve · per-risk evidence · no auto-file"
+        },
+        {
+          "h": "PageSpeed QA",
+          "p": "Lab run + AI pass/fail on page performance"
+        },
+        {
+          "h": "Jira panel",
+          "p": "Cases and results per environment, inside the ticket"
+        },
+        {
+          "h": "Jira rules",
+          "p": "New tickets picked, run, drafted · budget per ticket · release gate"
+        },
+        {
+          "h": "QA run cost",
+          "p": "$ on generate · review · CUA · gate"
+        },
+        {
+          "h": "Claude MCP",
+          "p": "/generate · /cases · /save — your RBAC, not shared keys"
+        },
+        {
+          "h": "Semantic dedupe",
+          "p": "Group → pairwise verify → merge steps into keeper"
+        },
+        {
+          "h": "Suite QC",
+          "p": "Linter · Fix with AI · baseline NEW/UPDATE · export gate"
+        },
+        {
+          "h": "Cortex",
+          "p": "Admin view: which of six QA agents is working"
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "kicker": "Run it",
+      "title": "Hit GO. Watch it run.",
+      "body": "Fictional Story, same QA flow as the real tool: author, prove, execute, file.",
+      "cta": "Launch Autopilot →"
+    }
+  ],
+  "journey": [
+    {
+      "id": "cortex-intro",
+      "phase": "01 · Agents",
+      "title": "Meet the six agents.",
+      "voice": "One QA tool, six agents. Meet each one, then follow a ticket from its first gap to its final cost.",
+      "duration": 4000,
+      "ui": "cortex",
+      "agents": [
+        {
+          "id": "generate",
+          "lobe": "frontal",
+          "role": "plan",
+          "state": "intro",
+          "note": "Drafts test cases from the ticket and code",
+          "x": 78,
+          "y": 78
+        },
+        {
+          "id": "code-review",
+          "lobe": "parietal",
+          "role": "rules",
+          "state": "intro",
+          "note": "Reads merge requests for bugs",
+          "x": 205,
+          "y": 40
+        },
+        {
+          "id": "knowledge",
+          "lobe": "temporal",
+          "role": "memory",
+          "state": "intro",
+          "note": "Answers from the product knowledge base",
+          "x": 135,
+          "y": 132
+        },
+        {
+          "id": "cua",
+          "lobe": "occipital",
+          "role": "vision",
+          "state": "intro",
+          "note": "Runs tests in a real browser",
+          "x": 295,
+          "y": 84
+        },
+        {
+          "id": "mcp",
+          "lobe": "cerebellum",
+          "role": "tools",
+          "state": "intro",
+          "note": "Brings the tool into Claude chat",
+          "x": 270,
+          "y": 145
+        },
+        {
+          "id": "learning",
+          "lobe": "insula",
+          "role": "hold",
+          "state": "intro",
+          "note": "Turns tester corrections into rules",
+          "x": 132,
+          "y": 64
+        }
+      ]
+    },
+    {
+      "id": "ingest",
+      "phase": "02 · Ingest",
+      "title": "A gap, before a single test.",
+      "voice": "SHOP-2048 · gift wrap on cart. Before any case is written, Understand First compares the ticket with the code diff and shows what the code only partly covers.",
+      "duration": 4000,
+      "ui": "ticket",
+      "ticket": {
+        "key": "SHOP-2048",
+        "type": "Story · High",
+        "summary": "Express gift wrap on cart and checkout (US + EU stores)",
+        "ac": [
+          "Cart shows Add gift wrap with live ribbon color preview",
+          "Toggle updates line price (+$8.00) and order subtotal immediately",
+          "Checkout summary shows wrap icon per eligible line",
+          "Guest bag keeps wrap after customer signs in",
+          "Canada catalog and checkout unchanged"
+        ],
+        "meta": [
+          {
+            "k": "Understand First",
+            "v": "4 covered · 1 partial: checkout wrap icon"
+          },
+          {
+            "k": "Comments",
+            "v": "9 · EU copy approved"
+          },
+          {
+            "k": "Designs",
+            "v": "3 frames · mobile drawer"
+          },
+          {
+            "k": "Merge requests",
+            "v": "3 · reviewed first, findings feed the cases"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cr",
+      "phase": "03 · Code review",
+      "title": "No test has run. Two bugs already found.",
+      "voice": "Three merge requests are reviewed while setup runs. One is clean. The other two are not, and every bug found here must get its own test.",
+      "duration": 4800,
+      "ui": "cr",
+      "mrs": [
+        {
+          "label": "Storefront !1042",
+          "target": "main",
+          "verdict": "Needs decision",
+          "bugs": [
+            {
+              "sev": "HIGH",
+              "f": "F1",
+              "rule": "ERR-FETCH",
+              "t": "Wrap API reply is never checked: on a 500 the success toast still shows. The shopper thinks wrap was added."
+            },
+            {
+              "sev": "MEDIUM",
+              "f": "F2",
+              "t": "Wrap chip shows on Canada cards. The Story says US + EU only."
+            }
+          ]
+        },
+        {
+          "label": "EU fork !1048",
+          "target": "eu",
+          "verdict": "Needs decision",
+          "bugs": [
+            {
+              "sev": "MEDIUM",
+              "f": "F2",
+              "t": "Same slip copied into the EU fork: no store check, so Canada sees the chip."
+            }
+          ]
+        },
+        {
+          "label": "Checkout !1051",
+          "target": "theme",
+          "verdict": "Clean",
+          "bugs": []
+        }
+      ],
+      "note": "Translations parity OK · no merge conflicts · KB map: these files touch Cart fees and 14 saved cases"
+    },
+    {
+      "id": "generate",
+      "phase": "04 · AI generate",
+      "title": "61 cases drafted from Story + diffs.",
+      "voice": "Cases come from the Story first, then from the diff: the error that still says success, paying while wrap is saving, a guest signing in. The coverage check refuses “probably covered.”",
+      "duration": 5200,
+      "ui": "generate",
+      "progress": [
+        {
+          "t": "Requirement ledger — 16 R + 3 Q from Story",
+          "ok": true
+        },
+        {
+          "t": "KB floor + UI dimension rows (phone, a11y)",
+          "ok": true
+        },
+        {
+          "t": "Learned rule — bag must say guest + contents",
+          "ok": true
+        },
+        {
+          "t": "Parallel draft: Story cases ∥ MR change cases",
+          "ok": true
+        },
+        {
+          "t": "F1/F2 from code review → checklist items",
+          "ok": true
+        },
+        {
+          "t": "Key check repeated on the EU store, phone and a second wrap style",
+          "ok": true
+        },
+        {
+          "t": "Coverage check — 118/118 proven",
+          "ok": true
+        },
+        {
+          "t": "Each case linked to the requirement it proves",
+          "ok": true
+        },
+        {
+          "t": "Draft suite — 61 cases · dedupe + QC next",
+          "ok": true
+        }
+      ],
+      "result": "61 cases drafted · ~$3.90 · dedupe → QC → gate",
+      "casesPreview": [
+        {
+          "n": 8,
+          "p": "High",
+          "s": "API 500 must not toast success (F1)",
+          "badge": "From CR"
+        },
+        {
+          "n": 15,
+          "p": "High",
+          "s": "Pay stays disabled while wrap is saving",
+          "badge": "Race"
+        },
+        {
+          "n": 3,
+          "p": "High",
+          "s": "Guest bag keeps wrap after sign-in",
+          "badge": "Journey"
+        },
+        {
+          "n": 12,
+          "p": "Medium",
+          "s": "Soft navigation mid-checkout keeps wrap",
+          "badge": "House"
+        }
+      ]
+    },
+    {
+      "id": "dedupe",
+      "phase": "05 · Semantic dedupe",
+      "title": "Two cases read alike. Both were needed.",
+      "voice": "61 → 47, checked pair by pair. A case goes only if the one that stays checks the same setup, action and result. A different moment is a different test.",
+      "duration": 4800,
+      "ui": "dedupe",
+      "before": 61,
+      "after": 47,
+      "merges": [
+        {
+          "from": "#6 + #14",
+          "into": "#2",
+          "why": "Same wrap subtotal assert · steps joined"
+        },
+        {
+          "from": "#19",
+          "into": "#8",
+          "why": "F1 API error path — reworded duplicate"
+        },
+        {
+          "from": "#28 + #30",
+          "into": "#12",
+          "why": "Desktop + mobile house case · one setup"
+        },
+        {
+          "from": "#33",
+          "into": "#5",
+          "why": "Guest sign-in wrap merge · same preconditions"
+        },
+        {
+          "from": "#41 + #44",
+          "into": "#9",
+          "why": "CA scope negative · per-store list in one case"
+        }
+      ],
+      "rejected": [
+        {
+          "pair": "#4 / #11",
+          "why": "Same click, same total. One checks before refresh, one after"
+        },
+        {
+          "pair": "#7 / #15",
+          "why": "Same wrap save. One checks the API reply, one the Pay button"
+        }
+      ],
+      "note": "9 merge groups (5 shown) · 14 cases folded in · 2 rejected · 0 coverage-guard undos · copies are listed first, only ticked ones go"
+    },
+    {
+      "id": "qc",
+      "phase": "06 · Suite QC",
+      "title": "QC before the quality gate.",
+      "voice": "Suite QC: step linter, assumptions, Fix with AI on weak cases, baseline compare vs saved set — then the independent quality gate scores the suite.",
+      "duration": 4600,
+      "ui": "qc",
+      "rows": [
+        {
+          "l": "Step linter",
+          "v": "4 unclear-step · 1 no-setup",
+          "tone": "warn"
+        },
+        {
+          "l": "Assumptions",
+          "v": "2 invented values · e.g. $10 fee, Story says $8",
+          "tone": "warn"
+        },
+        {
+          "l": "Empty or filler steps",
+          "v": "2 flagged before the gate",
+          "tone": "warn"
+        },
+        {
+          "l": "QC fixes applied",
+          "v": "#31 bag setup · #35 split actions",
+          "tone": "pass"
+        },
+        {
+          "l": "Baseline dedupe",
+          "v": "12 NEW · 3 UPDATE vs set SHOP-1991",
+          "tone": "cr"
+        },
+        {
+          "l": "CUA readiness",
+          "v": "Export gate OK",
+          "tone": "pass"
+        },
+        {
+          "l": "Obsolete marks",
+          "v": "3 old cases · keep or delete",
+          "tone": "cr"
+        }
+      ],
+      "note": "QC fixes applied to a copy · original kept · gate still runs after"
+    },
+    {
+      "id": "gate",
+      "phase": "07 · Quality gate",
+      "title": "A 92 average. Still held back.",
+      "voice": "First review: seven scores 96 or higher, Backend depth 60. It checked the success toast, never what the server saved. Held at 76. Fixed and reviewed again: 96. Every score needs 70.",
+      "duration": 4600,
+      "ui": "gate",
+      "overall": 96,
+      "passed": true,
+      "passMin": 70,
+      "scores": [
+        {
+          "l": "AC coverage",
+          "s": 98,
+          "note": "Every R + F proven"
+        },
+        {
+          "l": "Functional depth",
+          "s": 97,
+          "note": "State after each click"
+        },
+        {
+          "l": "Backend depth",
+          "s": 95,
+          "note": "Error path ≠ happy UI"
+        },
+        {
+          "l": "No duplicates",
+          "s": 98,
+          "note": "9 merge groups verified"
+        },
+        {
+          "l": "Atomicity",
+          "s": 97,
+          "note": "One check per case"
+        },
+        {
+          "l": "Risk thinking",
+          "s": 96,
+          "note": "Journey + scope + reload"
+        },
+        {
+          "l": "Precision",
+          "s": 97,
+          "note": "On-scope only"
+        },
+        {
+          "l": "Executability",
+          "s": 98,
+          "note": "Relative URLs · one action/step"
+        }
+      ],
+      "findings": [],
+      "extras": [
+        {
+          "k": "First review",
+          "v": "76 · held"
+        },
+        {
+          "k": "After fix",
+          "v": "96 · pass"
+        },
+        {
+          "k": "Checklist",
+          "v": "118/118"
+        },
+        {
+          "k": "Duplicates left",
+          "v": "0"
+        }
+      ]
+    },
+    {
+      "id": "mcp-generate",
+      "phase": "08 · Claude MCP",
+      "title": "Ask in chat: which cases came from the bugs?",
+      "voice": "Prefer chat? /generate in Claude starts this same pipeline. Here you ask Claude about the finished run in plain words, then save it, with your own permissions.",
+      "duration": 4800,
+      "ui": "mcp",
+      "whoami": "QA engineer (sample) · generate:create · test-sets:create",
+      "runId": "gen-shop2048-m7k2",
+      "thread": [
+        {
+          "who": "you",
+          "text": "/status gen-shop2048-m7k2"
+        },
+        {
+          "who": "agent",
+          "text": "Complete · 47 cases · quality gate 96/100"
+        },
+        {
+          "who": "you",
+          "text": "Which cases came from the code review bugs?"
+        },
+        {
+          "who": "agent",
+          "text": "#8 API 500 ≠ success toast (F1) · #9 no wrap in Canada (F2)"
+        },
+        {
+          "who": "you",
+          "text": "Does the wrap fee show on the order email?"
+        },
+        {
+          "who": "agent",
+          "text": "Yes, as its own line under the subtotal · answered from the knowledge base, with its source"
+        },
+        {
+          "who": "you",
+          "text": "/save TS-SHOP-2048"
+        },
+        {
+          "who": "agent",
+          "text": "Saved to TS-SHOP-2048 · duplicates already in the set skipped"
+        }
+      ],
+      "note": "Same run as in the app · /save skips duplicates already in the set"
+    },
+    {
+      "id": "cua-advisory",
+      "phase": "09 · CUA load checks",
+      "title": "It catches the step you forgot.",
+      "voice": "Before spending: untick what no page can judge or another case already proves. For typed steps, AI flags a missing check or a made-up value. You apply each fix.",
+      "duration": 4600,
+      "ui": "cua-advisory",
+      "advisories": [
+        {
+          "kind": "oracle",
+          "case": "#22 All locales translated",
+          "action": "Unticked",
+          "why": "No single page proves every locale file"
+        },
+        {
+          "kind": "merge",
+          "case": "#16 + #17 ribbon preview checks",
+          "action": "Group",
+          "why": "Same bag · same page · one agent run"
+        },
+        {
+          "kind": "repeat",
+          "case": "#18 order summary total",
+          "action": "Unticked",
+          "why": "Its check already runs inside #2"
+        },
+        {
+          "kind": "missing",
+          "case": "You asked: “after refresh”. No step does it",
+          "action": "Add step",
+          "why": "Without it, a doubled fee would pass"
+        },
+        {
+          "kind": "invented",
+          "case": "A step says “apply SAVE12”",
+          "action": "Fill in",
+          "why": "Your request never gave a coupon code"
+        }
+      ],
+      "summary": "47 → 44 runnable · 1 merge · step advice $0.03"
+    },
+    {
+      "id": "cua-manual",
+      "phase": "10 · CUA · Describe",
+      "title": "Type a tricky journey. Watch it run.",
+      "voice": "The tester types it in plain English: wrap on, let it save, refresh, wrap off. The agent drives the browser and reads the total at each point. No test code.",
+      "duration": 5200,
+      "ui": "cua-manual",
+      "intent": "On sandbox Northwind: add Trail Boot size 10, turn on gift wrap, refresh the cart after it saves, then turn wrap off. Confirm $8.00 is added once and then leaves the total.",
+      "verdict": "PASS",
+      "cost": "$0.36 · 6 steps",
+      "artifacts": [
+        "Recording",
+        "DOM check"
+      ],
+      "plan": [
+        "Add Trail Boot size 10, open cart",
+        "Turn on gift wrap on line 1",
+        "Read subtotal: +$8.00 once",
+        "After it saves, refresh: fee not doubled",
+        "Turn wrap off",
+        "Read subtotal: $8.00 gone"
+      ]
+    },
+    {
+      "id": "cua-testset",
+      "phase": "11 · CUA · Test Set",
+      "title": "The toast says “added”. The total disagrees.",
+      "voice": "The F1 case fails: the toast says success, the total never moves. You get the recording. A sample of passes comes to you too, to catch a false pass.",
+      "duration": 5400,
+      "ui": "cua-testset",
+      "set": {
+        "key": "TS-SHOP-2048",
+        "env": "Sandbox · US · Desktop",
+        "selected": 6,
+        "total": 44,
+        "cost": "$1.93 · step-priced"
+      },
+      "runs": [
+        {
+          "case": "#2 Toggle wrap → +$8 subtotal",
+          "v": "PASS",
+          "cost": "$0.29",
+          "note": "Picked for your spot check"
+        },
+        {
+          "case": "#3 Guest wrap survives sign-in",
+          "v": "PASS",
+          "cost": "$0.34"
+        },
+        {
+          "case": "#8 API 500 ≠ success toast (F1)",
+          "v": "FAIL",
+          "cost": "$0.51",
+          "note": "Toast says added · total still $142.00"
+        },
+        {
+          "case": "#9 No wrap on CA catalog (F2)",
+          "v": "PASS",
+          "cost": "$0.27"
+        },
+        {
+          "case": "#13 Escape closes wrap drawer",
+          "v": "PASS",
+          "cost": "$0.21"
+        },
+        {
+          "case": "#15 Pay disabled while wrap saving",
+          "v": "PASS",
+          "cost": "$0.31"
+        }
+      ],
+      "batch": "★ 1 FAIL, predicted by code review (F1) · evidence attached"
+    },
+    {
+      "id": "hybrid",
+      "phase": "12 · Hybrid QA Agent",
+      "title": "Wrong price? “Looks fine” is not a pass.",
+      "voice": "A separate run from typed steps. A whole buying journey becomes a script. A planted wrong price goes to the agent, which checks the exact value and fails it. Speed is timed without AI. The API case never opens a browser.",
+      "duration": 7000,
+      "ui": "hybrid",
+      "env": "Sandbox · US · Desktop Chrome",
+      "selected": 4,
+      "cost": "$0.38 total",
+      "rows": [
+        {
+          "case": "Home → pick a boot → Add to Bag → checkout",
+          "why": "Plain English in, test script written for you",
+          "route": "Script",
+          "v": "PASS",
+          "cost": "$0.001"
+        },
+        {
+          "case": "Planted-bug test: price must be $142.00",
+          "why": "Test copy shows $214.00 on purpose. Caught",
+          "route": "Probe → Script → Agent",
+          "v": "FAIL",
+          "cost": "$0.38"
+        },
+        {
+          "case": "Add to Bag responds within 2 s",
+          "why": "3 guest runs: 1.4 · 1.1 · 1.2 s. Timed without AI",
+          "route": "Timing check",
+          "v": "PASS",
+          "cost": "$0.001"
+        },
+        {
+          "case": "Wrap API rejects a negative fee",
+          "why": "API test, not a browser test",
+          "route": "Blocked at start",
+          "v": "BLOCKED",
+          "cost": "$0"
+        }
+      ],
+      "batch": "2 settled without the agent · 1 agent run · 1 blocked · 2 pass, 1 fail (planted price) · a script whose check can never fail is refused"
+    },
+    {
+      "id": "investigation",
+      "phase": "13 · Investigation charter",
+      "title": "Nobody scripted “refresh mid-save”.",
+      "voice": "Risks are signed off before the run. A double-click on Pay can look fine, so payment calls are counted. A blocked check is never counted as a pass or a bug.",
+      "duration": 5400,
+      "ui": "investigation",
+      "charter": {
+        "objective": "Wrap toggle fee, API errors, payment races",
+        "mandatory": 4,
+        "approvedBy": "QA lead (sample)",
+        "invariants": [
+          "Subtotal must reflect line items after wrap"
+        ]
+      },
+      "risks": [
+        {
+          "id": "R1",
+          "risk": "Fake 500 on /api/wrap",
+          "v": "defect",
+          "note": "F1 · success toast · stale total"
+        },
+        {
+          "id": "R2",
+          "risk": "Refresh during wrap save",
+          "v": "defect",
+          "note": "Fee stays on bag · wrap shows off"
+        },
+        {
+          "id": "R3",
+          "risk": "Double-click Pay",
+          "v": "validated",
+          "note": "Screen alone can’t prove it · 1 payment call counted"
+        },
+        {
+          "id": "R4",
+          "risk": "Wallet pay with wrap",
+          "v": "inconclusive",
+          "note": "Blocked: needs a wallet account"
+        }
+      ],
+      "reportTabs": [
+        "Coverage",
+        "Outcomes",
+        "Investigation",
+        "Process"
+      ],
+      "verdict": "2 defects · 1 validated · 1 inconclusive",
+      "cost": "$1.12 · priced from past Exploratory runs"
+    },
+    {
+      "id": "evidence",
+      "phase": "14 · Evidence",
+      "title": "Screen said success. Server said 500.",
+      "voice": "Records of the same moment disagree. That is the bug, saved with a recording, so nobody has to reproduce it from memory.",
+      "duration": 4000,
+      "ui": "evidence",
+      "items": [
+        {
+          "k": "Shopper saw",
+          "v": "Green toast “Gift wrap added” · screenshot"
+        },
+        {
+          "k": "Page held",
+          "v": "Total still $142.00 · expected $150.00"
+        },
+        {
+          "k": "Server said",
+          "v": "POST /api/wrap → 500"
+        },
+        {
+          "k": "Recording",
+          "v": "cua-wrap-f1.webm · 38s"
+        },
+        {
+          "k": "Allure report",
+          "v": "One click from the suite report · steps, shots, timings"
+        },
+        {
+          "k": "Investigation",
+          "v": "Per-risk screenshots · kept 90 days"
+        },
+        {
+          "k": "Report tabs",
+          "v": "Coverage / Outcomes / Investigation / Process"
+        },
+        {
+          "k": "Pass review",
+          "v": "Passes are reviewed too, to catch a false pass"
+        },
+        {
+          "k": "Learning queue",
+          "v": "Wrong verdict → candidate rule"
+        }
+      ]
+    },
+    {
+      "id": "bug",
+      "phase": "15 · Human gate",
+      "title": "The defect is drafted. You decide.",
+      "voice": "Nothing goes to Jira on its own. The failed run drafts a defect with its evidence. You review it, then sync or dismiss, and mark whether the fail was real.",
+      "duration": 4200,
+      "ui": "bug",
+      "bug": {
+        "status": "awaiting_review",
+        "sev": "High",
+        "summary": "Wrap API error still shows success toast; subtotal does not include $8 wrap fee",
+        "covers": "F1 · Test Set #8 · Investigation R1 · Review & sync to Jira, or Dismiss",
+        "repro": [
+          "Sandbox cart with Trail Boot",
+          "Enable gift wrap",
+          "Simulate wrap API 500",
+          "Observe green toast but subtotal unchanged"
+        ],
+        "actions": [
+          "Real bug (correct fail)",
+          "False fail: test problem",
+          "False fail: environment"
+        ]
+      }
+    },
+    {
+      "id": "jira-panel",
+      "phase": "16 · Jira panel",
+      "title": "The ticket says it: Not ready.",
+      "voice": "Press Complete execution and the results show inside the Jira ticket, one tab per environment. One failing environment makes the Story Not ready. Testers mark results and add screenshots and comments without leaving Jira.",
+      "duration": 5200,
+      "ui": "jira-panel",
+      "panel": {
+        "issue": "SHOP-2048",
+        "mode": "Xray or In-house",
+        "title": "QA tests on this Story",
+        "summary": "Express gift wrap on cart · Test Set SHOP-2048-TS · 47 cases",
+        "verdict": "Not ready",
+        "envs": [
+          {
+            "n": "QA",
+            "state": "fail",
+            "note": "46 pass · 1 fail"
+          },
+          {
+            "n": "Sandbox",
+            "state": "fail",
+            "note": "44 pass · 1 fail · 2 to do"
+          },
+          {
+            "n": "Prod",
+            "state": "",
+            "note": "waits for its own run"
+          }
+        ],
+        "more": "More · Local, Dev",
+        "cases": [
+          {
+            "id": "#8",
+            "t": "API 500 must not toast success (F1)",
+            "r": "FAIL",
+            "has": [
+              "📷 2",
+              "💬 1"
+            ],
+            "note": "Bug draft awaiting review · recording attached"
+          },
+          {
+            "id": "#2",
+            "t": "Wrap adds $8.00 to the subtotal",
+            "r": "PASS",
+            "has": [
+              "📷 1"
+            ]
+          },
+          {
+            "id": "#15",
+            "t": "Pay stays disabled while wrap is saving",
+            "r": "PASS"
+          },
+          {
+            "id": "#9",
+            "t": "No wrap chip on the Canada store",
+            "r": "TO DO",
+            "note": "No Sandbox result yet · mark it here"
+          }
+        ]
+      },
+      "note": "Shows only after Complete execution · each environment separate · Reset takes them back out · old Xray tests import in one click"
+    },
+    {
+      "id": "bva",
+      "phase": "17 · BVA script",
+      "title": "Midnight on the page. Navy in the cart.",
+      "voice": "Four checks pass. The fifth catches what a quick look misses: the page and the bag name different colors. A script does it, with no AI model.",
+      "duration": 5000,
+      "ui": "bva",
+      "product": "/p/northwind-trail-boot",
+      "cost": "$0.00",
+      "elapsed": "~48 s / case",
+      "runs": [
+        {
+          "case": "M1 Size · non-default",
+          "v": "PASS",
+          "note": "Label, price and image match store data"
+        },
+        {
+          "case": "M2 Width · reload + bag",
+          "v": "PASS",
+          "note": "Same width and price after reload"
+        },
+        {
+          "case": "M3 Add to bag",
+          "v": "PASS",
+          "note": "Bag line matches the page"
+        },
+        {
+          "case": "M4 Edit Cart width swap",
+          "v": "PASS",
+          "note": "One line · new width · new price"
+        },
+        {
+          "case": "M5 Color swatch label",
+          "v": "FAIL",
+          "note": "PDP says Midnight · cart says Navy"
+        }
+      ],
+      "note": "$0 script caught the color bug · agent BVA is ~$0.85/case"
+    },
+    {
+      "id": "ui-design",
+      "phase": "18 · UI + design",
+      "title": "On a small phone, the total is hidden.",
+      "voice": "Generate reads the design frames linked on the ticket and writes UI cases from them. A narrow desktop window can’t test a phone layout, so these run on an iPhone SE profile.",
+      "duration": 5000,
+      "ui": "evidence",
+      "items": [
+        {
+          "k": "Design frame",
+          "v": "Mobile cart drawer · linked on SHOP-2048"
+        },
+        {
+          "k": "UI case #21",
+          "v": "Total stays fully visible below the wrap row"
+        },
+        {
+          "k": "UI case #24",
+          "v": "While saving, the button is disabled and reads “Saving…”"
+        },
+        {
+          "k": "Reviewer flag",
+          "v": "Design says “Add wrapping”, Story says “Add gift wrap” · case follows the Story"
+        },
+        {
+          "k": "Run on",
+          "v": "iPhone SE (Safari engine) · emulated phone"
+        },
+        {
+          "k": "#21 FAIL",
+          "v": "Wrap row ends at 576 px · total starts at 556 px"
+        },
+        {
+          "k": "Proof",
+          "v": "Screenshot + element positions · not a pixel diff"
+        }
+      ]
+    },
+    {
+      "id": "pagespeed",
+      "phase": "19 · PageSpeed QA",
+      "title": "Desktop passes. Phones wait 3.6 s.",
+      "voice": "Same cart: desktop scores 86, mobile 58. AI explains it in plain words, using only measured numbers and the speed tool’s own suggested fixes.",
+      "duration": 5000,
+      "ui": "pagespeed",
+      "url": "https://sandbox.shopdemo.example/cart",
+      "device": "Mobile · lab",
+      "metrics": [
+        {
+          "l": "Performance",
+          "s": 58,
+          "raw": "58",
+          "tone": "bad"
+        },
+        {
+          "l": "LCP",
+          "s": 45,
+          "raw": "3.6s",
+          "tone": "bad"
+        },
+        {
+          "l": "CLS",
+          "s": 97,
+          "raw": "0.02",
+          "tone": "good"
+        },
+        {
+          "l": "TBT",
+          "s": 80,
+          "raw": "210ms",
+          "tone": "ok"
+        }
+      ],
+      "ai": {
+        "verdict": "BAD",
+        "headline": "Mobile cart is not ready to sign off",
+        "bullets": [
+          "Main content takes 3.6 s · good is 2.5 s or less",
+          "Layout barely shifts (CLS 0.02)",
+          "Blocking time 210 ms · just over the 200 ms good line",
+          "Top suggested fix: serve a smaller cart image"
+        ]
+      },
+      "compare": "Desktop 86 · AI GOOD — mobile-only hold · nightly schedule flags the drop: mobile 71 → 58"
+    },
+    {
+      "id": "learning",
+      "phase": "20 · Learning Engine",
+      "title": "Fix it three times? Make it a rule.",
+      "voice": "A free scan collects QC edits and wrong run verdicts. The analyse model groups repeats into a rule. Nothing applies until a person approves it.",
+      "duration": 5000,
+      "ui": "learning",
+      "model": "Learning analyse model",
+      "analyseCost": "$0.24",
+      "stats": [
+        {
+          "l": "Scan",
+          "v": "6 candidates (edits + CUA)"
+        },
+        {
+          "l": "Analyse call",
+          "v": "1"
+        },
+        {
+          "l": "Validated",
+          "v": "3 rules active"
+        },
+        {
+          "l": "Repeat tracking",
+          "v": "starts next run"
+        }
+      ],
+      "rules": [
+        "Name the visible cart lines before checking a subtotal · seen 3×",
+        "State guest or signed-in, and what is in the bag · seen 2×",
+        "After refresh, the fee must still match the screen · seen 2×"
+      ],
+      "note": "Approved rules reach the next generate, review and run"
+    },
+    {
+      "id": "rules",
+      "phase": "21 · Jira rules",
+      "title": "Next ticket? It runs itself.",
+      "voice": "Save this loop as a rule. Every hour it picks new Ready for QA tickets, makes the cases, runs them in a browser and drafts the bugs. A budget per ticket caps the spend, and Stop ends a run at once. CI can call the same check as a release gate.",
+      "duration": 6000,
+      "ui": "rules",
+      "rule": {
+        "name": "Northwind cart · Ready for QA",
+        "mode": "Dry run first",
+        "settings": [
+          {
+            "k": "Picks",
+            "v": "SHOP · status Ready for QA"
+          },
+          {
+            "k": "Every",
+            "v": "60 min after the last run ends"
+          },
+          {
+            "k": "Per ticket",
+            "v": "Generate → run 10 cases → bug drafts"
+          },
+          {
+            "k": "Budget",
+            "v": "$10.00 per ticket",
+            "tone": "pass"
+          },
+          {
+            "k": "Environment",
+            "v": "Sandbox · desktop + phone"
+          },
+          {
+            "k": "Writes to Jira",
+            "v": "Off in dry run · switch to Live",
+            "tone": "warn"
+          }
+        ]
+      },
+      "feedTitle": "Live activity",
+      "feed": [
+        {
+          "at": "10:00",
+          "key": "SHOP-2051",
+          "text": "22 cases made, 10 run",
+          "state": "done",
+          "note": "10 pass · $4.10"
+        },
+        {
+          "at": "10:00",
+          "key": "SHOP-2055",
+          "text": "running case 6 of 10",
+          "state": "running",
+          "note": "$2.30 so far"
+        },
+        {
+          "at": "10:02",
+          "key": "SHOP-2057",
+          "text": "stopped by the tester",
+          "state": "stopped",
+          "note": "Wrong environment · nothing written to Jira"
+        },
+        {
+          "at": "11:00",
+          "key": "Next",
+          "text": "check for new tickets",
+          "state": "waiting",
+          "note": "Free: one Jira search, no AI"
+        }
+      ],
+      "gate": {
+        "title": "Release gate · the same check from CI",
+        "codes": [
+          {
+            "code": "0",
+            "l": "pass",
+            "tone": "pass"
+          },
+          {
+            "code": "1",
+            "l": "failed",
+            "tone": "fail"
+          },
+          {
+            "code": "2",
+            "l": "not proven",
+            "tone": "warn"
+          },
+          {
+            "code": "3",
+            "l": "could not run"
+          }
+        ]
+      },
+      "note": "Pass only when every case is a trusted pass · a crash never reads as a verdict"
+    },
+    {
+      "id": "cortex",
+      "phase": "22 · Cortex",
+      "title": "Which agent is working? Look at the brain.",
+      "voice": "An admin page pins six QA agents on a brain. An agent lights up when its task is running. Under it: the knowledge base and recent browser runs.",
+      "duration": 5000,
+      "ui": "cortex",
+      "agents": [
+        {
+          "id": "generate",
+          "lobe": "frontal",
+          "role": "plan",
+          "state": "idle",
+          "note": "61 drafted · 47 kept",
+          "x": 78,
+          "y": 78
+        },
+        {
+          "id": "code-review",
+          "lobe": "parietal",
+          "role": "rules",
+          "state": "idle",
+          "note": "3 MRs reviewed",
+          "x": 205,
+          "y": 40
+        },
+        {
+          "id": "knowledge",
+          "lobe": "temporal",
+          "role": "memory",
+          "state": "idle",
+          "note": "synced 2h ago",
+          "x": 135,
+          "y": 132
+        },
+        {
+          "id": "cua",
+          "lobe": "occipital",
+          "role": "vision",
+          "state": "run",
+          "note": "retesting #8",
+          "x": 295,
+          "y": 84
+        },
+        {
+          "id": "mcp",
+          "lobe": "cerebellum",
+          "role": "tools",
+          "state": "wait",
+          "note": "/save queued",
+          "x": 270,
+          "y": 145
+        },
+        {
+          "id": "learning",
+          "lobe": "insula",
+          "role": "hold",
+          "state": "idle",
+          "note": "3 rules active",
+          "x": 132,
+          "y": 64
+        }
+      ],
+      "tasks": [
+        {
+          "agent": "cua",
+          "task": "Retest Test Set #8",
+          "state": "run"
+        },
+        {
+          "agent": "mcp",
+          "task": "/save",
+          "state": "wait"
+        }
+      ],
+      "kb": {
+        "title": "Knowledge base",
+        "lines": [
+          "Last sync 2h ago",
+          "12 feature packs",
+          "2 gaps found by Live Ask",
+          "No AI answer? The KB passages show instead"
+        ]
+      },
+      "runs": {
+        "title": "Browser runs · last 20",
+        "strip": "PPPPFPPPPPFPPPPEPFPR",
+        "lines": [
+          "83% of 18 passed or failed",
+          "15 passed · 3 failed",
+          "1 running · 1 error or stopped",
+          "Browser slots 1 of 4 in use"
+        ]
+      }
+    },
+    {
+      "id": "opcost",
+      "phase": "23 · QA run cost",
+      "title": "This QA loop: $9.75.",
+      "voice": "Generate, dedupe verify, code review, QC + gate, CUA, Hybrid, learning analyse and PageSpeed. BVA costs $0.",
+      "duration": 4600,
+      "ui": "opcost",
+      "total": "$9.75",
+      "parts": [
+        {
+          "l": "Generate + coverage",
+          "v": "$3.90",
+          "calls": "draft + prove"
+        },
+        {
+          "l": "CUA, Hybrid + Investigation",
+          "v": "$3.82",
+          "calls": "Test Set $1.93 · Describe $0.36 · Investigation $1.12 · step check $0.03 · Hybrid $0.38"
+        },
+        {
+          "l": "MR review (for tests)",
+          "v": "$1.12",
+          "calls": "F1/F2 → cases"
+        },
+        {
+          "l": "Quality gate + QC",
+          "v": "$0.42",
+          "calls": "reviewer + lint pass"
+        },
+        {
+          "l": "Learning analyse",
+          "v": "$0.24",
+          "calls": "scan + model rules"
+        },
+        {
+          "l": "Dedupe verify",
+          "v": "$0.18",
+          "calls": "pairwise merge checks"
+        },
+        {
+          "l": "PageSpeed QA",
+          "v": "$0.07",
+          "calls": "mobile cart"
+        },
+        {
+          "l": "BVA script",
+          "v": "$0.00",
+          "calls": "Playwright"
+        }
+      ],
+      "note": "Sample AI spend for this QA loop · BVA uses no model · prompt cache saved $1.40 · filter by this week or month"
+    },
+    {
+      "id": "done",
+      "phase": "24 · Done",
+      "title": "QA loop complete.",
+      "voice": "Cases authored and proven · agent found F1 · the ticket shows Not ready · you file or skip. Re-GO or scroll the tour.",
+      "duration": 0,
+      "ui": "done",
+      "summary": [
+        {
+          "l": "Dedupe",
+          "v": "61 → 47 · 9 merge groups"
+        },
+        {
+          "l": "Suite QC + gate",
+          "v": "47 cases · 96/100"
+        },
+        {
+          "l": "Claude MCP",
+          "v": "/status · /cases · /save · same run"
+        },
+        {
+          "l": "Describe CUA",
+          "v": "PASS · plain English"
+        },
+        {
+          "l": "Test Set",
+          "v": "1 FAIL · F1 on screen"
+        },
+        {
+          "l": "Hybrid",
+          "v": "Planted wrong price caught · 1 blocked"
+        },
+        {
+          "l": "Investigation",
+          "v": "2 defects · 1 validated · 1 open"
+        },
+        {
+          "l": "BVA",
+          "v": "1 FAIL · color label · $0"
+        },
+        {
+          "l": "UI on phone",
+          "v": "1 FAIL · total hidden"
+        },
+        {
+          "l": "PageSpeed QA",
+          "v": "FAIL mobile"
+        },
+        {
+          "l": "Learning model",
+          "v": "3 rules on prompts"
+        },
+        {
+          "l": "Cortex",
+          "v": "6 agents · 1 running"
+        },
+        {
+          "l": "Jira panel",
+          "v": "Sandbox Not ready · F1"
+        },
+        {
+          "l": "Jira rule",
+          "v": "Next tickets run · $10 cap"
+        },
+        {
+          "l": "QA AI spend",
+          "v": "$9.75"
+        },
+        {
+          "l": "Next",
+          "v": "Sync defect · retest · re-GO"
+        }
+      ]
+    }
+  ]
+}

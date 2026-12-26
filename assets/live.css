@@ -1,0 +1,77 @@
+/* 3D flight: fixed WebGL canvas, scrolling chapter cards, chapter rail, key moments. */
+body.live { background: #050a15; }
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; }
+#labels { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.lbl { position: absolute; left: 0; top: 0; transform: translate(-50%, -150%); white-space: nowrap; font: 600 12px/1 var(--sans); color: var(--text); padding: 6px 9px; border-radius: 999px; background: rgba(7, 14, 28, 0.72); border: 1px solid var(--line-2); transition: opacity 300ms, border-color 300ms, color 300ms; }
+.lbl small { font: 500 10px/1 var(--mono); color: var(--dim); margin-left: 6px; }
+.lbl.on { border-color: var(--primary); color: #fff; box-shadow: 0 0 24px -4px rgba(56, 189, 248, 0.7); }
+.lbl.risk { border-color: var(--err); }
+.lbl.dim { opacity: 0.35; }
+.lbl.behind { opacity: 0.12; }
+.site-head, .proto-strip { position: relative; z-index: 5; }
+.site-head { position: sticky; }
+.layers button { min-height: 32px; padding: 0 12px; font-size: 12.5px; }
+
+.loader { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; gap: 16px; background: #050a15; transition: opacity 600ms; }
+.loader.done { opacity: 0; pointer-events: none; }
+.loader .mono { font-size: 11px; letter-spacing: 0.24em; color: var(--muted); }
+.spin { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--s4); border-top-color: var(--primary); animation: sp 900ms linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+
+main#chapters { position: relative; z-index: 2; }
+.chap { min-height: 100vh; display: flex; align-items: center; padding: 80px 0; }
+.chap .wrap { width: 100%; }
+.chap-card { max-width: 460px; padding: 26px; border-radius: var(--radius); background: rgba(12, 19, 33, 0.78); border: 1px solid var(--line-2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0.25; transform: translateY(18px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
+.chap.active .chap-card { opacity: 1; transform: none; }
+.chap-card h2 { margin: 12px 0 12px; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; }
+.chap-card h2 em { font-style: normal; color: var(--teal); }
+.chap-card p { color: var(--muted); }
+.chap-card .facts { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chap-card .cta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+.chap.first .chap-card { max-width: 560px; background: transparent; border-color: transparent; backdrop-filter: none; padding: 0; }
+.chap.first h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.02; margin: 16px 0; }
+.chap.first .scroll { margin-top: 28px; font: 500 11px/1 var(--mono); letter-spacing: 0.22em; color: var(--dim); }
+
+.rail { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 6; display: grid; gap: 2px; padding: 8px; border-radius: 16px; background: rgba(7, 14, 28, 0.66); border: 1px solid var(--line); backdrop-filter: blur(6px); }
+.rail button { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 34px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: 500 13px/1 var(--sans); cursor: pointer; text-align: left; }
+.rail button i { font: 500 10.5px/1 var(--mono); font-style: normal; color: var(--dim); }
+.rail button:hover { background: var(--s3); color: var(--text); }
+.rail button[aria-current="true"] { background: var(--primary); color: var(--on-primary); }
+.rail button[aria-current="true"] i { color: var(--on-primary); }
+
+.moments { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 6; display: flex; gap: 8px; padding: 6px; border-radius: 999px; background: rgba(7, 14, 28, 0.72); border: 1px solid var(--line); backdrop-filter: blur(6px); max-width: calc(100vw - 32px); overflow-x: auto; scrollbar-width: none; }
+.moments::-webkit-scrollbar { display: none; }
+.moments button { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--muted); font: 500 12.5px/1 var(--sans); cursor: pointer; white-space: nowrap; }
+.moments button:hover { color: var(--text); background: var(--s3); }
+.moments button.on { border-color: var(--line-2); color: var(--text); background: var(--s2); }
+.legend { position: fixed; right: 24px; top: 104px; z-index: 6; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); padding: 8px 12px; border-radius: 999px; background: rgba(7, 14, 28, 0.66); border: 1px solid var(--line); }
+
+.nogl { position: relative; z-index: 3; padding: 48px 0; }
+.nogl .flow { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.nogl .node-card { padding: 14px; border-radius: var(--radius-md); background: var(--s1); border: 1px solid var(--line); }
+.nogl .node-card b { display: block; margin-top: 6px; }
+.nogl .core { grid-column: 1 / -1; text-align: center; padding: 14px; border-radius: 999px; border: 1px solid var(--primary); font: 500 13px/1 var(--mono); color: var(--primary-2); }
+
+@media (max-width: 1100px) {
+  .rail { display: none; }
+}
+@media (max-width: 900px) {
+  .layers { display: none; }
+}
+@media (max-width: 640px) {
+  .chap { align-items: flex-end; padding: 60px 0 120px; }
+  .chap-card { max-width: none; padding: 20px; }
+  .legend { display: none; }
+  .moments { bottom: 12px; }
+  .moments button { min-height: 44px; }
+  /* opening chapter: fit the copy and both buttons under the brain on one screen */
+  .chap.first { min-height: calc(100svh - 196px); padding: 0 0 20px; }
+  .chap.first h1 { font-size: 38px; margin: 12px 0; }
+  .chap.first p { font-size: 15px; }
+  .at-start .moments { display: none; }
+  .nogl .flow { grid-template-columns: 1fr 1fr; }
+}
+
+/* flat view (no WebGL): hide the controls that only steer the 3D scene */
+.flat .layers, .flat .legend, .flat #labels { display: none; }
+@media (min-width: 1101px) { .flat .nogl .wrap { padding-right: 190px; } }

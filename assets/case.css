@@ -1,0 +1,48 @@
+/* Case study layout. Reuses the guided-demo visuals (bars, inspector, Jira panel, cortex). */
+.cs-hero { padding-top: 72px; }
+.cs-hero .display { margin: 18px 0 16px; max-width: 18ch; }
+.cs-sec { margin-top: 96px; }
+.cs-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
+.problems { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: p; }
+.problems li { counter-increment: p; position: relative; padding: 18px 18px 18px 64px; background: var(--s1); border: 1px solid var(--line); border-radius: var(--radius); color: var(--muted); }
+.problems li::before { content: "0" counter(p); position: absolute; left: 18px; top: 18px; font: 500 14px/1.5 var(--mono); color: var(--err); }
+.problems b { color: var(--text); }
+
+.proof-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.proof { display: flex; flex-direction: column; gap: 14px; }
+.proof-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.proof-h .mono { font-size: 12px; letter-spacing: 0.08em; color: var(--muted); }
+.proof h3 { font: 600 20px/1.3 var(--sans); }
+.proof .foot { color: var(--muted); font-size: 14px; }
+.proof .bars { margin-top: 0; }
+.proof .inspector { grid-template-columns: 1fr; }
+.proof a.more { margin-top: auto; align-self: flex-start; }
+
+.timeline { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 0; counter-reset: t; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 21px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--primary), var(--teal), var(--indigo)); opacity: 0.5; }
+.timeline li { counter-increment: t; position: relative; padding: 0 0 22px 64px; }
+.timeline li::before { content: counter(t, decimal-leading-zero); position: absolute; left: 0; top: 0; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--s2); border: 1px solid var(--line-2); font: 500 13px/1 var(--mono); color: var(--primary-2); }
+.timeline b { display: block; font: 600 18px/1.4 var(--sans); padding-top: 10px; }
+.timeline p { margin-top: 6px; color: var(--muted); max-width: 72ch; }
+.timeline a { display: inline-flex; align-items: center; min-height: 44px; font: 500 13px/1 var(--mono); text-decoration: none; }
+
+.agent-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.agent-grid p { margin-top: 10px; color: var(--muted); font-size: 15px; }
+.decide-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.decide-grid p { margin-top: 10px; font-size: 16px; }
+.step-n { font-size: 12px; letter-spacing: 0.08em; color: var(--teal); }
+.cs-cta { text-align: center; }
+.cs-cta .lead { margin: 10px auto 22px; }
+
+@media (max-width: 980px) {
+  .cs-two { grid-template-columns: 1fr; gap: 24px; }
+  .proof-grid { grid-template-columns: 1fr; }
+  .agent-grid, .decide-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .cs-hero { padding-top: 40px; }
+  .cs-sec { margin-top: 64px; }
+  .agent-grid, .decide-grid { grid-template-columns: 1fr; }
+  .problems li { padding-left: 52px; }
+  .timeline li { padding-left: 58px; }
+}

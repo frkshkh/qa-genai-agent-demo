@@ -1,0 +1,143 @@
+/* Product tour: the 13 screens of today's demo, one scrolling section under the autopilot. */
+.product { padding: 96px 0 72px; border-top: 1px solid var(--line); background: radial-gradient(1200px 500px at 80% 0%, rgba(56, 189, 248, 0.06), transparent 60%); }
+.p-head { max-width: 900px; }
+.p-title { margin: 16px 0 12px; }
+.p-stats { margin-top: 28px; }
+.p-nav { position: relative; z-index: 5; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 40px 0 24px; padding: 8px; border-radius: 999px; background: rgba(7, 14, 28, 0.8); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.p-nav::-webkit-scrollbar { display: none; }
+.p-nav .chip { flex: none; min-height: 36px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.p-nav .chip .mono { color: var(--dim); font-size: 11px; }
+.p-nav .chip:hover { color: var(--text); border-color: var(--line-2); }
+
+.p-scenes { display: grid; gap: 20px; }
+/* Each screen is a card at most 560 px tall (less on a short screen) that scrolls inside; the copy
+   stays pinned while the visual scrolls. */
+.pscene { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; padding: 0 32px; align-items: start; scroll-margin-top: calc(var(--mini-h, 56px) + 12px);
+  max-height: min(560px, calc(100svh - var(--mini-h, 56px) - 24px)); }
+.pscene > .p-copy { position: sticky; top: 0; padding: 32px 0; }
+.pscene > .p-visual { padding: 32px 0; min-width: 0; }
+.pscene:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.pscene .h2 { margin: 12px 0 12px; }
+.pscene .lead { font-size: 16px; }
+.pscene .p-copy .btn { margin-top: 18px; }
+.pscene.feat { border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12), 0 30px 80px -40px rgba(56, 189, 248, 0.45); background: linear-gradient(160deg, rgba(56, 189, 248, 0.07), var(--s1) 45%); }
+.pscene.closing { grid-template-columns: 1fr auto; align-items: center; }
+
+/* pain */
+.p-pain { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.p-bad { position: relative; padding: 16px 16px 16px 46px; border-radius: var(--radius-md); background: linear-gradient(90deg, rgba(147, 0, 10, 0.18), var(--s2) 70%); border: 1px solid rgba(255, 180, 171, 0.3); }
+.p-bad .x { position: absolute; left: 14px; top: 15px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--err-bg); color: var(--err); font-size: 11px; }
+.p-bad b { display: block; } .p-bad p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+
+/* loop rail and hybrid ladder */
+.p-rail, .p-ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: none; }
+.p-rail { grid-template-columns: repeat(3, 1fr); }
+.p-ladder { grid-template-columns: repeat(4, 1fr); }
+.p-rail li, .p-ladder li { position: relative; padding: 14px; border-radius: var(--radius-md); background: var(--s2); border: 1px solid var(--line); }
+.p-rail li .n, .p-ladder li .n { font-size: 11px; color: var(--dim); }
+.p-rail li b, .p-ladder li b { display: block; margin-top: 6px; }
+.p-rail li small, .p-ladder li small { display: block; margin-top: 4px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.p-rail li.hl { border-color: var(--primary); background: linear-gradient(160deg, rgba(56, 189, 248, 0.14), var(--s2)); }
+.p-rail li.hl .n { color: var(--primary-2); }
+
+/* ticket, pills, checks, big numbers */
+.p-ticket .p-key { color: var(--primary-2); font-size: 12px; margin-bottom: 4px; }
+.p-ticket ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.p-ticket li { display: flex; gap: 10px; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.p-ticket li .mono { flex: none; color: var(--dim); font-size: 11.5px; padding-top: 2px; }
+.p-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.p-checks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.p-checks li { padding: 11px 14px 11px 40px; position: relative; border-radius: var(--radius-md); background: var(--s2); border: 1px solid var(--line); font-size: 14px; }
+.p-checks li::before { content: "✓"; position: absolute; left: 14px; top: 10px; color: var(--teal); font-weight: 700; }
+.p-checks li.hot { border-color: rgba(255, 180, 171, 0.5); }
+.p-checks li.hot::before { content: "!"; color: var(--err); }
+.p-big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px; }
+.p-big .mono { font: 600 64px/1 var(--serif); }
+.p-big .teal { color: var(--teal); }
+.p-big .arr { font-size: 32px; color: var(--dim); }
+.p-big small { flex-basis: 100%; color: var(--muted); }
+
+/* Claude connector: a chat that types itself out, next to the slash commands */
+.p-claude { display: grid; grid-template-columns: 1fr; gap: 16px; } /* the chat gets the full column; the commands sit under it */
+.p-chatwin { display: flex; flex-direction: column; border-radius: var(--radius); background: var(--bg-deep); border: 1px solid var(--line-2); overflow: hidden; overflow: clip; }
+.p-chathead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.p-chathead .chip { margin-left: auto; font-size: 10.5px; }
+.p-dots { display: inline-flex; gap: 5px; } .p-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--s4); }
+.p-thread { padding: 16px; min-height: 240px; align-content: start; }
+.p-thread .msg { opacity: 0; transform: translateY(6px); animation: none; transition: opacity 280ms var(--ease), transform 280ms var(--ease); }
+.p-thread .msg.on { opacity: 1; transform: none; }
+.p-thread .msg:not(.on):not(.p-typing) { display: none; }
+.p-typing { display: none; gap: 4px; padding: 12px 14px; }
+.p-typing.on { display: inline-flex; opacity: 1; transform: none; }
+.p-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: pdot 1s infinite ease-in-out; }
+.p-typing i:nth-child(2) { animation-delay: 0.15s; } .p-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pdot { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.p-replay { align-self: flex-start; margin: 0 16px 16px; }
+/* the journey tracker over the chat: Generate, Run, Report, Bug */
+.p-stages { list-style: none; margin: 0; padding: 10px 14px; display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 2; background: var(--bg-deep); } /* stays in view while the long chat scrolls the card */
+.p-chatwin[data-playing] .p-replay { visibility: hidden; }
+.p-stages li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; color: var(--dim); transition: color 240ms, border-color 240ms, background 240ms; }
+.p-stages li i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--s3); font-size: 10px; font-style: normal; }
+.p-stages li.on { color: var(--text); border-color: var(--primary); background: rgba(56, 189, 248, 0.12); }
+.p-stages li.on i { background: var(--primary); color: #00233a; }
+.p-stages li.done { color: var(--muted); border-color: rgba(45, 212, 191, 0.45); }
+.p-stages li.done i { background: rgba(45, 212, 191, 0.25); color: var(--teal); }
+.p-thread .p-sep { align-self: center; max-width: none; padding: 2px 0; background: none; border: 0; color: var(--primary-2); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.p-thread .p-sep .mono { padding: 3px 10px; border-radius: 999px; border: 1px dashed rgba(142, 213, 255, 0.35); }
+/* report and bug cards inside the chat */
+.p-thread .p-card { max-width: 100%; width: 100%; padding: 12px 14px; }
+.p-card-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.p-card small { display: block; margin-top: 2px; color: var(--dim); font-size: 11.5px; }
+.p-runs, .p-ev { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.p-runs li { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; font-size: 13px; padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
+.p-runs li .mono { color: var(--dim); font-size: 11.5px; }
+.p-runs li.hot { background: rgba(255, 180, 171, 0.08); }
+.p-card-n { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.p-card.bug { border-color: rgba(255, 180, 171, 0.45); }
+.p-card-t { margin: 8px 0 10px; font-size: 13.5px; line-height: 1.45; color: var(--text); }
+.p-card .eyebrow { margin: 8px 0 0; font-size: 10.5px; }
+.p-ev li { display: grid; grid-template-columns: 96px 1fr; gap: 8px; font-size: 12.5px; color: var(--muted); }
+.p-ev li .mono { color: var(--dim); font-size: 11px; padding-top: 1px; }
+.p-repro { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 3px; font-size: 12.5px; color: var(--muted); }
+.p-cmds ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.p-cmds li { padding: 12px 14px; border-radius: var(--radius-md); background: var(--s2); border: 1px solid var(--line); }
+.p-cmds code { display: block; color: var(--primary-2); font-size: 13px; }
+.p-cmds li span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+.p-where { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+/* four ways to test: one card per agent */
+.p-agents { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.p-agent { padding: 16px; border-radius: var(--radius-md); background: var(--s2); border: 1px solid var(--line); }
+.p-agent b { display: block; margin-top: 10px; font-size: 17px; }
+.p-agent small { display: block; margin-top: 2px; color: var(--dim); font-size: 12px; }
+.p-agent ol { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 4px; color: var(--muted); font-size: 13.5px; }
+.p-agent li.hot { color: var(--err); }
+
+/* platform grid */
+.p-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.p-grid div { padding: 14px; border-radius: var(--radius-md); background: var(--s2); border: 1px solid var(--line); }
+.p-grid b { display: block; font-size: 14.5px; }
+.p-grid small { display: block; margin-top: 4px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.p-grid .hl { border-color: rgba(56, 189, 248, 0.5); }
+.p-close { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 980px) {
+  .pscene, .pscene.closing { grid-template-columns: 1fr; gap: 20px; }
+  .pscene > .p-copy { position: static; padding: 24px 0 0; }
+  .pscene > .p-visual { padding: 0 0 24px; }
+  .p-claude { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .product { padding: 64px 0 48px; }
+  .p-nav { border-radius: 16px; }
+  .p-nav .chip { min-height: 44px; }
+  .pscene { padding: 0 20px; max-height: min(560px, calc(100svh - var(--mini-h, 56px) - 24px)); }
+  .pscene > .p-copy { padding-top: 20px; } .pscene > .p-visual { padding-bottom: 20px; }
+  .p-pain, .p-agents { grid-template-columns: 1fr; }
+  .p-rail, .p-grid { grid-template-columns: 1fr 1fr; }
+  .p-ladder { grid-template-columns: 1fr 1fr; }
+  .p-big .mono { font-size: 48px; }
+  .p-thread { min-height: 200px; }
+  .p-replay, .p-close .btn { min-height: 44px; }
+}

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="build" content="57" />
+  <meta name="build" content="58" />
   <meta http-equiv="Cache-Control" content="no-cache" />
   <script>
     /* Fresh page on every visit: if a newer build is published, reload once at that build. */
@@ -19,178 +19,154 @@
         .catch(function () {});
     })();
   </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>QA GenAI Agent</title>
-  <meta name="description" content="Interactive demo of an AI QA workflow: story to test cases, quality gate, browser-agent runs, evidence and defect review. Sample data only." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>QA GenAI Agent · Guided Demo</title>
+  <meta name="description" content="QA GenAI Agent demo: one Story, six agents, one bug caught before release. Fictional store, sample data." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="QA GenAI Agent · interactive demo" />
   <meta property="og:description" content="Interactive demo of an AI QA workflow: story to test cases, quality gate, browser-agent runs, evidence and defect review. Sample data only." />
   <meta property="og:url" content="https://frkshkh.github.io/qa-genai-agent-demo/" />
-  <meta property="og:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share.jpg?v=57" />
+  <meta property="og:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share.jpg?v=58" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="QA GenAI Agent: interactive demo of an AI QA workflow, from Story to evidence. Sample data." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share.jpg?v=57" />
+  <meta name="twitter:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share.jpg?v=58" />
   <meta name="robots" content="noindex,nofollow" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=57" />
-  <link rel="apple-touch-icon" href="assets/mark.svg?v=57" />
+  <meta name="theme-color" content="#070e1c" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=58" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=57" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css?v=58" />
+  <link rel="stylesheet" href="assets/guided.css?v=58" />
+  <link rel="stylesheet" href="assets/product.css?v=58" />
 </head>
-<body class="mode-home" data-frame="go">
-  <div class="aurora" aria-hidden="true"></div>
-  <div class="fx-ring" aria-hidden="true"></div>
+<body>
+  <a class="sr-only" href="#tour">Skip to the guided demo</a>
 
-  <header class="topbar">
-    <div class="brand-block">
-      <a class="brand" href="./" id="brand-home">
-        <img src="assets/logo.svg?v=57" width="160" height="40" alt="QA GenAI Agent" />
+  <header class="site-head" data-mini>
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="QA GenAI Agent, guided demo">
+        <img src="assets/mark.svg" alt="" width="36" height="36" />
+        <span><b>QA GenAI Agent</b><small>Fictional storefront · Sample data</small></span>
       </a>
-      <p class="credit-line" id="header-credit">
-        <span>Author <a class="author-link js-author" href="https://www.linkedin.com/in/farukh-shiekh-genaiqa" target="_blank" rel="noopener noreferrer">Farukh Shiekh</a></span>
-      </p>
-    </div>
-    <div class="progress-wrap tour-only" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
-    <div class="ap-progress journey-only" id="ap-progress" hidden>
-      <div class="ap-progress-meta">
-        <span class="live-dot" id="ap-dot" aria-hidden="true"></span>
-        <span id="ap-state">Auto-running</span>
-        <span class="ap-sep" aria-hidden="true">·</span>
-        <span id="ap-step">1 / 24</span>
-        <span class="ap-sep" aria-hidden="true">·</span>
-        <span id="top-phase">Autopilot</span>
-      </div>
-      <div class="ap-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ap-track">
-        <i class="ap-fill-overall" id="ap-fill-overall"></i>
-        <b class="ap-fill-step" id="ap-fill-step"></b>
-      </div>
-    </div>
-    <!-- keep id for exitJourney / legacy -->
-    <div id="top-status" hidden class="sr" aria-hidden="true"></div>
-    <div class="nav-links">
-      <div class="scene-dots tour-only" id="scene-dots" role="group" aria-label="Tour chapters"></div>
-      <div class="top-actions journey-only" id="top-actions" hidden>
-        <span class="ap-nav" id="ap-nav">
-        <button type="button" class="btn btn-ghost" id="btn-prev" aria-label="Previous step"><span aria-hidden="true">←</span> Prev</button>
-        <button type="button" class="btn btn-ghost" id="btn-pause" aria-pressed="false">Pause</button>
-        <button type="button" class="btn btn-ghost" id="btn-next" aria-label="Next step">Next <span aria-hidden="true">→</span></button>
-        </span>
-        <button type="button" class="btn btn-ghost" id="btn-exit">Exit</button>
-      </div>
-      <span class="tour-nav-top tour-only" id="tour-nav-top"></span>
-      <button type="button" class="btn btn-secondary tour-only" id="btn-to-go">Autopilot</button>
+      <nav class="nav" aria-label="Demo pages">
+        <a href="./" aria-current="page">Guided Demo</a>
+        <a href="live/">3D Flight</a>
+        <a href="case-study/">Case Study</a>
+      </nav>
+      <div class="head-meta"><span class="chip teal"><span class="dot"></span><span class="mono">24 STEPS</span></span></div>
     </div>
   </header>
 
-  <!-- Sticky pin: GO + tour scrub in one viewport -->
-  <main id="main" class="contents">
-  <div class="pin-wrap" id="pin-wrap">
-    <div class="pin-stage" id="pin-stage">
-      <!-- Layer 0: Autopilot GO -->
-      <section class="layer layer-go" id="layer-go" aria-label="Autopilot">
-        <canvas class="landing-brain" id="landing-brain" aria-hidden="true"></canvas>
-        <div class="panel landing" id="landing">
-          <img class="mark-lg" src="assets/mark.svg?v=57" width="52" height="52" alt="" />
-          <p class="kicker">Autopilot · closed-loop demo</p>
-          <h1>
-            <span class="greet" id="landing-greet">Hi agent,</span>
-            <span class="prompt-line" id="landing-prompt">test my Story</span>
-          </h1>
-          <label class="story-field">
-            <span class="label">Sample story</span>
-            <input id="story-input" type="text" autocomplete="off" readonly />
-          </label>
-          <button type="button" class="go-btn" id="go-btn">
-            <span id="go-label">GO</span>
-            <span class="go-arrow" aria-hidden="true">→</span>
-          </button>
-          <a class="live-link" href="live/" id="live-link">
-            <span class="live-new">New</span>
-            <span>Fly through it in 3D</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <p class="hint" id="landing-hint"></p>
-          <p class="views" id="views" hidden><span class="views-dot" aria-hidden="true"></span><span id="views-n">0</span> views</p>
-          <p class="scroll-cue" id="scroll-cue">
-            <span class="scroll-cue-line"></span>
-            Scroll for product tour
-          </p>
-        </div>
-      </section>
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="cortex-bg" aria-hidden="true"></canvas>
+      <p class="cx-cap" id="cx-cap" aria-hidden="true"><span class="cx-n mono" id="cx-n"></span><span class="cx-t" id="cx-t"></span></p>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow pill">Autopilot · closed-loop demo</span>
+          <h1 id="hero-title" class="display">Hi agent,<br /><span class="grad" id="type-target">test my Story</span><span class="caret" aria-hidden="true"></span></h1>
+          <p class="lead">Follow one ticket from a requirement gap, through code review and a quality gate, to a real-browser failure. A person makes the final call.</p>
 
-      <!-- Layer 1: Product tour frames -->
-      <section class="layer layer-tour" id="layer-tour" aria-label="Product tour">
-        <div class="stage-shell">
-          <div class="stage-meta">
-            <span class="scene-index" id="scene-index">01</span>
-            <span class="scene-kicker" id="scene-kicker"></span>
-          </div>
-          <div class="stage-frame" id="stage-frame"></div>
-          <p class="scroll-hint" id="scroll-hint-tour">Scroll, or use Prev / Next</p>
-        </div>
-      </section>
-
-      <!-- Always-on chapter scroller (GO + tour) -->
-      <aside class="chapter-rail" id="chapter-rail" aria-label="Chapter navigation" hidden>
-        <button type="button" class="rail-nav" id="rail-prev" aria-label="Previous chapter">
-          <span class="rail-arrow" aria-hidden="true">↑</span><small>Prev</small>
-        </button>
-        <div class="rail-mid">
-          <div class="chapter-rail-labels">
-            <span id="rail-from">Now</span>
-            <span id="rail-to">Next</span>
-          </div>
-          <div class="chapter-rail-track" title="Hold zone then crossfade">
-            <i id="rail-hold" aria-hidden="true"></i>
-            <b id="rail-fill"></b>
-            <span class="chapter-rail-thumb" id="rail-thumb"></span>
+          <form class="prompt" id="go-form" autocomplete="off">
+            <label class="sr-only" for="story-input">Sample story</label>
+            <span class="prompt-key mono">SHOP-2048</span>
+            <input id="story-input" value="Express gift wrap on cart (Northwind)" readonly />
+            <button class="btn primary go" type="submit" id="go-btn">GO <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="hint mono" id="hint">24-step autopilot · six agents · a person decides</p>
+          <div class="hero-links">
+            <a class="btn" href="live/">Fly through it in 3D <span aria-hidden="true">→</span></a>
+            <a class="btn" href="#tour" id="browse-btn">Browse the steps</a>
+            <a class="btn" href="#product">Product tour ↓</a>
           </div>
         </div>
-        <button type="button" class="rail-nav rail-next" id="rail-next" aria-label="Next chapter">
-          <span class="rail-arrow" aria-hidden="true">↓</span><small>Next</small>
-        </button>
-      </aside>
-    </div>
-    <div class="scroll-track" id="scroll-track" aria-hidden="true"></div>
-  </div>
 
-  <!-- Journey overlay (CTA path) -->
-  <section class="frame frame-journey" id="frame-journey" hidden aria-live="polite">
-    <div class="panel journey" id="journey" tabindex="-1">
-      <div class="rail" id="rail" aria-hidden="true"></div>
-      <div class="journey-head">
-        <span class="phase" id="j-phase"></span>
-        <div class="journey-progress"><i id="j-progress"></i></div>
+        <div class="hero-space" aria-hidden="true"></div>
+
+        <aside class="ticket-card card reveal" aria-label="Sample story">
+          <div>
+            <div class="tc-head"><span class="eyebrow">Sample story</span><span class="mono dim">US + EU stores</span></div>
+            <h2 class="tc-title"><span class="mono">SHOP-2048</span> · <span id="tc-summary">Express gift wrap on cart</span></h2>
+            <p class="tc-sub" id="tc-sub">Northwind storefront · acceptance criteria, design frames and merge requests read together.</p>
+          </div>
+          <div class="tc-live" id="tc-live" aria-live="polite">
+            <div class="tcl-row"><span class="tag info">Knowledge</span><span>Reading AC1–AC5…</span></div>
+          </div>
+          <div class="tc-stats">
+            <div><b class="mono" data-count="1">1</b><span>Spec gap</span></div>
+            <div><b class="mono" data-count="2">2</b><span>MR bugs</span></div>
+            <div><b class="mono teal" data-count="47">47</b><span>Unique tests</span></div>
+            <div><b class="mono cyan">96</b><span>Gate score</span></div>
+          </div>
+        </aside>
       </div>
-      <h2 id="j-title"></h2>
-      <p class="voice" id="j-voice"></p>
-      <div class="stage" id="j-stage"></div>
-    </div>
-  </section>
+      <div class="scroll-cue mono" aria-hidden="true">SCROLL · OR PRESS GO</div>
+    </section>
 
-  <!-- Phones: autopilot controls move here, within thumb reach -->
-  <nav class="ap-dock journey-only" id="ap-dock" aria-label="Autopilot controls"></nav>
+    <!-- ============ TOUR ============ -->
+    <section class="tour" id="tour" aria-labelledby="tour-title">
+      <div class="wrap">
+        <h2 id="tour-title" class="sr-only">Guided demo, 24 steps</h2>
+
+        <div class="tour-bar">
+          <div class="phases" role="tablist" aria-label="Phases" id="phases"></div>
+          <div class="tour-ctrl">
+            <span class="mono counter" id="counter">STEP 01 / 24</span>
+            <button class="btn icon-btn" type="button" id="prev" aria-label="Previous step">←</button>
+            <button class="btn primary play" type="button" id="play" aria-pressed="false"><span class="pi" aria-hidden="true">▶</span><span class="pl">Autopilot</span></button>
+            <button class="btn icon-btn" type="button" id="next" aria-label="Next step">→</button>
+          </div>
+        </div>
+
+        <div class="steps-strip" id="steps" role="list" aria-label="Steps in this phase"></div>
+        <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+        <article class="stage card scrolls" id="stage" aria-live="polite" tabindex="0" data-head aria-label="Step card · scrolls inside">
+          <div class="stage-copy">
+            <span class="eyebrow" id="st-phase"></span>
+            <h3 class="h2" id="st-title" data-head-title></h3>
+            <p class="lead" id="st-voice"></p>
+            <div class="st-agent" id="st-agent"></div>
+          </div>
+          <div class="stage-visual" id="st-visual"></div>
+        </article>
+        <p class="kbd-hint mono">← → or a sideways swipe to change step · ↑ ↓ Space to scroll the card · P to pause · scrolling holds the autopilot · links keep the step (#step=…)</p>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCT TOUR: the 13 screens of today's demo ============ -->
+    <section class="product" id="product" aria-labelledby="p-title">
+      <div class="wrap">
+        <div class="p-head reveal">
+          <span class="eyebrow pill">Product tour · every screen</span>
+          <h2 class="display p-title" id="p-title">QA that runs the store.</h2>
+          <p class="lead" id="p-body"></p>
+          <div class="stats p-stats" id="p-stats"></div>
+        </div>
+        <nav class="p-nav" id="p-nav" aria-label="Product tour screens"></nav>
+        <div class="p-scenes" id="p-scenes"></div>
+      </div>
+    </section>
   </main>
 
-  <footer class="foot">
-    <img src="assets/mark.svg?v=57" width="18" height="18" alt="" />
-    <div class="foot-copy">
-      <span id="foot-note"></span>
-      <span class="foot-meta credit-line">
-        <span>Author <a class="author-link js-author" href="https://www.linkedin.com/in/farukh-shiekh-genaiqa" target="_blank" rel="noopener noreferrer">Farukh Shiekh</a></span>
-        <span class="foot-sep" aria-hidden="true">·</span>
-        <a class="author-link" href="case-study/">Case study</a>
-      </span>
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>Fictional storefront · sample data only · not a real ticket</span>
+      <span class="foot-links"><a href="classic/">Classic demo</a><a id="author" href="https://www.linkedin.com/in/farukh-shiekh-genaiqa" rel="noopener" target="_blank">Author: Farukh Shiekh</a><a href="case-study/">Case Study</a><a href="live/">3D Flight</a></span>
     </div>
   </footer>
 
-  <script src="fx.js?v=57" defer></script>
-  <script src="app.js?v=57" defer></script>
-<script src="analytics.js?v=57" defer></script>
+  <script src="assets/site.js?v=58"></script>
+  <script src="assets/cortex-bg.js?v=58"></script>
+  <script src="assets/guided.js?v=58"></script>
+  <script src="assets/product.js?v=58"></script>
+  <script src="count.js?v=58"></script>
+  <script src="analytics.js?v=58"></script>
 </body>
 </html>
