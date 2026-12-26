@@ -64,9 +64,15 @@ main#chapters { position: relative; z-index: 2; }
 @media (min-width: 641px) and (max-height: 760px) {
   .chap-card { max-width: 520px; }
 }
+/* a long fact pill wraps inside the card instead of running past its edge */
+.chap-card .chip { max-width: 100%; white-space: normal; line-height: 1.35; padding-top: 4px; padding-bottom: 4px; }
 @media (max-width: 640px) and (max-height: 760px) {
   .chap-card .cta { gap: 8px; }
   .chap-card .cta .btn { padding: 0 14px; }
+}
+@media (max-width: 640px) and (max-height: 680px) {
+  .chap-card h2 { font-size: 22px; }
+  .chap-card p { font-size: 13.5px; }
 }
 /* wide screens: legend sits under the header, the rail starts below it and
    stops above the key-moments bar, so nothing stacks on short screens */

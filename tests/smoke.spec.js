@@ -123,3 +123,22 @@ test('the classic demo stays reachable: GO still starts its autopilot', async ({
   await expect(page.locator('#j-title')).toHaveText(DEMO.journey[0].title, { timeout: 10_000 });
   expect(errors).toEqual([]);
 });
+
+test('a playing run keeps the screen awake, and lets go when paused', async ({ page }) => {
+  // stand-in for the Screen Wake Lock API that records each take and release
+  await page.addInitScript(() => {
+    window.__wl = [];
+    const lock = () => {
+      const t = new EventTarget();
+      t.release = async () => { window.__wl.push('release'); t.dispatchEvent(new Event('release')); };
+      return t;
+    };
+    Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: async () => { window.__wl.push('request'); return lock(); } } });
+  });
+  await open(page, '/live/?me=1');
+  await page.locator('[data-play]').first().click();
+  await expect.poll(() => page.evaluate(() => window.QA.isAwake())).toBe(true);
+  await page.locator('#play').click();
+  await expect.poll(() => page.evaluate(() => window.QA.isAwake())).toBe(false);
+  expect(await page.evaluate(() => window.__wl.join(','))).toBe('request,release');
+});

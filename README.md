@@ -2,7 +2,7 @@
 
 ![Guided demo: the Jira panel step, results per environment inside the ticket](assets/demo.gif)
 
-Fictional Northwind Story, sample data only · https://frkshkh.github.io/qa-genai-agent-demo/?v=59
+Fictional Northwind Story, sample data only · https://frkshkh.github.io/qa-genai-agent-demo/?v=60
 
 All pages read `data/demo.json`. Shared code and styles are in `assets/` (`site.*` for the header and design system, `guided.*`, `product.*`, `live.*`, `case.*`).
 

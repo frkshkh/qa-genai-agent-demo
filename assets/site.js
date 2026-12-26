@@ -128,5 +128,26 @@
     Q.updateHead();
   }
 
+  /* Keep the screen on while a run plays (guided autopilot, 3D flight), so a phone does not dim or lock
+     mid-run. Uses the Screen Wake Lock API where the browser has it; the browser drops the lock when the
+     tab is hidden, so it is taken again when the tab is shown and the run is still playing. */
+  let wantAwake = false, lock = null, asking = false;
+  async function takeLock() {
+    if (!wantAwake || lock || asking || document.hidden || !('wakeLock' in navigator)) return;
+    asking = true;
+    try {
+      const l = await navigator.wakeLock.request('screen');
+      l.addEventListener('release', () => { if (lock === l) lock = null; });
+      lock = l;
+      if (!wantAwake) dropLock();
+    } catch (e) { lock = null; } finally { asking = false; }
+  }
+  function dropLock() { const l = lock; lock = null; if (l) l.release().catch(() => {}); }
+  Q.awake = (on) => { wantAwake = !!on; if (wantAwake) takeLock(); else dropLock(); };
+  Q.isAwake = () => !!lock;
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) takeLock(); });
+  // some browsers only grant the lock from a tap: retry on the next tap if a run is playing without one
+  addEventListener('pointerdown', () => { if (wantAwake && !lock) takeLock(); }, { passive: true, capture: true });
+
   document.addEventListener('DOMContentLoaded', () => { Q.reveal(); miniHead(); });
 })();

@@ -170,8 +170,8 @@ function hold() { if (!playing || held) return; held = true; heldAt = performanc
 function unhold() { if (!held) return; held = false; playT = performance.now() - heldAt; if (playing) $('play').textContent = '❚❚ Pause'; }
 
 function jump(i) { const el = $('ch-' + CH[i].id); el.scrollIntoView({ behavior: Q.reduced ? 'auto' : 'smooth', block: 'center' }); setChapter(i, true); }
-function play() { playing = true; $('play').textContent = '❚❚ Pause'; $('play').setAttribute('aria-pressed', 'true'); playT = performance.now(); if (cur >= CH.length - 1) jump(0); }
-function stop() { playing = false; held = false; clearTimeout(idleT); $('play').textContent = '▶ Play'; $('play').setAttribute('aria-pressed', 'false'); }
+function play() { playing = true; Q.awake(true); $('play').textContent = '❚❚ Pause'; $('play').setAttribute('aria-pressed', 'true'); playT = performance.now(); if (cur >= CH.length - 1) jump(0); }
+function stop() { playing = false; Q.awake(false); held = false; clearTimeout(idleT); $('play').textContent = '▶ Play'; $('play').setAttribute('aria-pressed', 'false'); }
 
 function setChapter(i, force) {
   if (i === cur && !force) return;

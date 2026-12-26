@@ -405,6 +405,7 @@
   }
   function setPlay(on) {
     playing = on;
+    Q.awake(on);
     held = false; clearTimeout(idleT);
     const b = $('play');
     b.setAttribute('aria-pressed', String(on));
