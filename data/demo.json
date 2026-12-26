@@ -264,7 +264,7 @@
         },
         {
           "who": "you",
-          "text": "/cua-run-cases staging TS-SHOP-2048"
+          "text": "/cua-run-cases sandbox TS-SHOP-2048"
         },
         {
           "who": "agent",
@@ -882,6 +882,14 @@
         },
         {
           "who": "you",
+          "text": "Does the wrap fee show on the order email?"
+        },
+        {
+          "who": "agent",
+          "text": "Yes, as its own line under the subtotal · answered from the knowledge base, with its source"
+        },
+        {
+          "who": "you",
           "text": "/save TS-SHOP-2048"
         },
         {
@@ -939,7 +947,7 @@
       "voice": "The tester types it in plain English: wrap on, let it save, refresh, wrap off. The agent drives the browser and reads the total at each point. No test code.",
       "duration": 5200,
       "ui": "cua-manual",
-      "intent": "On staging Northwind: add Trail Boot size 10, turn on gift wrap, refresh the cart after it saves, then turn wrap off. Confirm $8.00 is added once and then leaves the total.",
+      "intent": "On sandbox Northwind: add Trail Boot size 10, turn on gift wrap, refresh the cart after it saves, then turn wrap off. Confirm $8.00 is added once and then leaves the total.",
       "verdict": "PASS",
       "cost": "$0.36 · 6 steps",
       "artifacts": [
@@ -964,7 +972,7 @@
       "ui": "cua-testset",
       "set": {
         "key": "TS-SHOP-2048",
-        "env": "Staging · US · Desktop",
+        "env": "Sandbox · US · Desktop",
         "selected": 6,
         "total": 44,
         "cost": "$1.93 · step-priced"
@@ -1012,7 +1020,7 @@
       "voice": "A separate run from typed steps. A whole buying journey becomes a script. A planted wrong price goes to the agent, which checks the exact value and fails it. Speed is timed without AI. The API case never opens a browser.",
       "duration": 7000,
       "ui": "hybrid",
-      "env": "Staging · US · Desktop Chrome",
+      "env": "Sandbox · US · Desktop Chrome",
       "selected": 4,
       "cost": "$0.38 total",
       "rows": [
@@ -1134,6 +1142,10 @@
           "v": "Coverage / Outcomes / Investigation / Process"
         },
         {
+          "k": "Pass review",
+          "v": "Passes are reviewed too, to catch a false pass"
+        },
+        {
           "k": "Learning queue",
           "v": "Wrong verdict → candidate rule"
         }
@@ -1152,7 +1164,7 @@
         "summary": "Wrap API error still shows success toast; subtotal does not include $8 wrap fee",
         "covers": "F1 · Test Set #8 · Investigation R1 · Review & sync to Jira, or Dismiss",
         "repro": [
-          "Staging cart with Trail Boot",
+          "Sandbox cart with Trail Boot",
           "Enable gift wrap",
           "Simulate wrap API 500",
           "Observe green toast but subtotal unchanged"
@@ -1184,7 +1196,7 @@
             "note": "46 pass · 1 fail"
           },
           {
-            "n": "Staging",
+            "n": "Sandbox",
             "state": "fail",
             "note": "44 pass · 1 fail · 2 to do"
           },
@@ -1223,7 +1235,7 @@
             "id": "#9",
             "t": "No wrap chip on the Canada store",
             "r": "TO DO",
-            "note": "No Staging result yet · mark it here"
+            "note": "No Sandbox result yet · mark it here"
           }
         ]
       },
@@ -1313,7 +1325,7 @@
       "voice": "Same cart: desktop scores 86, mobile 58. AI explains it in plain words, using only measured numbers and the speed tool’s own suggested fixes.",
       "duration": 5000,
       "ui": "pagespeed",
-      "url": "https://staging.shopdemo.example/cart",
+      "url": "https://sandbox.shopdemo.example/cart",
       "device": "Mobile · lab",
       "metrics": [
         {
@@ -1417,7 +1429,7 @@
           },
           {
             "k": "Environment",
-            "v": "Staging · desktop + phone"
+            "v": "Sandbox · desktop + phone"
           },
           {
             "k": "Writes to Jira",
@@ -1563,7 +1575,8 @@
         "lines": [
           "Last sync 2h ago",
           "12 feature packs",
-          "2 gaps found by Live Ask"
+          "2 gaps found by Live Ask",
+          "No AI answer? The KB passages show instead"
         ]
       },
       "runs": {
@@ -1687,7 +1700,7 @@
         },
         {
           "l": "Jira panel",
-          "v": "Staging Not ready · F1"
+          "v": "Sandbox Not ready · F1"
         },
         {
           "l": "Jira rule",

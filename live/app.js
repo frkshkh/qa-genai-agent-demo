@@ -262,7 +262,7 @@ function shBrowser(toast) {
       L.push({x:x + w - 210, y:y + 74, t:'Screen: “Gift wrap added”', cls:'pass'});
       L.push({x:x + w - 50, y:y + 540, t:'Expected $150.00', cls:'fail', a:'r'});
       L.push({x:x + 50, y:y + h + 30, t:'Network: POST /api/wrap → 500', cls:'fail', a:'l'});
-    } else L.push({x:CW / 2, y:y - 26, t:'staging · US · desktop · case #8'});
+    } else L.push({x:CW / 2, y:y - 26, t:'sandbox · US · desktop · case #8'});
     return L;
   }, {depth:.05});
   if (toast) { // red shock rings around the wrong total
@@ -308,6 +308,58 @@ function shDecide() {
   }, {depth:.06});
 }
 
+function shJira() {
+  return fromCanvas(c => {
+    const w = 860, h = 600, x = (CW - w) / 2, y = (CH - h) / 2, L = [];
+    c.strokeStyle = 'rgba(125,211,252,.9)'; c.lineWidth = 4; rr(c, x, y, w, h, 26); c.stroke();
+    c.fillStyle = 'rgba(226,232,240,.9)'; rr(c, x + 40, y + 40, 330, 26, 8); c.fill();
+    c.fillStyle = 'rgba(168,184,204,.55)'; rr(c, x + 40, y + 82, 220, 16, 8); c.fill();
+    c.strokeStyle = '#fb7185'; c.lineWidth = 5; rr(c, x + w - 230, y + 40, 190, 56, 28); c.stroke();
+    L.push({x:x + w - 135, y:y + 68, t:'Not ready', cls:'fail'});
+    c.fillStyle = 'rgba(203,213,225,.45)'; c.fillRect(x + 40, y + 124, w - 80, 3);
+    [['QA', '#fb7185'], ['Sandbox', '#fb7185'], ['Prod', 'rgba(168,184,204,.8)']].forEach(([t, col], i) => {
+      const tx = x + 40 + i * 200;
+      c.strokeStyle = col; c.lineWidth = 4; rr(c, tx, y + 150, 180, 70, 14); c.stroke();
+      L.push({x:tx + 90, y:y + 185, t, cls:i < 2 ? 'fail' : ''});
+    });
+    [['#fb7185', 1], ['#34d399', 1], ['#34d399', 1], ['rgba(168,184,204,.85)', 0]].forEach(([col, solid], i) => {
+      const ry = y + 260 + i * 80;
+      c.strokeStyle = 'rgba(203,213,225,.35)'; c.lineWidth = 3; rr(c, x + 40, ry, w - 80, 62, 14); c.stroke();
+      c.beginPath(); c.arc(x + 80, ry + 31, 13, 0, 7);
+      if (solid) { c.fillStyle = col; c.fill(); } else { c.strokeStyle = col; c.lineWidth = 4; c.stroke(); }
+      c.fillStyle = i ? 'rgba(226,232,240,.75)' : 'rgba(251,113,133,.9)'; rr(c, x + 116, ry + 22, 330 - i * 40, 18, 8); c.fill();
+    });
+    L.push({x:x + w - 60, y:y + 291, t:'#8 · FAIL · 2 screenshots', cls:'fail', a:'r'});
+    L.push({x:CW / 2, y:y - 26, t:'Inside the Jira ticket · after Complete execution'});
+    return L;
+  }, {depth:.05});
+}
+
+function shRules() {
+  const S = fromCanvas(c => {
+    c.fillStyle = '#f4f7fb'; c.font = F(700, 150, DISPLAY); c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('$10', CW / 2, CH / 2 - 24);
+    c.fillStyle = 'rgba(203,213,225,.95)'; c.font = F(700, 40, MONO); c.fillText('per ticket', CW / 2, CH / 2 + 70);
+  }, {depth:.1, keep:.85});
+  const R = 1.3, tube = .08, count = N * .5;
+  for (let i = 0; i < count; i++) {
+    const u = rnd(), a = Math.PI / 2 - u * 2 * Math.PI * .92, t = rnd() * Math.PI * 2;
+    const x = (R + tube * Math.cos(t)) * Math.cos(a), y = (R + tube * Math.cos(t)) * Math.sin(a), z = tube * Math.sin(t);
+    const [r, g, b] = hex(u < .5 ? '#38bdf8' : '#2dd4bf');
+    push(S, x, y, z, r * .8, g * .8, b * .8);
+  }
+  const ae = Math.PI / 2 - 2 * Math.PI * .92; // arrow head where the loop ends
+  for (let i = 0; i < N * .06; i++) { // a triangle pointing along the loop
+    const k = Math.sqrt(rnd()), side = (rnd() - .5) * k, tx = Math.cos(ae - Math.PI / 2), ty = Math.sin(ae - Math.PI / 2);
+    push(S, Math.cos(ae) * R + tx * (.32 - k * .32) + Math.cos(ae) * side * .42, Math.sin(ae) * R + ty * (.32 - k * .32) + Math.sin(ae) * side * .42, 0, .25, .9, .85);
+  }
+  [['SHOP-2051 · done', 'pass', .1], ['SHOP-2055 · running', 'warn', .38], ['SHOP-2057 · stopped', 'fail', .62], ['Release gate · 0 1 2 3', '', .84]].forEach(([t, cls, u]) => {
+    const a = Math.PI / 2 - u * 2 * Math.PI;
+    S.anchors.push({p:[Math.cos(a) * (R + .5), Math.sin(a) * (R + .3), 0], t, cls, a:Math.cos(a) > .2 ? 'l' : Math.cos(a) < -.2 ? 'r' : 'c'});
+  });
+  return S;
+}
+
 function shGalaxy() {
   const S = shape(), arms = 3, tilt = -.5, ct = Math.cos(tilt), st = Math.sin(tilt);
   for (let i = 0; i < N * .95; i++) {
@@ -342,17 +394,21 @@ const BEATS = [
   {w:4.2, make:() => shGate(true), cam:6.9, ry:.22, rx:.1, sway:.08, name:'Pass',
    eb:'06 · Quality gate', h:'Fixed. <em>Every score ≥ 70.</em>', p:'Reviewed again after the fix. The gate looks at the weakest area, not the average.'},
   {w:4.2, make:() => shBrowser(false), cam:6.5, ry:-.3, rx:.03, sway:.05, name:'Run',
-   eb:'07 · Real browser', h:'Case #8 runs on staging.', p:'The wrap API is set to fail for this case, to check the error path the review found.'},
+   eb:'07 · Real browser', h:'Case #8 runs on sandbox.', p:'The wrap API is set to fail for this case, to check the error path the review found.'},
   {w:4.3, make:() => shBrowser(true), cam:6.0, ry:-.16, rx:.03, sway:.05, name:'Fail',
    eb:'07 · Real browser', h:'The toast says “added”. <em>The total disagrees.</em>', p:'The screen celebrates. The server said 500. The subtotal never moved.'},
   {w:5.6, make:shTrace, cam:6.8, ry:.32, rx:.16, sway:.12, name:'Trace', sparks:'trace',
    eb:'08 · Trace', h:'Every failure has a source.', p:'Evidence → run → case → review finding → acceptance criterion. One thread, no loose screenshots.'},
   {w:4, make:shDecide, cam:6.7, ry:-.26, rx:.03, sway:.05, name:'Decide',
    eb:'09 · Human gate', h:'Nothing is filed without you.', p:'The defect is drafted with its evidence and recording. You decide what kind of fail it was.'},
+  {w:4.2, make:shJira, cam:6.6, ry:.24, rx:.04, sway:.05, name:'Jira',
+   eb:'10 · Jira panel', h:'The ticket says it: <em>Not ready.</em>', p:'After Complete execution, results show inside the Jira ticket, one tab per environment. One failing environment is enough.'},
   {w:3.0, make:() => shBrain({learn:true}), cam:6.3, ry:.38, rx:.08, sway:.4, name:'Learn', brain:true, sparks:'learn',
-   eb:'10 · Learning', h:'Correct it once. <em>It remembers.</em>', p:'Repeated fixes become rules for the next draft, review and run, after a person approves them.'},
+   eb:'11 · Learning', h:'Correct it once. <em>It remembers.</em>', p:'Repeated fixes become rules for the next draft, review and run, after a person approves them.'},
+  {w:4.2, make:shRules, cam:6.9, ry:-.2, rx:.1, sway:.08, name:'Repeat',
+   eb:'12 · Jira rules', h:'Next ticket? <em>It runs itself.</em>', p:'Saved as a rule, new Ready for QA tickets are picked, run and drafted, with a budget per ticket. CI calls the same check as a release gate.'},
   {w:6.2, make:shGalaxy, cam:8.2, ry:0, rx:0, sway:0, spin:.06, name:'End', end:true,
-   eb:'The whole loop', h:'From one gap to one decision.', p:'Ticket, review, design, gate, run, trace, decide, learn. Every step linked, every result explained.'}
+   eb:'The whole loop', h:'From one gap to one decision.', p:'Ticket, review, design, gate, run, trace, decide, Jira, learn, repeat. Every step linked, every result explained.'}
 ];
 BEATS[2].sparks = 'brain';
 
@@ -467,7 +523,7 @@ function updateSparks(now, kind, weight) {
 /* ------------------------------------------------------------------ */
 const caps = $('caps'), rail = $('rail'), labelsEl = $('labels');
 // Scene → the same step in the guided demo, opened at that step.
-const DETAIL = ['', 'ingest', 'cortex-intro', 'cr', 'generate', 'dedupe', 'gate', 'gate', 'cua-testset', 'cua-testset', 'evidence', 'bug', 'learning', ''];
+const DETAIL = ['', 'ingest', 'cortex-intro', 'cr', 'generate', 'dedupe', 'gate', 'gate', 'cua-testset', 'cua-testset', 'evidence', 'bug', 'jira-panel', 'learning', 'rules', ''];
 BEATS.forEach((b, i) => {
   const d = document.createElement('div'); d.className = 'cap'; d.setAttribute('aria-hidden', 'true');
   const H = b.hero ? 'h1' : 'h2';
@@ -485,12 +541,12 @@ BEATS.forEach((b, i) => {
 /* ------------------------------------------------------------------ */
 // Per scene: time into the loop, confidence the release is safe, and open risk.
 const DIMS = {
-  time: {k:'Time', c:'#38bdf8', v:['0:00','0:01','0:01','0:04','0:09','0:11','0:13','0:16','0:19','0:22','0:23','0:25','0:26','0:26'],
-    n:['Ticket arrives','Gap found in 40 s','Agents assigned','Review runs with setup','61 cases drafted','Pairs checked one by one','First review','Fix and re-review','Case #8 starts','Fail recorded','Evidence linked','Waiting for you','Rule proposed','One loop, start to decision']},
-  conf: {k:'Confidence', c:'#34d399', v:[0,18,22,35,52,60,48,84,86,72,80,90,93,93],
-    n:['Nothing tested yet','A gap lowers trust','','Two bugs known','Coverage drafted','No lost checks','Held: backend shallow','Every area ≥ 70','Running on staging','A real fail, caught','Cause is proven','Person confirms','Next run starts smarter','Ready to decide']},
-  risk: {k:'Open risk', c:'#fb7185', v:[0,40,40,75,70,65,70,45,45,80,60,30,25,25],
-    n:['Unknown','1 partial rule','','+2 bugs from review','Each bug has a test','','Weak area found','Weak area fixed','','Toast lies, total wrong','Thread to the AC','Defect filed by you','Fewer repeats','Known and owned']}
+  time: {k:'Time', c:'#38bdf8', v:['0:00','0:01','0:01','0:04','0:09','0:11','0:13','0:16','0:19','0:22','0:23','0:25','0:25','0:26','0:26','0:26'],
+    n:['Ticket arrives','Gap found in 40 s','Agents assigned','Review runs with setup','61 cases drafted','Pairs checked one by one','First review','Fix and re-review','Case #8 starts','Fail recorded','Evidence linked','Waiting for you','Shown in the ticket','Rule proposed','Next ticket picked up','One loop, start to decision']},
+  conf: {k:'Confidence', c:'#34d399', v:[0,18,22,35,52,60,48,84,86,72,80,90,90,93,93,93],
+    n:['Nothing tested yet','A gap lowers trust','','Two bugs known','Coverage drafted','No lost checks','Held: backend shallow','Every area ≥ 70','Running on sandbox','A real fail, caught','Cause is proven','Person confirms','Not ready, and why','Next run starts smarter','Same checks, every ticket','Ready to decide']},
+  risk: {k:'Open risk', c:'#fb7185', v:[0,40,40,75,70,65,70,45,45,80,60,30,30,25,22,22],
+    n:['Unknown','1 partial rule','','+2 bugs from review','Each bug has a test','','Weak area found','Weak area fixed','','Toast lies, total wrong','Thread to the AC','Defect filed by you','Visible to the team','Fewer repeats','Budget caps the spend','Known and owned']}
 };
 const dimOn = new Set((() => { try { return JSON.parse(localStorage.getItem('qa-live-dims') || '[]'); } catch (e) { return []; } })());
 const dimHud = $('dimHud');

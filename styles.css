@@ -279,12 +279,17 @@ body.mode-journey .btn-ghost[aria-pressed="true"] {
   background: linear-gradient(90deg, var(--accent2), var(--accent));
   /* no transition — tracks scroll 1:1 */
 }
-.scene-dots { display: flex; gap: 0.35rem; }
+.scene-dots { display: flex; gap: 0; }
+/* 24 px tap target around an 8 px dot */
 .scene-dots button {
-  width: 8px; height: 8px; padding: 0; border: none; border-radius: 50%;
-  background: rgba(168, 184, 204, 0.35); cursor: pointer;
+  width: 24px; height: 24px; padding: 0; border: none; border-radius: 50%;
+  background: none; cursor: pointer; display: grid; place-items: center;
 }
-.scene-dots button[aria-current="true"] {
+.scene-dots button::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(168, 184, 204, 0.35); transition: transform 0.2s ease;
+}
+.scene-dots button[aria-current="true"]::before {
   background: var(--accent2);
   transform: scale(1.35);
 }

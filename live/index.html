@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-  <meta name="build" content="56" />
+  <meta name="build" content="57" />
   <meta http-equiv="Cache-Control" content="no-cache" />
   <script>
     /* Fresh page on every visit: if a newer build is published, reload once at that build. */
@@ -26,16 +26,16 @@
 <meta property="og:title" content="QA GenAI Agent · Live" />
 <meta property="og:description" content="Fly through an AI QA loop in 3D. One ticket, six agents, one bug caught before release. Sample data." />
 <meta property="og:url" content="https://frkshkh.github.io/qa-genai-agent-demo/live/" />
-<meta property="og:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share-live.jpg?v=56" />
+<meta property="og:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share-live.jpg?v=57" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="QA GenAI Agent Live: fly through an AI QA loop in 3D. Sample data." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share-live.jpg?v=56" />
+<meta name="twitter:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share-live.jpg?v=57" />
 <meta name="robots" content="noindex,nofollow" />
 <meta name="theme-color" content="#03060d" />
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=56" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=57" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -101,7 +101,7 @@ button{font:inherit;color:inherit}
 .agent-card{position:absolute;z-index:9;right:clamp(16px,4vw,64px);bottom:clamp(16px,6vh,64px);width:min(360px,calc(100% - 32px));padding:18px;border-radius:18px;background:linear-gradient(180deg,rgba(15,25,45,.88),rgba(6,10,20,.92));border:1px solid var(--c,#38bdf8);box-shadow:0 0 60px -20px var(--c,#38bdf8),0 30px 60px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:opacity .35s,transform .35s}
 .agent-card.on{opacity:1;transform:none;pointer-events:auto}
 .agent-card .k{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
-.agent-card h3{font:700 24px/1.1 var(--display);margin:6px 0 8px}
+.agent-card h2{font:700 24px/1.1 var(--display);margin:6px 0 8px}
 .agent-card p{color:var(--muted);margin:0 0 10px;font-size:15px}
 .agent-card .st{display:flex;align-items:center;gap:8px;font:500 13px var(--mono);padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
 .agent-card .st i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);animation:blink 1.2s infinite}
@@ -109,10 +109,11 @@ button{font:inherit;color:inherit}
 .agent-card .x{position:absolute;top:10px;right:10px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;padding:6px}
 
 /* Rail + progress */
-.rail{position:absolute;z-index:7;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px}
-.rail button{width:9px;height:9px;padding:0;border-radius:99px;border:1.5px solid rgba(186,210,240,.45);background:none;cursor:pointer;transition:.3s;position:relative}
-.rail button.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 12px var(--accent);height:22px}
-.rail button span{position:absolute;right:20px;top:50%;transform:translateY(-50%);font:500 11px var(--mono);color:var(--muted);white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}
+.rail{position:absolute;z-index:7;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0}
+.rail button{width:24px;height:24px;padding:0;border:0;border-radius:99px;background:none;cursor:pointer;position:relative;display:grid;place-items:center}
+.rail button::before{content:"";box-sizing:border-box;width:9px;height:9px;border-radius:99px;border:1.5px solid rgba(186,210,240,.45);transition:.3s}
+.rail button.on::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 12px var(--accent);height:22px}
+.rail button span{position:absolute;right:24px;top:50%;transform:translateY(-50%);font:500 11px var(--mono);color:var(--muted);white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}
 .rail button:hover span,.rail button.on span{opacity:1}
 .dims{display:flex;align-items:center;gap:4px;padding:3px;border-radius:99px;border:1px solid rgba(186,210,240,.2);background:rgba(8,14,28,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .dims-l{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 6px 0 8px}
@@ -149,7 +150,7 @@ body.agent-open .dimhud{opacity:0}
 @media (max-width:760px){
   .cap{left:14px;right:14px;width:auto;top:auto;bottom:max(16px,env(safe-area-inset-bottom));transform:none;padding:16px 16px 14px;border-radius:18px;background:linear-gradient(180deg,rgba(3,6,13,.5),rgba(3,6,13,.9));border:1px solid rgba(186,210,240,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   .cap h1{font-size:31px}.cap h2{font-size:26px}.cap p{font-size:14.5px}
-  .rail{right:7px;top:84px;transform:none;gap:6px}.rail button span{display:none}
+  .rail{right:0;top:84px;transform:none;gap:0}.rail button span{display:none}
   .scroll-hint{display:none}
   .top{padding:12px 14px}.top .pill{display:none}
   .lbl{font-size:11px;padding:4px 9px}.lbl.ag{font-size:11.5px}.lbl.ag .hint{display:none}
@@ -214,7 +215,7 @@ footer{padding:28px 22px 44px;color:var(--dim);font-size:14px;display:flex;flex-
     <aside class="agent-card" id="agentCard" aria-live="polite">
       <button class="x" id="agentClose" type="button" aria-label="Close">×</button>
       <div class="k" id="acK"></div>
-      <h3 id="acH"></h3>
+      <h2 id="acH"></h2>
       <p id="acP"></p>
       <div class="st"><i></i><span id="acS"></span></div>
     </aside>
@@ -229,7 +230,7 @@ footer{padding:28px 22px 44px;color:var(--dim);font-size:14px;display:flex;flex-
 
 <section class="after">
   <h2>One ticket. Caught before release.</h2>
-  <p>A gap found before testing, two bugs found in review, a suite that had to earn its pass, and a defect that waited for a person.</p>
+  <p>A gap found before testing, two bugs found in review, a suite that had to earn its pass, a defect that waited for a person, and results shown right in the ticket.</p>
   <div class="tiles">
     <div class="tile"><b>1 gap</b><span>found by comparing the ticket with the code, before any test</span></div>
     <div class="tile"><b>2 bugs</b><span>found in the merge request while setup ran</span></div>
@@ -252,19 +253,8 @@ footer{padding:28px 22px 44px;color:var(--dim);font-size:14px;display:flex;flex-
   // If the 3D module cannot start (no WebGL, CDN blocked), offer the guided demo instead.
   setTimeout(function () { if (!window.__liveOk) { document.getElementById('fallback').classList.add('on'); document.getElementById('loader').classList.add('done'); } }, 12000);
 </script>
-<script>
-  // Count this page in the demo's views: same counter and rules as the guided demo.
-  // One view per browser tab session across all demo pages; a visit with ?v= or ?me=1 marks the owner's browser, never counted.
-  (function () {
-    function store(kind, key, val) { try { var s = window[kind]; if (val === undefined) return s.getItem(key); s.setItem(key, val); } catch (e) { return null; } }
-    var qs = new URLSearchParams(location.search);
-    if (qs.has('me') || qs.has('v')) store('localStorage', 'qa-demo-owner', '1');
-    if (store('localStorage', 'qa-demo-owner') === '1' || store('sessionStorage', 'qa-demo-viewed') === '1') return;
-    fetch('https://abacus.jasoncameron.dev/hit/qa-genai-agent-demo/home-views', { cache: 'no-store' })
-      .then(function (r) { if (r.ok) store('sessionStorage', 'qa-demo-viewed', '1'); })
-      .catch(function () {});
-  })();
-</script>
-<script type="module" src="app.js?v=56"></script>
+<script src="../count.js?v=57"></script>
+<script type="module" src="app.js?v=57"></script>
+<script src="../analytics.js?v=57" defer></script>
 </body>
 </html>

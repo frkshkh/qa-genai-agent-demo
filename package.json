@@ -1,0 +1,12 @@
+{
+  "name": "qa-genai-agent-demo",
+  "private": true,
+  "description": "Static demo site. Node is only used for the smoke tests.",
+  "scripts": {
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}
