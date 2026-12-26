@@ -1,6 +1,6 @@
 # QA GenAI Agent — QA demo
 
-One page (`index.html`): **GO** runs a 22-step autopilot, **scroll** opens the product tour. Both read `data/demo.json`; the code is `app.js` and `styles.css`.
+One page (`index.html`): **GO** runs a 24-step autopilot, **scroll** opens the product tour. Both read `data/demo.json`; the code is `app.js` and `styles.css`.
 
 `autopilot.html` redirects to `/#go`.
 
@@ -8,7 +8,9 @@ One page (`index.html`): **GO** runs a 22-step autopilot, **scroll** opens the p
 
 `case-study/` is a one-page write-up of the same sample run, for readers who prefer text.
 
-Fictional Northwind Story, sample data only · https://frkshkh.github.io/qa-genai-agent-demo/?v=55
+**Views:** the guided demo and `live/` both count into one view counter, once per browser tab session. A visit with `?v=` or `?me=1` marks the owner's browser, which is never counted. The number is shown on the guided demo.
+
+Fictional Northwind Story, sample data only · https://frkshkh.github.io/qa-genai-agent-demo/?v=56
 
 **Fresh pages:** `version.json` holds the build number. Each page carries its own number and checks `version.json` on load; if a newer build is published it reloads once at that build (`?b=`), so visitors never stay on an old copy. After any change, run:
 

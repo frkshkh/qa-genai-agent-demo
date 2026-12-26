@@ -11,14 +11,14 @@
     "prompt": "test my Story",
     "placeholder": "SHOP-2048 · Express gift wrap on cart (Northwind)",
     "cta": "GO",
-    "hint": "22-step autopilot · Hybrid QA Agent · Claude connector · BVA"
+    "hint": "24-step autopilot · Hybrid QA Agent · Claude connector · BVA"
   },
   "scenes": [
     {
       "id": "hero",
       "kicker": "Product tour",
       "title": "QA that runs the store — not a doc dump.",
-      "body": "Story → code review → cases → gate → Describe / Test Set / Hybrid / Investigation → BVA → perf QA → evidence.",
+      "body": "Story → code review → cases → gate → Describe / Test Set / Hybrid / Investigation → BVA → perf QA → evidence → Jira panel.",
       "stats": [
         {
           "v": "LIVE",
@@ -428,6 +428,14 @@
           "p": "Lab run + AI pass/fail on page performance"
         },
         {
+          "h": "Jira panel",
+          "p": "Cases and results per environment, inside the ticket"
+        },
+        {
+          "h": "Jira rules",
+          "p": "New tickets picked, run, drafted · budget per ticket · release gate"
+        },
+        {
           "h": "QA run cost",
           "p": "$ on generate · review · CUA · gate"
         },
@@ -605,7 +613,7 @@
           "bugs": []
         }
       ],
-      "note": "Translations parity OK · no merge conflicts · review billed to this run"
+      "note": "Translations parity OK · no merge conflicts · KB map: these files touch Cart fees and 14 saved cases"
     },
     {
       "id": "generate",
@@ -636,7 +644,15 @@
           "ok": true
         },
         {
+          "t": "Key check repeated on the EU store, phone and a second wrap style",
+          "ok": true
+        },
+        {
           "t": "Coverage check — 118/118 proven",
+          "ok": true
+        },
+        {
+          "t": "Each case linked to the requirement it proves",
           "ok": true
         },
         {
@@ -718,7 +734,7 @@
           "why": "Same wrap save. One checks the API reply, one the Pay button"
         }
       ],
-      "note": "9 merge groups (5 shown) · 14 cases folded in · 2 rejected · 0 coverage-guard undos"
+      "note": "9 merge groups (5 shown) · 14 cases folded in · 2 rejected · 0 coverage-guard undos · copies are listed first, only ticked ones go"
     },
     {
       "id": "qc",
@@ -739,6 +755,11 @@
           "tone": "warn"
         },
         {
+          "l": "Empty or filler steps",
+          "v": "2 flagged before the gate",
+          "tone": "warn"
+        },
+        {
           "l": "QC fixes applied",
           "v": "#31 bag setup · #35 split actions",
           "tone": "pass"
@@ -752,6 +773,11 @@
           "l": "CUA readiness",
           "v": "Export gate OK",
           "tone": "pass"
+        },
+        {
+          "l": "Obsolete marks",
+          "v": "3 old cases · keep or delete",
+          "tone": "cr"
         }
       ],
       "note": "QC fixes applied to a copy · original kept · gate still runs after"
@@ -1019,7 +1045,7 @@
           "cost": "$0"
         }
       ],
-      "batch": "2 settled without the agent · 1 agent run · 1 blocked · 2 pass, 1 fail (planted price)"
+      "batch": "2 settled without the agent · 1 agent run · 1 blocked · 2 pass, 1 fail (planted price) · a script whose check can never fail is refused"
     },
     {
       "id": "investigation",
@@ -1096,6 +1122,10 @@
           "v": "cua-wrap-f1.webm · 38s"
         },
         {
+          "k": "Allure report",
+          "v": "One click from the suite report · steps, shots, timings"
+        },
+        {
           "k": "Investigation",
           "v": "Per-risk screenshots · kept 90 days"
         },
@@ -1135,8 +1165,73 @@
       }
     },
     {
+      "id": "jira-panel",
+      "phase": "16 · Jira panel",
+      "title": "The ticket says it: Not ready.",
+      "voice": "Press Complete execution and the results show inside the Jira ticket, one tab per environment. One failing environment makes the Story Not ready. Testers mark results and add screenshots and comments without leaving Jira.",
+      "duration": 5200,
+      "ui": "jira-panel",
+      "panel": {
+        "issue": "SHOP-2048",
+        "mode": "Xray or In-house",
+        "title": "QA tests on this Story",
+        "summary": "Express gift wrap on cart · Test Set SHOP-2048-TS · 47 cases",
+        "verdict": "Not ready",
+        "envs": [
+          {
+            "n": "QA",
+            "state": "fail",
+            "note": "46 pass · 1 fail"
+          },
+          {
+            "n": "Staging",
+            "state": "fail",
+            "note": "44 pass · 1 fail · 2 to do"
+          },
+          {
+            "n": "Prod",
+            "state": "",
+            "note": "waits for its own run"
+          }
+        ],
+        "more": "More · Local, Dev",
+        "cases": [
+          {
+            "id": "#8",
+            "t": "API 500 must not toast success (F1)",
+            "r": "FAIL",
+            "has": [
+              "📷 2",
+              "💬 1"
+            ],
+            "note": "Bug draft awaiting review · recording attached"
+          },
+          {
+            "id": "#2",
+            "t": "Wrap adds $8.00 to the subtotal",
+            "r": "PASS",
+            "has": [
+              "📷 1"
+            ]
+          },
+          {
+            "id": "#15",
+            "t": "Pay stays disabled while wrap is saving",
+            "r": "PASS"
+          },
+          {
+            "id": "#9",
+            "t": "No wrap chip on the Canada store",
+            "r": "TO DO",
+            "note": "No Staging result yet · mark it here"
+          }
+        ]
+      },
+      "note": "Shows only after Complete execution · each environment separate · Reset takes them back out · old Xray tests import in one click"
+    },
+    {
       "id": "bva",
-      "phase": "16 · BVA script",
+      "phase": "17 · BVA script",
       "title": "Midnight on the page. Navy in the cart.",
       "voice": "Four checks pass. The fifth catches what a quick look misses: the page and the bag name different colors. A script does it, with no AI model.",
       "duration": 5000,
@@ -1175,7 +1270,7 @@
     },
     {
       "id": "ui-design",
-      "phase": "17 · UI + design",
+      "phase": "18 · UI + design",
       "title": "On a small phone, the total is hidden.",
       "voice": "Generate reads the design frames linked on the ticket and writes UI cases from them. A narrow desktop window can’t test a phone layout, so these run on an iPhone SE profile.",
       "duration": 5000,
@@ -1213,7 +1308,7 @@
     },
     {
       "id": "pagespeed",
-      "phase": "18 · PageSpeed QA",
+      "phase": "19 · PageSpeed QA",
       "title": "Desktop passes. Phones wait 3.6 s.",
       "voice": "Same cart: desktop scores 86, mobile 58. AI explains it in plain words, using only measured numbers and the speed tool’s own suggested fixes.",
       "duration": 5000,
@@ -1256,11 +1351,11 @@
           "Top suggested fix: serve a smaller cart image"
         ]
       },
-      "compare": "Desktop 86 · AI GOOD — mobile-only hold"
+      "compare": "Desktop 86 · AI GOOD — mobile-only hold · nightly schedule flags the drop: mobile 71 → 58"
     },
     {
       "id": "learning",
-      "phase": "19 · Learning Engine",
+      "phase": "20 · Learning Engine",
       "title": "Fix it three times? Make it a rule.",
       "voice": "A free scan collects QC edits and wrong run verdicts. The analyse model groups repeats into a rule. Nothing applies until a person approves it.",
       "duration": 5000,
@@ -1293,8 +1388,104 @@
       "note": "Approved rules reach the next generate, review and run"
     },
     {
+      "id": "rules",
+      "phase": "21 · Jira rules",
+      "title": "Next ticket? It runs itself.",
+      "voice": "Save this loop as a rule. Every hour it picks new Ready for QA tickets, makes the cases, runs them in a browser and drafts the bugs. A budget per ticket caps the spend, and Stop ends a run at once. CI can call the same check as a release gate.",
+      "duration": 6000,
+      "ui": "rules",
+      "rule": {
+        "name": "Northwind cart · Ready for QA",
+        "mode": "Dry run first",
+        "settings": [
+          {
+            "k": "Picks",
+            "v": "SHOP · status Ready for QA"
+          },
+          {
+            "k": "Every",
+            "v": "60 min after the last run ends"
+          },
+          {
+            "k": "Per ticket",
+            "v": "Generate → run 10 cases → bug drafts"
+          },
+          {
+            "k": "Budget",
+            "v": "$10.00 per ticket",
+            "tone": "pass"
+          },
+          {
+            "k": "Environment",
+            "v": "Staging · desktop + phone"
+          },
+          {
+            "k": "Writes to Jira",
+            "v": "Off in dry run · switch to Live",
+            "tone": "warn"
+          }
+        ]
+      },
+      "feedTitle": "Live activity",
+      "feed": [
+        {
+          "at": "10:00",
+          "key": "SHOP-2051",
+          "text": "22 cases made, 10 run",
+          "state": "done",
+          "note": "10 pass · $4.10"
+        },
+        {
+          "at": "10:00",
+          "key": "SHOP-2055",
+          "text": "running case 6 of 10",
+          "state": "running",
+          "note": "$2.30 so far"
+        },
+        {
+          "at": "10:02",
+          "key": "SHOP-2057",
+          "text": "stopped by the tester",
+          "state": "stopped",
+          "note": "Wrong environment · nothing written to Jira"
+        },
+        {
+          "at": "11:00",
+          "key": "Next",
+          "text": "check for new tickets",
+          "state": "waiting",
+          "note": "Free: one Jira search, no AI"
+        }
+      ],
+      "gate": {
+        "title": "Release gate · the same check from CI",
+        "codes": [
+          {
+            "code": "0",
+            "l": "pass",
+            "tone": "pass"
+          },
+          {
+            "code": "1",
+            "l": "failed",
+            "tone": "fail"
+          },
+          {
+            "code": "2",
+            "l": "not proven",
+            "tone": "warn"
+          },
+          {
+            "code": "3",
+            "l": "could not run"
+          }
+        ]
+      },
+      "note": "Pass only when every case is a trusted pass · a crash never reads as a verdict"
+    },
+    {
       "id": "cortex",
-      "phase": "20 · Cortex",
+      "phase": "22 · Cortex",
       "title": "Which agent is working? Look at the brain.",
       "voice": "An admin page pins six QA agents on a brain. An agent lights up when its task is running. Under it: the knowledge base and recent browser runs.",
       "duration": 5000,
@@ -1388,7 +1579,7 @@
     },
     {
       "id": "opcost",
-      "phase": "21 · QA run cost",
+      "phase": "23 · QA run cost",
       "title": "This QA loop: $9.75.",
       "voice": "Generate, dedupe verify, code review, QC + gate, CUA, Hybrid, learning analyse and PageSpeed. BVA costs $0.",
       "duration": 4600,
@@ -1436,13 +1627,13 @@
           "calls": "Playwright"
         }
       ],
-      "note": "Sample AI spend for this QA loop · BVA uses no model"
+      "note": "Sample AI spend for this QA loop · BVA uses no model · prompt cache saved $1.40 · filter by this week or month"
     },
     {
       "id": "done",
-      "phase": "22 · Done",
+      "phase": "24 · Done",
       "title": "QA loop complete.",
-      "voice": "Cases authored and proven · agent found F1 · evidence ready · you file or skip. Re-GO or scroll the tour.",
+      "voice": "Cases authored and proven · agent found F1 · the ticket shows Not ready · you file or skip. Re-GO or scroll the tour.",
       "duration": 0,
       "ui": "done",
       "summary": [
@@ -1493,6 +1684,14 @@
         {
           "l": "Cortex",
           "v": "6 agents · 1 running"
+        },
+        {
+          "l": "Jira panel",
+          "v": "Staging Not ready · F1"
+        },
+        {
+          "l": "Jira rule",
+          "v": "Next tickets run · $10 cap"
         },
         {
           "l": "QA AI spend",

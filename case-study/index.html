@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="build" content="55" />
+  <meta name="build" content="56" />
   <meta http-equiv="Cache-Control" content="no-cache" />
   <script>
     /* Fresh page on every visit: if a newer build is published, reload once at that build. */
@@ -26,12 +26,12 @@
   <meta property="og:title" content="QA GenAI Agent · Case study" />
   <meta property="og:description" content="One Story, six AI agents, one bug caught before release. How the loop works and where a person decides. Sample data only." />
   <meta property="og:url" content="https://frkshkh.github.io/qa-genai-agent-demo/case-study/" />
-  <meta property="og:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share.jpg?v=55" />
+  <meta property="og:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share.jpg?v=56" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share.jpg?v=55" />
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=55" />
+  <meta name="twitter:image" content="https://frkshkh.github.io/qa-genai-agent-demo/assets/share.jpg?v=56" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=56" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -102,7 +102,7 @@
 <body>
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="../"><img src="../assets/mark.svg?v=55" width="32" height="32" alt="" /><span>QA <b>GenAI Agent</b></span></a>
+      <a class="brand" href="../"><img src="../assets/mark.svg?v=56" width="32" height="32" alt="" /><span>QA <b>GenAI Agent</b></span></a>
       <span class="sp"></span>
       <a class="btn" href="../live/">3D flight</a>
       <a class="btn primary" href="../?s=47">Open the demo →</a>
@@ -115,7 +115,7 @@
       <h1>One Story, six agents, <em>one bug caught before release.</em></h1>
       <p class="lead">How an AI QA workflow takes a single ticket from a requirement gap to a reviewed defect, and where a person makes the call. The store, ticket and numbers are fictional sample data.</p>
       <div class="row">
-        <a class="btn primary" href="../?s=47">Watch the 22-step autopilot →</a>
+        <a class="btn primary" href="../?s=47">Watch the 24-step autopilot →</a>
         <a class="btn" href="../live/">Fly through it in 3D</a>
       </div>
       <div class="stats" role="list">
@@ -148,7 +148,9 @@
         <li style="--c: var(--teal)"><div><h3>Real-browser runs</h3><p>A browser agent runs the cases on staging. Case #8 forces the wrap API to fail: the toast says "added", the subtotal never moves. The run fails, with a recording.</p></div></li>
         <li style="--c: var(--teal)"><div><h3>Evidence and trace</h3><p>Screen, network and run records of the same moment disagree, and that disagreement is the bug. It links back to its case, the review finding and the acceptance criterion.</p></div></li>
         <li style="--c: var(--fail)"><div><h3>Human gate</h3><p>The defect is drafted with its evidence. A person reviews it, then files or dismisses it, and marks whether the failure was real.</p></div></li>
+        <li style="--c: var(--sky)"><div><h3>Results in the ticket</h3><p>After Complete execution, the Jira ticket shows its own test cases and results, one tab per environment. Staging failed on case #8, so the Story reads Not ready. Testers mark results and add screenshots and comments without leaving Jira.</p></div></li>
         <li style="--c: var(--pass)"><div><h3>Learning</h3><p>Repeated corrections are grouped into proposed rules. Nothing applies until a person approves it; approved rules shape the next draft, review and run.</p></div></li>
+        <li style="--c: var(--violet)"><div><h3>The next ticket runs itself</h3><p>The same loop is saved as a rule: new Ready for QA tickets are picked up, cases are made and run, and bugs are drafted, with a budget per ticket and a Stop button. CI can call the same check as a release gate that passes only when every case is a trusted pass.</p></div></li>
       </ol>
     </section>
 
@@ -180,7 +182,7 @@
       <h2 id="see">See it</h2>
       <p class="muted">Two ways through the same sample run.</p>
       <div class="row">
-        <a class="btn primary" href="../?s=47">Guided demo: 22-step autopilot →</a>
+        <a class="btn primary" href="../?s=47">Guided demo: 24-step autopilot →</a>
         <a class="btn" href="../live/">3D flight: scroll or press play</a>
       </div>
     </section>

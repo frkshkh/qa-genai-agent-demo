@@ -818,7 +818,7 @@ body.launching .layer-go .landing {
 .card-grid, .plat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
 .plat-grid { grid-template-columns: repeat(3, 1fr); }
 /* 10 cells: five across on wide screens, so the last one does not start a fourth row */
-@media (min-width: 1000px) { .plat-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .plat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .mini-card {
   border-radius: 12px; padding: 0.8rem 0.9rem;
   border: 1px solid var(--line); background: var(--card2);
@@ -1717,3 +1717,74 @@ main.contents { display: contents; }
 @media (prefers-reduced-motion: reduce) {
   .scene.tour-on * { animation: none !important; }
 }
+
+/* Jira panel step: the ticket's own QA tests panel */
+.jp-panel {
+  border: 1px solid var(--line-strong); border-radius: 14px; padding: 0.85rem;
+  background: linear-gradient(180deg, rgba(56,189,248,0.07), rgba(0,0,0,0.18));
+}
+.jp-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+  padding-bottom: 0.65rem; border-bottom: 1px solid var(--line);
+  opacity: 0.35; transition: opacity 0.3s ease;
+}
+.jp-head strong { display: block; font-size: 0.92rem; }
+.jp-envs {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.7rem 0;
+  opacity: 0.35; transition: opacity 0.3s ease;
+}
+.jp-env {
+  display: inline-flex; flex-direction: column; min-width: 5.6rem;
+  padding: 0.35rem 0.6rem; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--card2); font-size: 0.78rem;
+}
+.jp-env small { color: var(--muted); font-size: 0.68rem; }
+.jp-env.pass { border-color: rgba(52,211,153,0.5); }
+.jp-env.pass b { color: var(--pass); }
+.jp-env.fail { border-color: rgba(251,113,133,0.55); background: rgba(251,113,133,0.1); }
+.jp-env.fail b { color: var(--fail); }
+.jp-env.more { justify-content: center; color: var(--muted); border-style: dashed; }
+.jp-cases { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.jp-cases li {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.55rem;
+  padding: 0.5rem 0.65rem; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--card2); font-size: 0.84rem;
+  opacity: 0.35; transition: opacity 0.3s ease;
+}
+.jp-cases li.fail-row { border-color: rgba(251,113,133,0.5); }
+.jp-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--muted); }
+.jp-dot.pass { background: var(--pass); }
+.jp-dot.fail { background: var(--fail); }
+.jp-dot.empty { background: transparent; border: 2px solid var(--muted); }
+.jp-id { font-family: var(--mono); color: var(--accent); font-size: 0.78rem; }
+.jp-has {
+  font-size: 0.68rem; color: var(--muted); border: 1px solid var(--line);
+  border-radius: 6px; padding: 0.05rem 0.35rem;
+}
+.jp-head.on, .jp-envs.on, .jp-cases li.on, .gate-codes.on { opacity: 1; }
+
+/* Jira rule step: next tickets run by themselves */
+.rule-kicker { margin: 0.85rem 0 0.4rem; }
+.rule-feed li > div { min-width: 0; }
+.gate-codes {
+  margin-top: 0.8rem; padding: 0.75rem 0.8rem; border-radius: 12px;
+  border: 1px solid var(--line); background: rgba(0,0,0,0.2);
+  opacity: 0.35; transition: opacity 0.3s ease;
+}
+.gate-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-top: 0.45rem; }
+.gate-code {
+  display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
+  padding: 0.45rem 0.3rem; border-radius: 10px; border: 1px solid var(--line); background: var(--card2);
+}
+.gate-code b { font-family: var(--mono); font-size: 1.1rem; }
+.gate-code small { font-size: 0.7rem; color: var(--muted); text-align: center; }
+.gate-code.tone-pass b { color: var(--pass); }
+.gate-code.tone-fail b { color: var(--fail); }
+.gate-code.tone-warn b { color: var(--warn); }
+@media (max-width: 560px) {
+  .gate-row { grid-template-columns: repeat(2, 1fr); }
+  .jp-env { min-width: 0; flex: 1 1 4.5rem; }
+  .jp-cases li { grid-template-columns: auto 1fr; }
+  .jp-cases li .row-end { grid-column: 2; justify-content: flex-start; }
+}
+.jp-head .pill { white-space: nowrap; flex-shrink: 0; }

@@ -30,6 +30,7 @@ const STAGE_BLOCKS = [
   '.bug-card h3', '.bug-actions', '.learn-rules li', '.opcost-hero', '.opcost-list li',
   '.summary-grid > div', '.done-cta', '.result-banner', '.note', '.stats > *',
   '.cx-map', '.cx-agents li', '.cx-tasks li', '.cx-cards > div',
+  '.jp-head', '.jp-envs', '.jp-cases li', '.rule-feed li', '.gate-codes',
 ].join(', ');
 let data = null;
 let scenes = [];
@@ -1429,6 +1430,103 @@ function renderStage(j) {
       );
       break;
     }
+    case 'jira-panel': {
+      const p = j.panel || {};
+      const tone = { PASS: 'pass', FAIL: 'fail', 'TO DO': 'warn' };
+      wrap.append(
+        el('div', { className: 'pill-row' }, [
+          pill('Jira panel', 'cr'),
+          pill(p.issue || ''),
+          p.mode ? pill(p.mode, 'pass') : null,
+        ]),
+        el('div', { className: 'jp-panel' }, [
+          el('div', { className: 'jp-head' }, [
+            el('div', {}, [
+              el('div', { className: 'kicker', text: p.title || 'QA tests' }),
+              el('strong', { text: p.summary || '' }),
+            ]),
+            pill(p.verdict || '', p.verdict === 'Ready' ? 'pass' : p.verdict === 'Not ready' ? 'fail' : 'warn'),
+          ]),
+          el('div', { className: 'jp-envs', role: 'list' }, [
+            ...(p.envs || []).map((e) =>
+              el('span', { className: `jp-env ${e.state || ''}`, role: 'listitem' }, [
+                el('b', { text: e.n }),
+                el('small', { text: e.note || '' }),
+              ]),
+            ),
+            p.more ? el('span', { className: 'jp-env more', role: 'listitem', text: p.more }) : null,
+          ]),
+          el(
+            'ul',
+            { className: 'jp-cases' },
+            (p.cases || []).map((c) =>
+              el('li', { className: c.r === 'FAIL' ? 'fail-row' : '' }, [
+                el('i', { className: `jp-dot ${c.r === 'TO DO' ? 'empty' : tone[c.r] || ''}`, 'aria-hidden': 'true' }),
+                el('div', {}, [
+                  el('div', {}, [el('span', { className: 'jp-id', text: c.id }), ' ', c.t]),
+                  c.note ? el('div', { className: 'muted', text: c.note }) : null,
+                ]),
+                el('span', { className: 'row-end' }, [
+                  ...(c.has || []).map((h) => el('span', { className: 'jp-has', title: h, text: h })),
+                  pill(c.r, tone[c.r] || ''),
+                ]),
+              ]),
+            ),
+          ),
+        ]),
+        j.note ? el('div', { className: 'result-banner', text: j.note }) : null,
+      );
+      break;
+    }
+    case 'rules': {
+      const r = j.rule || {};
+      const state = { picked: 'cr', running: 'warn', done: 'pass', stopped: 'fail', waiting: '' };
+      wrap.append(
+        el('div', { className: 'pill-row' }, [
+          pill('Jira rule', 'cr'),
+          pill(r.name || ''),
+          r.mode ? pill(r.mode, 'warn') : null,
+        ]),
+        el(
+          'div',
+          { className: 'meta-grid' },
+          (r.settings || []).map((m) =>
+            el('div', { className: `meta-cell${m.tone ? ` tone-${m.tone}` : ''}` }, [
+              el('span', { className: 'l', text: m.k }),
+              el('span', { className: 'v', text: m.v }),
+            ]),
+          ),
+        ),
+        el('div', { className: 'kicker rule-kicker', text: j.feedTitle || 'Live activity' }),
+        el(
+          'ul',
+          { className: 'cua-steps rule-feed' },
+          (j.feed || []).map((f) =>
+            el('li', { className: f.state === 'stopped' ? 'fail-row' : '' }, [
+              el('div', {}, [
+                el('div', {}, [el('span', { className: 'jp-id', text: f.at }), ' ', el('strong', { text: f.key }), ' ', f.text]),
+                f.note ? el('div', { className: 'muted', text: f.note }) : null,
+              ]),
+              pill(f.state, state[f.state] || ''),
+            ]),
+          ),
+        ),
+        j.gate
+          ? el('div', { className: 'gate-codes' }, [
+              el('div', { className: 'kicker', text: j.gate.title }),
+              el(
+                'div',
+                { className: 'gate-row' },
+                (j.gate.codes || []).map((g) =>
+                  el('span', { className: `gate-code tone-${g.tone || ''}` }, [el('b', { text: g.code }), el('small', { text: g.l })]),
+                ),
+              ),
+            ])
+          : null,
+        j.note ? el('div', { className: 'result-banner', text: j.note }) : null,
+      );
+      break;
+    }
     case 'done':
       wrap.append(
         el(
@@ -1728,6 +1826,7 @@ function showStep(i, opts = {}) {
   if (
     j.ui === 'investigation' ||
     j.ui === 'bug' ||
+    (j.ui === 'jira-panel' && j.panel?.verdict === 'Not ready') ||
     (j.ui === 'bva' && (j.runs || []).some((r) => r.v === 'FAIL')) ||
     (j.ui === 'pagespeed' && j.ai?.verdict === 'BAD')
   ) {
