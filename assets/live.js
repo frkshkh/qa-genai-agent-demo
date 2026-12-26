@@ -179,6 +179,9 @@ function setChapter(i, force) {
   document.body.classList.toggle('at-start', i === 0);
   document.querySelectorAll('.chap').forEach((s) => s.classList.toggle('active', +s.dataset.i === i));
   document.querySelectorAll('[data-go]').forEach((b) => b.setAttribute('aria-current', String(+b.dataset.go === i)));
+  // short screens: the rail scrolls, so keep the current chapter in view
+  const rail = $('rail'), on = rail.querySelector('[aria-current="true"]');
+  if (on && rail.scrollHeight > rail.clientHeight) rail.scrollTo({ top: on.offsetTop - (rail.clientHeight - on.offsetHeight) / 2, behavior: 'smooth' });
   document.querySelectorAll('[data-moment]').forEach((b) => b.classList.toggle('on', b.dataset.moment === CH[i].id));
   history.replaceState(null, '', '#' + CH[i].id);
   playT = performance.now();
@@ -264,7 +267,8 @@ async function start3D() {
   const vA = new THREE.Vector3(), vB = new THREE.Vector3(), mid = new THREE.Vector3();
 
   // gate ring (red → teal)
-  const gateMat = new THREE.MeshBasicMaterial({ color: 0xffb4ab, transparent: true, opacity: 0, side: THREE.DoubleSide });
+  // depthWrite off: a faded ring must not hide the particles behind it (it showed as a dark band)
+  const gateMat = new THREE.MeshBasicMaterial({ color: 0xffb4ab, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
   const gateRing = new THREE.Mesh(new THREE.TorusGeometry(3.0, 0.025, 8, 160), gateMat); gateRing.rotation.x = Math.PI / 2.2; sc.add(gateRing);
   let gateT = -1, flashT = -1;
 
@@ -370,7 +374,8 @@ async function start3D() {
       gateMat.opacity = Math.min(0.9, gateT * 1.5);
       gateMat.color.set(gateT < 2.4 ? 0xffb4ab : 0x2dd4bf);
       gateRing.scale.setScalar(gateT < 2.4 ? 1 : 1 + Math.min(0.15, (gateT - 2.4) * 0.3));
-    } else gateMat.opacity *= 0.92;
+    } else gateMat.opacity *= Math.pow(0.92, dt * 60);
+    gateRing.visible = gateMat.opacity > 0.01;
     // failure flash on the browser agent
     if (flashT >= 0) { flashT += dt; const f = Math.max(0, Math.sin(flashT * 6)) * Math.max(0, 1 - flashT / 3); orbs.browser.mat.color.lerpColors(new THREE.Color(AG.browser.c), new THREE.Color(0xff3b30), f); }
     renderer.render(sc, cam);
